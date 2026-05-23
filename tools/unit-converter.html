@@ -37,24 +37,7 @@
     }
     @keyframes ucFadeIn { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:none; } }
 
-    .uc-header-strip {
-      background: var(--surface);
-      padding: 0.85em 1.6em;
-      display: flex;
-      align-items: center;
-      gap: 0.75em;
-      border-bottom: 1px solid var(--border);
-    }
-    .uc-header-strip h3 {
-      font-family: var(--sans);
-      font-size: 0.75em;
-      font-weight: 500;
-      color: var(--muted);
-      letter-spacing: .14em;
-      text-transform: uppercase;
-      margin: 0; border: none; padding: 0;
-    }
-    .uc-header-meta { font-size: 0.68em; color: var(--subtle); font-family: var(--mono); margin-left: auto; }
+    /* topbar handled by calc-base.css .tool-topbar */
 
     .uc-cats-wrap { padding: 14px 16px 0; }
     .uc-cats { display: grid; grid-template-columns: repeat(7,1fr); gap: 5px; }
@@ -339,10 +322,13 @@
 
         <div class="uc-wrap tool-wrapper" id="ucWrap">
 
-          <div class="uc-header-strip">
+          <div class="tool-topbar">
             <div class="status-dot"></div>
-            <h3><i class="fas fa-ruler-combined" style="margin-right:7px;opacity:.65"></i>Unit Converter</h3>
-            <span class="uc-header-meta">14 categories · 140+ units</span>
+            <span class="topbar-title"><i class="fas fa-ruler-combined" style="margin-right:6px;opacity:.65"></i>Unit Converter</span>
+            <div class="topbar-badges">
+              <span class="badge">14 categories</span>
+              <span class="badge">140+ units</span>
+            </div>
           </div>
 
           <div class="uc-cats-wrap">

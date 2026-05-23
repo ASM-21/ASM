@@ -13,22 +13,23 @@
 	/* ===================================================
 	   CALCULATOR THEME – engineering terminal on dark bg
 	   =================================================== */
-	:root {
-		--c-bg:       #0d1117;
-		--c-surface:  #161b27;
-		--c-border:   #21293a;
-		--c-border2:  #2d3748;
-		--c-acc:      #4CAF50;
-		--c-acc-dim:  #2d6a30;
-		--c-acc-glow: rgba(76,175,80,0.18);
-		--c-cyan:     #38bdf8;
-		--c-amber:    #f59e0b;
-		--c-red:      #f87171;
-		--c-blue:     #60a5fa;
-		--c-text:     #e2e8f0;
-		--c-label:    #94a3b8;
-		--c-muted:    #4a5568;
-		--c-mono:     'IBM Plex Mono', monospace;
+	/* Map local tokens to the shared design system */
+	.htc {
+		--c-bg:       var(--cb-bg);
+		--c-surface:  var(--cb-surface);
+		--c-border:   var(--cb-border);
+		--c-border2:  var(--cb-border2);
+		--c-acc:      var(--cb-accent);
+		--c-acc-dim:  var(--cb-accent-dk);
+		--c-acc-glow: var(--cb-accent-glow);
+		--c-cyan:     var(--cb-blue);
+		--c-amber:    var(--cb-amber);
+		--c-red:      var(--cb-red);
+		--c-blue:     var(--cb-blue);
+		--c-text:     var(--cb-text);
+		--c-label:    var(--cb-muted);
+		--c-muted:    var(--cb-dimmed);
+		--c-mono:     var(--cb-font-mono);
 	}
 
 	/* wrapper */
