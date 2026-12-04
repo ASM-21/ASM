@@ -14,6 +14,14 @@
     <priority>1.0</priority>
   </url>
 
+  <!-- Research -->
+  <url>
+    <loc>https://asm-21.github.io/ASM/thesis-carbon-aware-manufacturing.html</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
   <!-- Design Projects -->
   <url>
     <loc>https://asm-21.github.io/ASM/foot-pedal-rake.html</loc>

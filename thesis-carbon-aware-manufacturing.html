@@ -1,0 +1,216 @@
+<!DOCTYPE HTML>
+<!--
+	Prologue by HTML5 UP
+	html5up.net | @ajlkn
+	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
+-->
+<html>
+	<head>
+		<title>MS Thesis: Product-Level Energy and Carbon Footprinting - Andrew Morrissey</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="description" content="Case study of Andrew Morrissey's Purdue MS research: metering a CNC machine once a second, splitting energy by operation, building a product carbon footprint for an oil pump, and testing carbon-aware scheduling across six US grid regions." />
+		<meta name="author" content="Andrew Morrissey" />
+		<link rel="icon" type="image/png" href="images/favicon.png" />
+		<meta property="og:type" content="article" />
+		<meta property="og:url" content="https://asm-21.github.io/ASM/thesis-carbon-aware-manufacturing.html" />
+		<meta property="og:title" content="Product-Level Energy and Carbon Footprinting for Manufacturing" />
+		<meta property="og:description" content="How much energy and carbon does one machined part cost, and does it matter when you make it? A Purdue MS thesis and ASME MSEC 2026 paper." />
+		<meta property="og:image" content="https://asm-21.github.io/ASM/images/thesis/fig-power-trace.svg" />
+		<link rel="stylesheet" href="assets/css/main.css" />
+		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+		<style>
+			.project-details {
+				padding: 20px;
+				background: #f9f9f9;
+				border-radius: 10px;
+				box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+				margin-top: 20px;
+				text-align: left;
+			}
+			.project-details h3 { margin-top: 1.6em; color: #4CAF50; }
+			.project-details h3:first-of-type { margin-top: 0; }
+			.project-details p, .project-details li { font-size: 1rem; line-height: 1.65; color: #333; }
+			.lede { font-size: 1.12rem !important; color: #222 !important; }
+			.meta-line { color: #777 !important; font-size: 0.9rem !important; margin-bottom: 1.2em; }
+
+			.stats { display: flex; flex-wrap: wrap; gap: 14px; margin: 1.4em 0 0.6em; }
+			.stat { flex: 1 1 160px; background: #fff; border-left: 4px solid #4CAF50; border-radius: 6px; padding: 12px 14px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+			.stat .num { display: block; font-size: 1.6rem; font-weight: 700; color: #2e7d32; line-height: 1.2; }
+			.stat .lbl { display: block; font-size: 0.85rem; color: #555; line-height: 1.4; margin-top: 4px; }
+
+			figure.fig { margin: 1.4em 0; background: #fff; border-radius: 8px; padding: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+			figure.fig img { width: 100%; height: auto; display: block; margin: 0; border-radius: 0; }
+			figure.fig figcaption { font-size: 0.88rem; color: #555; line-height: 1.5; margin-top: 10px; }
+
+			.takeaway { background: #eef7ee; border-radius: 8px; padding: 12px 16px; margin: 1em 0; }
+			.takeaway p { margin: 0; }
+
+			.links-list { list-style: none; padding: 0; }
+			.links-list li { padding: 6px 0; border-bottom: 1px solid #eee; }
+			.links-list i { color: #4CAF50; width: 1.4em; }
+
+			.back-button { display: inline-block; margin-top: 20px; padding: 10px 20px; background: #4CAF50; color: #fff; text-decoration: none; border-radius: 5px; transition: background 0.3s ease; }
+			.back-button:hover { background: #45a049; }
+		</style>
+
+		<!-- Google Tag Manager -->
+		<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({"gtm.start":
+		new Date().getTime(),event:"gtm.js"});var f=d.getElementsByTagName(s)[0],
+		j=d.createElement(s),dl=l!="dataLayer"?"&l="+l:"";j.async=true;j.src=
+		"https://www.googletagmanager.com/gtm.js?id="+i+dl;f.parentNode.insertBefore(j,f);
+		})(window,document,"script","dataLayer","GTM-N34CKH5Q");</script>
+		<!-- End Google Tag Manager -->
+	</head>
+	<body class="is-preload">
+		<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N34CKH5Q"
+		height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+		<!-- Header -->
+		<div id="header">
+			<div class="top">
+				<div id="logo">
+					<span class="image avatar48"><img src="images/Avatar_1.jpg" alt="" /></span>
+					<h1 id="title">Andrew Morrissey</h1>
+					<p>Mechanical Engineer</p>
+				</div>
+				<nav id="nav">
+					<ul>
+						<li><a href="index.html#top" id="top-link"><span class="icon solid fa-home">Intro</span></a></li>
+						<li><a href="index.html#portfolio" id="portfolio-link"><span class="icon solid fa-th">Portfolio</span></a></li>
+						<li><a href="index.html#tools" id="tools-link"><span class="icon solid fa-wrench">Tools</span></a></li>
+						<li><a href="index.html#blog" id="blog-link"><span class="icon solid fa-pen-nib">Blog</span></a></li>
+						<li><a href="index.html#about" id="about-link"><span class="icon solid fa-user">About Me</span></a></li>
+						<li><a href="index.html#contact" id="contact-link"><span class="icon solid fa-envelope">Contact</span></a></li>
+					</ul>
+				</nav>
+			</div>
+			<div class="bottom">
+				<ul class="icons">
+					<li><a href="https://www.linkedin.com/in/asmorrissey" class="icon brands fa-linkedin" target="_blank" rel="noopener noreferrer"><span class="label">LinkedIn</span></a></li>
+					<li><a href="mailto:asmspartan21@gmail.com" class="icon solid fa-envelope"><span class="label">Email</span></a></li>
+					<li><a href="https://github.com/ASM-21" class="icon brands fa-github" target="_blank" rel="noopener noreferrer"><span class="label">Github</span></a></li>
+				</ul>
+			</div>
+		</div>
+
+		<!-- Main -->
+		<div id="main">
+			<section id="project-details" class="two">
+				<div class="container">
+					<header>
+						<h2>MS Thesis: What Does One Machined Part Cost in Energy and Carbon?</h2>
+					</header>
+					<div class="project-details">
+						<p class="meta-line">Purdue University, Indiana Manufacturing Competitiveness Center (IN-MaC) &middot; MS in Mechanical Engineering, 2026 &middot; Lead author, ASME MSEC 2026</p>
+
+						<p class="lede">
+							Manufacturers are being asked for the carbon footprint of individual products, but most footprints are built from database averages, not from the machine that actually made the part. I built a measurement pipeline that logs a CNC machine's power once a second, splits that energy by machining operation, and carries it into a product life-cycle model. Then I asked a second question: if a shop can move a job to a cleaner hour on the grid, how much does that actually save?
+						</p>
+
+						<div class="stats">
+							<div class="stat"><span class="num">45</span><span class="lbl">CNC operations, each tagged with its own ID</span></div>
+							<div class="stat"><span class="num">132</span><span class="lbl">metered program runs, about 17 machine-hours at 1&nbsp;Hz</span></div>
+							<div class="stat"><span class="num">~98%</span><span class="lbl">of the modeled part footprint came from the aluminum stock</span></div>
+							<div class="stat"><span class="num">4.4&ndash;39.2%</span><span class="lbl">modeled emissions cut from timing a job, depending on the grid</span></div>
+						</div>
+
+						<h3>The problem</h3>
+						<p>
+							A product carbon footprint for a machined part usually multiplies a handful of average values: kilograms of material, a generic energy-per-kilogram for machining, and an annual average grid factor. That hides three things a shop or a buyer actually cares about: which operations use the energy, how much the same part varies from run to run, and whether the hour you run the machine changes the emissions. Customers, supply-chain reporting and product passport rules are starting to ask for part-level numbers, so the gap between "average" and "measured" is becoming a practical problem, not just an academic one.
+						</p>
+
+						<h3>The case study</h3>
+						<p>
+							The test product was a small gear-type oil pump. The housing body and lid were CNC-machined from 6061 aluminum on a Hurco mill, and four internal parts (a drive gear, drive shaft, idle gear and idle shaft) were 3D-printed by FDM. Every part was made repeatedly so that variation between runs, not just a single number, could be measured.
+						</p>
+
+						<h3>How it works</h3>
+						<figure class="fig">
+							<img src="images/thesis/fig-pipeline.svg" alt="Diagram: a power meter, the CNC controller and the CAM program's operation IDs log onto one shared timeline; energy per operation and part feeds a life-cycle model, and grid emissions data decides when to run the job." />
+							<figcaption>Figure 1. The three data sources share one clock. Because each operation in the CAM program carries a unique ID that the controller reports while it runs, metered energy can be assigned to the operation that used it, with no extra sensors on the spindle.</figcaption>
+						</figure>
+						<ul>
+							<li><strong>Synchronized metering.</strong> A power meter on the machine logged active power and cumulative kWh once a second, alongside controller signals for spindle speed, axis loads and feed rate.</li>
+							<li><strong>Operation tracking.</strong> Each of the 45 machining operations was given a unique ID in the CAM program, so every second of the log is labeled with the operation that was cutting. Energy per operation comes from the meter's kWh readings inside each labeled block.</li>
+							<li><strong>Product footprint.</strong> Measured energy per part was pushed into an openLCA model of the pump alongside the material inputs, using scripts that update the model and rerun the impact calculation automatically.</li>
+							<li><strong>Carbon-aware scheduling.</strong> Using WattTime's 5-minute marginal emissions data for six US grid regions chosen to span hydro, solar, wind, gas-nuclear and coal-heavy systems, I simulated a 2-hour job that could start anywhere inside a 6:00 to 18:00 day shift and compared the best start time with practical scheduling rules.</li>
+						</ul>
+
+						<h3>Result 1: you can see where the energy goes</h3>
+						<figure class="fig">
+							<img src="images/thesis/fig-power-trace.svg" alt="Line chart of machine power over an 18-minute run of the pump body program, shaded by operation. Power holds near 1 to 1.5 kW during cutting, with brief spikes near 6 kW when the spindle starts." />
+							<figcaption>Figure 2. One complete run of the pump body's first program (366 Wh metered over 18 minutes). Shading shows the operation the controller reported. Drawn directly from the public raw logs.</figcaption>
+						</figure>
+						<p>
+							Two things stand out in the raw trace. First, roughing and profiling took about half the run time and almost two-thirds of the energy in this program, so that is where toolpath or parameter changes pay off. Second, power sits near 1 kW whether the machine is roughing, drilling or finishing, and the large spikes are the spindle spinning up, not cutting. Machine energy here tracks time on the machine much more than metal removed, which is why per-kilogram machining factors can miss badly for a specific part.
+						</p>
+
+						<h3>Result 2: for this part, the material decides the footprint</h3>
+						<p>
+							With the system boundary set to the aluminum stock plus the electricity to machine it, primary aluminum made up roughly 98% of the modeled cradle-to-gate footprint in the published analysis, and machining electricity about 2%. That ratio depends heavily on what the stock is: recycled aluminum carries a far smaller footprint than primary metal, so the same machining energy becomes a much bigger share. The practical lesson is to measure the process, but to treat material sourcing as the first lever for a metal part like this one.
+						</p>
+
+						<h3>Result 3: when you run the job matters, but only on some grids</h3>
+						<figure class="fig">
+							<img src="images/thesis/fig-scheduling.svg" alt="Bar chart of modeled emissions reductions for a 2-hour job in six US grid regions. Best possible start time ranges from 4.4% in MISO Indianapolis to 39.2% in SPP Kansas. Forecast-based scheduling captures 2.4% to 23.8%. A simple threshold rule ranges from minus 3.7% in ERCOT to 20%." />
+							<figcaption>Figure 3. Modeled reduction in marginal CO<sub>2</sub> emissions for a 2-hour job placed within a 6:00 to 18:00 shift, relative to starting at a random time in the shift. "Best possible" assumes perfect knowledge of the day ahead; the other two are rules a shop could actually run.</figcaption>
+						</figure>
+						<p>
+							The value of shifting a job is a property of the grid, not the factory. In wind- and solar-heavy regions (SPP Kansas, CAISO North, ERCOT North Central), the best start time cut modeled marginal emissions by about 31 to 39%. In the coal-heavy MISO Indianapolis region it was 4.4%, because the marginal generator barely changes over the day. Real schedulers capture less than the ideal: scheduling from the grid forecast averaged 11.6% across the six regions, while a simple "run when the signal is below a threshold" rule averaged 6.8% and actually increased emissions in ERCOT (&minus;3.7%), where a fixed threshold misread the grid.
+						</p>
+
+						<div class="takeaway">
+							<p><strong>Bottom line:</strong> part-level energy is cheap to measure with one meter and IDs that already live in the CAM program. For a primary-aluminum part, material choice dominates the footprint. Shifting flexible jobs is worth real emissions on renewable-heavy grids if you schedule from a forecast, and is close to worthless on coal-heavy ones.</p>
+						</div>
+
+						<h3>What it means outside the lab</h3>
+						<ul>
+							<li><strong>For machine shops and their customers:</strong> a retrofit power meter plus operation IDs gives a defensible, part-level energy number without instrumenting the spindle. That is the raw material for supplier carbon data requests and product passports.</li>
+							<li><strong>For design and sourcing:</strong> because energy tracks machine time, cutting cycle time and idle time is the process lever. For metal parts, specifying recycled or low-carbon stock usually matters more.</li>
+							<li><strong>For grid planning and demand flexibility:</strong> flexible industrial load is a regional resource. The same 2-hour shift that cuts marginal emissions by a fifth in a wind-heavy region does almost nothing on a coal-heavy grid, so programs that pay for flexibility should be judged region by region, and should use marginal, forecast-based signals rather than fixed thresholds.</li>
+						</ul>
+
+						<h3>My role</h3>
+						<p>
+							I designed and built the full pipeline: the meter and controller integration, the operation-ID tagging in the CAM programs, the Python processing that joins the logs and computes per-operation energy, the openLCA automation, and the multi-region scheduling analysis. I ran the machining and printing campaigns and wrote the thesis and the conference paper as lead author. The work was advised by Dr. Nathan Hartman and Dr. Heather Liddell at Purdue's Indiana Manufacturing Competitiveness Center.
+						</p>
+
+						<h3>Limits worth stating</h3>
+						<ul>
+							<li>One machine, one product family and one shop. The energy patterns are specific to this mill and these programs.</li>
+							<li>The footprint boundary covers material and process electricity only; coolant, tooling and transport are outside it.</li>
+							<li>Scheduling results are modeled from historical marginal emissions data for a single 2-hour reference job; they do not include labor, tariffs or production constraints.</li>
+						</ul>
+
+						<h3>Publication and code</h3>
+						<ul class="links-list">
+							<li><i class="fas fa-file-lines"></i> A. Morrissey et al., "Synchronized Power Metering and Operation Tracking for Product-Level Energy and Carbon Footprinting," ASME Manufacturing Science and Engineering Conference (MSEC 2026), paper MSEC2026-182984. Presented June 2026.</li>
+							<li><i class="fas fa-graduation-cap"></i> MS thesis, Purdue University, 2026: <a href="https://doi.org/10.25394/PGS.32114086" target="_blank" rel="noopener noreferrer">doi.org/10.25394/PGS.32114086</a></li>
+							<li><i class="fab fa-github"></i> Analysis code and raw CNC logs: <a href="https://github.com/ASM-21/Oil-Pump-and-WattTime-Sustainability-Scripts" target="_blank" rel="noopener noreferrer">ASM-21/Oil-Pump-and-WattTime-Sustainability-Scripts</a></li>
+						</ul>
+						<p style="font-size: 0.85rem; color: #777;">Figures 2 and 3 are rebuilt from the public repository by <code>scripts/build_thesis_figures.py</code> in this site's source.</p>
+
+						<a href="index.html#portfolio" class="back-button">Back to Portfolio</a>
+					</div>
+				</div>
+			</section>
+		</div>
+
+		<!-- Footer -->
+		<div id="footer">
+			<ul class="copyright">
+				<li>&copy; Andrew Morrissey. All rights reserved.</li><li>Design: <a href="http://html5up.net">HTML5 UP</a></li>
+			</ul>
+		</div>
+
+		<!-- Scripts -->
+		<script src="assets/js/jquery.min.js"></script>
+		<script src="assets/js/jquery.scrolly.min.js"></script>
+		<script src="assets/js/jquery.scrollex.min.js"></script>
+		<script src="assets/js/browser.min.js"></script>
+		<script src="assets/js/breakpoints.min.js"></script>
+		<script src="assets/js/util.js"></script>
+		<script src="assets/js/main.js"></script>
+	</body>
+</html>

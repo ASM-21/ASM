@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 330" font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" role="img" aria-labelledby="t1 d1">
+<title id="t1">How the measurement pipeline fits together</title>
+<desc id="d1">A power meter and the CNC controller log on one clock. Each operation in the CAM program carries an ID, so metered energy is split by operation and summed per part. Per-part energy feeds a life-cycle model, and grid emissions data decides when to run.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#666"/></marker></defs>
+<rect width="900" height="330" fill="#fff"/>
+<g fill="#f3f8f3" stroke="#4CAF50" stroke-width="1.5">
+<rect x="20" y="30" width="200" height="74" rx="8"/>
+<rect x="20" y="126" width="200" height="74" rx="8"/>
+<rect x="20" y="222" width="200" height="74" rx="8"/>
+</g>
+<g fill="#fff" stroke="#333" stroke-width="1.5">
+<rect x="300" y="100" width="220" height="110" rx="8"/>
+<rect x="600" y="30" width="270" height="110" rx="8"/>
+<rect x="600" y="186" width="270" height="110" rx="8"/>
+</g>
+<g fill="#222" text-anchor="middle">
+<text x="120" y="60" font-weight="600">Power meter</text><text x="120" y="82" fill="#555" font-size="13">kW and kWh, once a second</text>
+<text x="120" y="156" font-weight="600">CNC controller</text><text x="120" y="178" fill="#555" font-size="13">spindle, axis loads, feed</text>
+<text x="120" y="252" font-weight="600">CAM program</text><text x="120" y="274" fill="#555" font-size="13">an ID for every operation</text>
+<text x="410" y="138" font-weight="600">One shared timeline</text>
+<text x="410" y="162" fill="#555" font-size="13">metered energy split</text>
+<text x="410" y="180" fill="#555" font-size="13">by the active operation</text>
+<text x="735" y="68" font-weight="600">Energy per operation and part</text>
+<text x="735" y="92" fill="#555" font-size="13">into a product life-cycle model</text>
+<text x="735" y="110" fill="#555" font-size="13">with material and electricity</text>
+<text x="735" y="224" font-weight="600">When to run the job</text>
+<text x="735" y="248" fill="#555" font-size="13">marginal grid emissions</text>
+<text x="735" y="266" fill="#555" font-size="13">in six US regions</text>
+</g>
+<g stroke="#666" stroke-width="1.6" fill="none" marker-end="url(#a)">
+<path d="M220 67 C260 67 260 130 298 140"/>
+<path d="M220 163 L298 158"/>
+<path d="M220 259 C260 259 260 190 298 178"/>
+<path d="M520 135 C560 135 560 90 598 88"/>
+<path d="M520 178 C560 178 560 236 598 238"/>
+</g>
+</svg>
