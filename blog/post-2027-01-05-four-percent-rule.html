@@ -1,0 +1,204 @@
+<!DOCTYPE HTML>
+<html>
+	<head>
+		<title>Does the 4% retirement rule hold outside the US? - Andrew Morrissey</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+		<meta name="description" content="A 4% inflation-adjusted withdrawal from a 60/40 portfolio ran out within 30 years at least once in 15 of 16 countries. The US worst case is 3.73%, and the data can't tell 3% from 4.5%." />
+		<meta name="author" content="Andrew Morrissey" />
+		<meta property="og:type" content="article" />
+		<meta property="og:url" content="https://asm-21.github.io/ASM/blog/post-2027-01-05-four-percent-rule.html" />
+		<meta property="og:title" content="Does the 4% retirement rule hold outside the US?" />
+		<meta property="og:description" content="It failed at least once in 15 of 16 countries, and the US margin is inside the noise." />
+		<meta property="og:image" content="https://asm-21.github.io/ASM/images/Avatar_1.jpg" />
+		<link rel="stylesheet" href="../assets/css/main.css" />
+		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+		<style>
+			.post-container {
+				padding: 20px;
+				background: #f9f9f9;
+				border-radius: 10px;
+				box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+				margin-top: 20px;
+				max-width: 720px;
+			}
+			.post-meta { color: #aaa; font-size: 0.85em; margin-bottom: 1.5em; }
+			.post-meta .tag {
+				display: inline-block;
+				background: #e8f5e9;
+				color: #2e7d32;
+				border-radius: 12px;
+				padding: 2px 10px;
+				font-size: 0.8em;
+				margin-left: 6px;
+			}
+			.post-body h3 { color: #4CAF50; margin-top: 1.5em; }
+			.post-body p  { line-height: 1.7; color: #444; }
+			.post-body ul, .post-body ol { color: #444; line-height: 1.8; }
+			.post-body blockquote {
+				border-left: 4px solid #4CAF50;
+				padding: 0.5em 1em;
+				background: #eaf7ea;
+				border-radius: 0 6px 6px 0;
+				margin: 1em 0;
+				font-style: italic;
+				color: #555;
+			}
+			.post-body code {
+				background: #f0f0f0;
+				padding: 2px 6px;
+				border-radius: 3px;
+				font-family: monospace;
+				font-size: 0.9em;
+			}
+			.post-body img { max-width: 100%; border-radius: 8px; margin: 1em 0; }
+			.post-divider { border: none; border-top: 1px solid #ddd; margin: 2em 0; }
+			.back-button {
+				display: inline-block;
+				margin-top: 1.5em;
+				padding: 10px 20px;
+				background: #4CAF50;
+				color: #fff;
+				text-decoration: none;
+				border-radius: 5px;
+				transition: background 0.3s ease;
+			}
+			.back-button:hover { background: #45a049; }
+		</style>
+		<script async src="https://www.googletagmanager.com/gtag/js?id=GTM-N34CKH5Q"></script>
+		<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','GTM-N34CKH5Q');</script>
+	</head>
+	<body class="is-preload">
+
+		<div id="header">
+			<div class="top">
+				<div id="logo">
+					<span class="image avatar48"><img src="../images/Avatar_1.jpg" alt="" /></span>
+					<h1 id="title">Andrew Morrissey</h1>
+					<p>Mechanical Engineer</p>
+				</div>
+				<nav id="nav">
+					<ul>
+						<li><a href="../index.html#top"><span class="icon solid fa-home">Intro</span></a></li>
+						<li><a href="../index.html#portfolio"><span class="icon solid fa-th">Portfolio</span></a></li>
+						<li><a href="../index.html#tools"><span class="icon solid fa-wrench">Tools</span></a></li>
+						<li><a href="../index.html#blog"><span class="icon solid fa-pen-nib">Blog</span></a></li>
+						<li><a href="../index.html#about"><span class="icon solid fa-user">About Me</span></a></li>
+						<li><a href="../index.html#contact"><span class="icon solid fa-envelope">Contact</span></a></li>
+					</ul>
+				</nav>
+			</div>
+			<div class="bottom">
+				<ul class="icons">
+					<li><a href="https://www.linkedin.com/in/asmorrissey" class="icon brands fa-linkedin" target="_blank"><span class="label">LinkedIn</span></a></li>
+					<li><a href="mailto:asmspartan21@gmail.com" class="icon solid fa-envelope"><span class="label">Email</span></a></li>
+					<li><a href="https://github.com/ASM-21" class="icon brands fa-github" target="_blank"><span class="label">Github</span></a></li>
+				</ul>
+			</div>
+		</div>
+
+		<div id="main">
+			<section id="post" class="two">
+				<div class="container">
+					<header>
+						<h2>Does the 4% retirement rule hold outside the US?</h2>
+					</header>
+
+					<div class="post-container">
+						<p class="post-meta">
+							<i class="fas fa-calendar-alt"></i> January 5, 2027
+							<span class="tag">retirement</span>
+							<span class="tag">data</span>
+							<span class="tag">rules of thumb</span>
+						</p>
+
+						<div class="post-body">
+							<p>
+								Short answer: mostly no, and inside the US it holds by a margin the data can't measure. A 4% inflation-adjusted withdrawal from a 60/40 stock and bond portfolio ran out of money within 30 years at least once in 15 of the 16 countries I tested. The worst US retirement, which started in 1966, could have withdrawn 3.73% a year, but the uncertainty around that number runs from 2.07% to 4.67%.
+							</p>
+							<p>
+								This is historical research, not financial advice. It says what fixed withdrawal rules would have done in past data, not what rate is safe for anyone today.
+							</p>
+
+							<h3>The rule</h3>
+							<p>
+								The 4% rule says you can withdraw 4% of your portfolio in your first year of retirement, raise that dollar amount with inflation every year after, and not run out of money for 30 years. It traces back to Bengen (1994), who worked it out from US returns. It is one of the most repeated numbers in personal finance.
+							</p>
+							<p>
+								Where it came from raises two questions. Does it work in countries other than the US? And how precisely does the US record pin it down in the first place?
+							</p>
+
+							<h3>How I tested it</h3>
+							<p>
+								The repo, luckycentury, uses the Jorda-Schularick-Taylor (JST) Macrohistory database for annual real returns in 16 countries, plus monthly US data back to 1871. For each country and each start year, it finds the highest fixed real withdrawal that would have lasted the whole retirement, then takes the worst one. If that worst case is below 4%, the rule failed at least once in that country.
+							</p>
+							<p>
+								A single count like "15 of 16" depends on choices the analyst makes: the stock and bond split, the length of retirement, the failure threshold, whether the safe sleeve is bonds or bills, and how gaps in the data are handled. So instead of reporting one setup, I swept those choices across 400 configurations. I also ran a block bootstrap, which resamples chunks of history to see how much the answer moves if history had played out a little differently.
+							</p>
+							<p>
+								The repo has one track whose only job is to attack the others. It weakened my own US headline: an earlier version said the rule "fails by 27 basis points", which implied a precision the data doesn't have. That line was withdrawn and is kept on the findings page as a visible correction.
+							</p>
+
+							<h3>What came out</h3>
+							<ul>
+								<li><strong>Most countries fail.</strong> 15 of 16 at the baseline. A majority of countries failed in 95.2% of the 400 configurations, and the bootstrap puts the number of failing countries at 12 to 16.</li>
+								<li><strong>The one survivor barely survives.</strong> Denmark clears 4% at 4.003%, by less than half a basis point. 15 versus 16 is not a meaningful distinction.</li>
+								<li><strong>The US was lucky.</strong> Across all 400 configurations the US never ranked worse than 4th of 16 on its worst case. At baseline its annual floor is 3.75%, against 2.52% for the median country. A French retiree starting in 1943 could have sustained 0.32%.</li>
+								<li><strong>The US worst case is fuzzy.</strong> 3.73% for the 1966 cohort, with an interval of 2.07% to 4.67%. That interval can't tell 3% from 4.5%, and the repo flags it as probably too narrow.</li>
+							</ul>
+							<p>
+								The US number is loose because the sample is small. 1,829 months of US data give 1,470 overlapping 30-year windows, but only 5 that don't overlap. Every US distribution of retirement outcomes describes the shape of about five histories.
+							</p>
+							<p>
+								One result I didn't expect to matter as much: the order of returns. The same months that gave the 1966 retiree 3.73% would have supported 8.31% if they had arrived in reverse order.
+							</p>
+
+							<blockquote>
+								The 4% rule was calibrated on the country with one of the luckiest centuries in the sample.
+							</blockquote>
+
+							<h3>Where the rule still holds</h3>
+							<p>
+								It isn't wrong everywhere. The international result breaks only for shorter retirements with a lower bar: a 20- or 25-year horizon combined with a 3% or 3.5% threshold. And the typical US retiree did much better than 4%. The median 30-year US cohort could have sustained 6.26%, with an interval of 5.16% to 8.12%. The rule is a worst-case number from a good country, not a typical outcome.
+							</p>
+
+							<h3>What would change the verdict</h3>
+							<ul>
+								<li><strong>Different data.</strong> Everything rests on one dataset. The most useful test is running the headline on Dimson-Marsh-Staunton returns, a later JST release, or a country JST lacks. The repo's <code>replicate</code> command takes a four-column CSV for exactly this.</li>
+								<li><strong>The war gaps.</strong> JST has holes where the wars were (Germany 1944-48 and Japan 1946-47, among others), and windows that span a hole are dropped. That removes some of the worst retirements in exactly those countries, which is why the international figures are an upper bound.</li>
+								<li><strong>Real-life frictions.</strong> The model has no fees, no taxes and no change in spending. Fees and taxes push every number down. Flexible spending is the biggest lever a real retiree has, and it isn't modeled here.</li>
+							</ul>
+
+							<h3>Credit where it's due</h3>
+							<p>
+								The international finding isn't new. Pfau (2010) showed the same thing with Dimson-Marsh-Staunton data for 17 countries. What luckycentury adds is an independent dataset, a sweep of every analyst choice behind the count, an interval on the historical worst case itself, and an accounting of the windows lost to wartime gaps.
+							</p>
+							<p>
+								Code, pinned data sources and every number are at <a href="https://github.com/ASM-21/luckycentury" target="_blank">github.com/ASM-21/luckycentury</a>. It reproduces with three commands and no API keys. If you find a mistake, open an issue.
+							</p>
+
+							<hr class="post-divider" />
+							<p><em>This post is part of Rules of thumb, tested: each of my repos takes a rule people repeat and checks it on public data, with a verdict of holds, narrower than claimed, or fails. The rest are on <a href="https://github.com/ASM-21" target="_blank">GitHub</a>. Questions or corrections are welcome via the <a href="../index.html#contact">contact form</a>.</em></p>
+						</div>
+
+						<a href="index.html" class="back-button">← Back to Blog</a>
+					</div>
+				</div>
+			</section>
+		</div>
+
+		<div id="footer">
+			<ul class="copyright">
+				<li>&copy; Andrew Morrissey. All rights reserved.</li><li>Design: <a href="http://html5up.net">HTML5 UP</a></li>
+			</ul>
+		</div>
+
+		<script src="../assets/js/jquery.min.js"></script>
+		<script src="../assets/js/jquery.scrolly.min.js"></script>
+		<script src="../assets/js/jquery.scrollex.min.js"></script>
+		<script src="../assets/js/browser.min.js"></script>
+		<script src="../assets/js/breakpoints.min.js"></script>
+		<script src="../assets/js/util.js"></script>
+		<script src="../assets/js/main.js"></script>
+	</body>
+</html>

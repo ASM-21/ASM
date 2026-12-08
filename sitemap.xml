@@ -22,6 +22,14 @@
     <priority>0.9</priority>
   </url>
 
+  <!-- Blog -->
+  <url>
+    <loc>https://asm-21.github.io/ASM/blog/post-2027-01-05-four-percent-rule.html</loc>
+    <lastmod>2027-01-05</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
   <!-- Design Projects -->
   <url>
     <loc>https://asm-21.github.io/ASM/foot-pedal-rake.html</loc>
