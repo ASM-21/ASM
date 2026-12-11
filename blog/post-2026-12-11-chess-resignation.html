@@ -1,0 +1,198 @@
+<!DOCTYPE HTML>
+<html>
+	<head>
+		<title>Do online chess players defend lost positions better? - Andrew Morrissey</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+		<meta name="description" content="The same 730 titled players see 16.6% of their online losses end in checkmate and 4.3% of their classical ones. Over the board, they resign positions they would play out online." />
+		<meta name="author" content="Andrew Morrissey" />
+		<meta property="og:type" content="article" />
+		<meta property="og:url" content="https://asm-21.github.io/ASM/blog/post-2026-12-11-chess-resignation.html" />
+		<meta property="og:title" content="Do online chess players defend lost positions better?" />
+		<meta property="og:description" content="Same 730 titled players: 16.6% of online losses end in checkmate, 4.3% of classical ones. Over the board, they resign." />
+		<meta property="og:image" content="https://asm-21.github.io/ASM/images/Avatar_1.jpg" />
+		<link rel="stylesheet" href="../assets/css/main.css" />
+		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+		<style>
+			.post-container {
+				padding: 20px;
+				background: #f9f9f9;
+				border-radius: 10px;
+				box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+				margin-top: 20px;
+				max-width: 720px;
+			}
+			.post-meta { color: #aaa; font-size: 0.85em; margin-bottom: 1.5em; }
+			.post-meta .tag {
+				display: inline-block;
+				background: #e8f5e9;
+				color: #2e7d32;
+				border-radius: 12px;
+				padding: 2px 10px;
+				font-size: 0.8em;
+				margin-left: 6px;
+			}
+			.post-body h3 { color: #4CAF50; margin-top: 1.5em; }
+			.post-body p  { line-height: 1.7; color: #444; }
+			.post-body ul, .post-body ol { color: #444; line-height: 1.8; }
+			.post-body blockquote {
+				border-left: 4px solid #4CAF50;
+				padding: 0.5em 1em;
+				background: #eaf7ea;
+				border-radius: 0 6px 6px 0;
+				margin: 1em 0;
+				font-style: italic;
+				color: #555;
+			}
+			.post-body code {
+				background: #f0f0f0;
+				padding: 2px 6px;
+				border-radius: 3px;
+				font-family: monospace;
+				font-size: 0.9em;
+			}
+			.post-body img { max-width: 100%; border-radius: 8px; margin: 1em 0; }
+			.post-divider { border: none; border-top: 1px solid #ddd; margin: 2em 0; }
+			.back-button {
+				display: inline-block;
+				margin-top: 1.5em;
+				padding: 10px 20px;
+				background: #4CAF50;
+				color: #fff;
+				text-decoration: none;
+				border-radius: 5px;
+				transition: background 0.3s ease;
+			}
+			.back-button:hover { background: #45a049; }
+		</style>
+		<script async src="https://www.googletagmanager.com/gtag/js?id=GTM-N34CKH5Q"></script>
+		<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','GTM-N34CKH5Q');</script>
+	</head>
+	<body class="is-preload">
+
+		<div id="header">
+			<div class="top">
+				<div id="logo">
+					<span class="image avatar48"><img src="../images/Avatar_1.jpg" alt="" /></span>
+					<h1 id="title">Andrew Morrissey</h1>
+					<p>Mechanical Engineer</p>
+				</div>
+				<nav id="nav">
+					<ul>
+						<li><a href="../index.html#top"><span class="icon solid fa-home">Intro</span></a></li>
+						<li><a href="../index.html#portfolio"><span class="icon solid fa-th">Portfolio</span></a></li>
+						<li><a href="../index.html#tools"><span class="icon solid fa-wrench">Tools</span></a></li>
+						<li><a href="../index.html#blog"><span class="icon solid fa-pen-nib">Blog</span></a></li>
+						<li><a href="../index.html#about"><span class="icon solid fa-user">About Me</span></a></li>
+						<li><a href="../index.html#contact"><span class="icon solid fa-envelope">Contact</span></a></li>
+					</ul>
+				</nav>
+			</div>
+			<div class="bottom">
+				<ul class="icons">
+					<li><a href="https://www.linkedin.com/in/asmorrissey" class="icon brands fa-linkedin" target="_blank"><span class="label">LinkedIn</span></a></li>
+					<li><a href="mailto:asmspartan21@gmail.com" class="icon solid fa-envelope"><span class="label">Email</span></a></li>
+					<li><a href="https://github.com/ASM-21" class="icon brands fa-github" target="_blank"><span class="label">Github</span></a></li>
+				</ul>
+			</div>
+		</div>
+
+		<div id="main">
+			<section id="post" class="two">
+				<div class="container">
+					<header>
+						<h2>Do online chess players defend lost positions better?</h2>
+					</header>
+
+					<div class="post-container">
+						<p class="post-meta">
+							<i class="fas fa-calendar-alt"></i> December 11, 2026
+							<span class="tag">chess</span>
+							<span class="tag">data</span>
+							<span class="tag">rules of thumb</span>
+						</p>
+
+						<div class="post-body">
+							<p>
+								No. They just don't resign. I matched 730 titled players across chess.com's online Titled Tuesday and their classical tournament games, linked by FIDE ID, and looked only at games they lost. 16.6% of their online losses ended in checkmate. 4.3% of their classical losses did. Same people on both sides, so skill is held fixed. Over the board, they resign positions they would play out online.
+							</p>
+
+							<h3>The rule</h3>
+							<p>
+								Anyone who plays both online and over the board notices that lost positions get saved (drawn or won) far more often online. In the data behind this post, once a position is clearly lost (worse than -500 centipawns by engine evaluation, roughly five pawns down), it is still saved about 19% of the time online and about 7% of the time in classical over-the-board play.
+							</p>
+							<p>
+								The usual explanation is about skill: online players are scrappier defenders, or online opponents are sloppier at converting. I wanted to know whether that holds up, or whether something simpler is going on.
+							</p>
+
+							<h3>How I tested it</h3>
+							<p>
+								The repo, deadlost, tests chess folk wisdom on public games with Stockfish 16 as the referee. A naive online versus over-the-board comparison mixes everything at once: rating, time control and who is playing. So the cleanest test compares players with themselves.
+							</p>
+							<p>
+								The Week in Chess (TWIC) records classical tournament games by player name. Chess.com's Titled Tuesday exports carry FIDE IDs and each player's final clock. Linking the two by FIDE ID gives 730 titled players who appear in both.
+							</p>
+							<p>
+								The harder part is measuring resignation. Over-the-board game records have no tag saying how a game ended. But a checkmate is visible in the score itself: the last move carries a "#". I checked that marker against a full board replay in a random sample of 4,000 games, and against Lichess's own termination tag in all 18,537 Lichess games in the study. It agreed every time. So "share of losses that end in checkmate" is a clean measure of how often a player played a lost game to the very end.
+							</p>
+
+							<h3>What came out</h3>
+							<ul>
+								<li><strong>The gap is large.</strong> 16.6% of these players' online losses end in mate, against 4.3% of their classical ones: a difference of 12.4 points (interval 11.2 to 13.5).</li>
+								<li><strong>It isn't speed.</strong> 154 of these players also have over-the-board blitz games. Against those, the online share is 17.4% and the over-the-board share 6.7%, still a gap of 10.7 points (8.3 to 13.3). Same time control, different medium, same pattern.</li>
+								<li><strong>Online, the clock is part of it.</strong> About 30% of online losses in this group are time forfeits. Playing on in blitz is partly a bet that your opponent's clock runs out first. That's why the checkmate comparison is the clean estimate, and comparisons of resignation rates are only bounds.</li>
+								<li><strong>Over the board, flagging is rare at the first time control.</strong> Classical games have a time control at move 40, so a flag there leaves a mark in the move list. At most 0.35% of classical losses are time forfeits at that control. What the control does show is players reaching move 40 in a lost position and then stopping.</li>
+							</ul>
+
+							<blockquote>
+								"Saving lost positions" measures whether conceding is the norm in a setting, not defensive skill.
+							</blockquote>
+
+							<h3>Where the rule still holds</h3>
+							<p>
+								The observation is real: lost positions really are saved more often online. What fails is the explanation. And real comebacks do happen. In the rapid Lichess games, where the clock matters less, 67% of saved lost positions were won on the board and 20% because the opponent ran out of time. Playing on isn't irrational; it just isn't evidence that online players defend better.
+							</p>
+
+							<h3>What would change the verdict</h3>
+							<ul>
+								<li><strong>Late time forfeits over the board.</strong> The move-40 test bounds flags at the first control, not in a second session or a sudden-death finish, which leave no mark in the move list. For those to close the gap on their own, 40.7% of these players' classical losses would have to be time forfeits, which is more common than in three-minute online blitz.</li>
+								<li><strong>A different population.</strong> Players active in both formats are a selected, mostly titled group. Club players might behave differently.</li>
+								<li><strong>Better source data.</strong> Both game collections come from public mirrors. A full Lichess monthly database would let the repo answer questions it currently leaves open, such as how errors depend on the remaining clock.</li>
+							</ul>
+
+							<h3>What else is in the repo</h3>
+							<p>
+								deadlost tests nine claims, and only this one is new. The other eight check known results, like blunder rate falling steeply with rating, and the repo labels each one as a replication, a borderline result or a null. Two literature searches turned up no earlier study comparing how often lost games are played to mate across formats. The closest work studies resignation online only (Purohit and Srivastava, 2026), or compares the same players online and over the board on move quality rather than how games end (Künn, Seel and Zegners, 2022).
+							</p>
+							<p>
+								It also lists seven claims I published and later withdrew. Three of them came from a single cause: from 2020, TWIC quietly became mostly online blitz, and my early analysis treated it as classical chess. Each withdrawn claim is now pinned by a test so it can't come back.
+							</p>
+							<p>
+								Code, results and the committed Stockfish output (about two hours of engine time, so you don't have to rerun it) are at <a href="https://github.com/ASM-21/deadlost" target="_blank">github.com/ASM-21/deadlost</a>. There's an issue template for challenging a finding.
+							</p>
+
+							<hr class="post-divider" />
+							<p><em>This post is part of Rules of thumb, tested: each of my repos takes a rule people repeat and checks it on public data, with a verdict of holds, narrower than claimed, or fails. The rest are on <a href="https://github.com/ASM-21" target="_blank">GitHub</a>. Questions or corrections are welcome via the <a href="../index.html#contact">contact form</a>.</em></p>
+						</div>
+
+						<a href="index.html" class="back-button">← Back to Blog</a>
+					</div>
+				</div>
+			</section>
+		</div>
+
+		<div id="footer">
+			<ul class="copyright">
+				<li>&copy; Andrew Morrissey. All rights reserved.</li><li>Design: <a href="http://html5up.net">HTML5 UP</a></li>
+			</ul>
+		</div>
+
+		<script src="../assets/js/jquery.min.js"></script>
+		<script src="../assets/js/jquery.scrolly.min.js"></script>
+		<script src="../assets/js/jquery.scrollex.min.js"></script>
+		<script src="../assets/js/browser.min.js"></script>
+		<script src="../assets/js/breakpoints.min.js"></script>
+		<script src="../assets/js/util.js"></script>
+		<script src="../assets/js/main.js"></script>
+	</body>
+</html>

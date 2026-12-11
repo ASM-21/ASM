@@ -24,6 +24,30 @@
 
   <!-- Blog -->
   <url>
+    <loc>https://asm-21.github.io/ASM/blog/post-2026-12-11-clean-grid-battery.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://asm-21.github.io/ASM/blog/post-2026-12-11-chess-resignation.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://asm-21.github.io/ASM/blog/post-2026-12-11-ev-tou-timers.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://asm-21.github.io/ASM/blog/post-2026-12-11-saidi-rankings.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://asm-21.github.io/ASM/blog/post-2026-12-08-four-percent-rule.html</loc>
     <lastmod>2026-12-08</lastmod>
     <changefreq>yearly</changefreq>

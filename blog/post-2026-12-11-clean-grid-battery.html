@@ -1,0 +1,201 @@
+<!DOCTYPE HTML>
+<html>
+	<head>
+		<title>Does charging a battery when the grid is "clean" cut emissions? - Andrew Morrissey</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+		<meta name="description" content="Scheduled on the published average carbon signal, a battery raised marginal emissions in 11 of 13 grid regions. What predicts it is how the average and marginal signals line up, not how clean the grid is." />
+		<meta name="author" content="Andrew Morrissey" />
+		<meta property="og:type" content="article" />
+		<meta property="og:url" content="https://asm-21.github.io/ASM/blog/post-2026-12-11-clean-grid-battery.html" />
+		<meta property="og:title" content="Does charging a battery when the grid is &quot;clean&quot; cut emissions?" />
+		<meta property="og:description" content="On the published average carbon signal, a battery raised marginal emissions in 11 of 13 grid regions." />
+		<meta property="og:image" content="https://asm-21.github.io/ASM/images/Avatar_1.jpg" />
+		<link rel="stylesheet" href="../assets/css/main.css" />
+		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+		<style>
+			.post-container {
+				padding: 20px;
+				background: #f9f9f9;
+				border-radius: 10px;
+				box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+				margin-top: 20px;
+				max-width: 720px;
+			}
+			.post-meta { color: #aaa; font-size: 0.85em; margin-bottom: 1.5em; }
+			.post-meta .tag {
+				display: inline-block;
+				background: #e8f5e9;
+				color: #2e7d32;
+				border-radius: 12px;
+				padding: 2px 10px;
+				font-size: 0.8em;
+				margin-left: 6px;
+			}
+			.post-body h3 { color: #4CAF50; margin-top: 1.5em; }
+			.post-body p  { line-height: 1.7; color: #444; }
+			.post-body ul, .post-body ol { color: #444; line-height: 1.8; }
+			.post-body blockquote {
+				border-left: 4px solid #4CAF50;
+				padding: 0.5em 1em;
+				background: #eaf7ea;
+				border-radius: 0 6px 6px 0;
+				margin: 1em 0;
+				font-style: italic;
+				color: #555;
+			}
+			.post-body code {
+				background: #f0f0f0;
+				padding: 2px 6px;
+				border-radius: 3px;
+				font-family: monospace;
+				font-size: 0.9em;
+			}
+			.post-body img { max-width: 100%; border-radius: 8px; margin: 1em 0; }
+			.post-divider { border: none; border-top: 1px solid #ddd; margin: 2em 0; }
+			.back-button {
+				display: inline-block;
+				margin-top: 1.5em;
+				padding: 10px 20px;
+				background: #4CAF50;
+				color: #fff;
+				text-decoration: none;
+				border-radius: 5px;
+				transition: background 0.3s ease;
+			}
+			.back-button:hover { background: #45a049; }
+		</style>
+		<script async src="https://www.googletagmanager.com/gtag/js?id=GTM-N34CKH5Q"></script>
+		<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','GTM-N34CKH5Q');</script>
+	</head>
+	<body class="is-preload">
+
+		<div id="header">
+			<div class="top">
+				<div id="logo">
+					<span class="image avatar48"><img src="../images/Avatar_1.jpg" alt="" /></span>
+					<h1 id="title">Andrew Morrissey</h1>
+					<p>Mechanical Engineer</p>
+				</div>
+				<nav id="nav">
+					<ul>
+						<li><a href="../index.html#top"><span class="icon solid fa-home">Intro</span></a></li>
+						<li><a href="../index.html#portfolio"><span class="icon solid fa-th">Portfolio</span></a></li>
+						<li><a href="../index.html#tools"><span class="icon solid fa-wrench">Tools</span></a></li>
+						<li><a href="../index.html#blog"><span class="icon solid fa-pen-nib">Blog</span></a></li>
+						<li><a href="../index.html#about"><span class="icon solid fa-user">About Me</span></a></li>
+						<li><a href="../index.html#contact"><span class="icon solid fa-envelope">Contact</span></a></li>
+					</ul>
+				</nav>
+			</div>
+			<div class="bottom">
+				<ul class="icons">
+					<li><a href="https://www.linkedin.com/in/asmorrissey" class="icon brands fa-linkedin" target="_blank"><span class="label">LinkedIn</span></a></li>
+					<li><a href="mailto:asmspartan21@gmail.com" class="icon solid fa-envelope"><span class="label">Email</span></a></li>
+					<li><a href="https://github.com/ASM-21" class="icon brands fa-github" target="_blank"><span class="label">Github</span></a></li>
+				</ul>
+			</div>
+		</div>
+
+		<div id="main">
+			<section id="post" class="two">
+				<div class="container">
+					<header>
+						<h2>Does charging a battery when the grid is "clean" cut emissions?</h2>
+					</header>
+
+					<div class="post-container">
+						<p class="post-meta">
+							<i class="fas fa-calendar-alt"></i> December 11, 2026
+							<span class="tag">emissions</span>
+							<span class="tag">data</span>
+							<span class="tag">rules of thumb</span>
+						</p>
+
+						<div class="post-body">
+							<p>
+								Usually not, if "clean" means the published average carbon intensity. Scheduling a battery to charge in the hours when that signal is low and discharge when it is high raised the emissions it actually caused in 11 of 13 grid regions I tested. That this can happen is already published. What I added is a 13-region measurement and a simple test that predicts where it happens.
+							</p>
+							<p>
+								This is a personal project, separate from my work. It uses public data only.
+							</p>
+
+							<h3>The rule</h3>
+							<p>
+								Services like Electricity Maps, and many grid operators, publish an hourly carbon intensity: the average emissions of everything generating that hour. Carbon-aware software uses it to time flexible load like a home battery or EV charging. The idea is simple: use power when the grid is clean, and you cut emissions.
+							</p>
+							<p>
+								The catch is that the emissions a shifted load causes are set by the marginal generator, the plant that ramps up or down in response to it. The average and the marginal signal can disagree badly.
+							</p>
+
+							<h3>How I tested it</h3>
+							<p>
+								The study is carbon-signal-atlas, one of three in a repo called screenblind. It uses hourly CarbonCast data, 17,544 hours per region covering 2020 and 2021, for 13 grid regions: 7 US balancing authorities, 5 European bidding zones and 1 Australian region. For each region I estimated an hour-of-day marginal emissions profile with a regression that controls for renewable ramps, then ran a battery that cycles once a day in 4-hour blocks at 88% round-trip efficiency.
+							</p>
+							<p>
+								The battery is scheduled on the average signal and scored on the marginal one; score a scheduler on its own signal and it always wins. Regions where the marginal regression explains too little (R² below 0.5) are flagged and kept out of the reported ranges. I then re-ran everything under three other dispatch rules, such as a battery that must charge before it discharges.
+							</p>
+
+							<h3>What came out</h3>
+							<ul>
+								<li><strong>The average signal backfires in most regions.</strong> 11 of 13 under the headline dispatcher, and 11 to 12 of 13 under every alternative. The median penalty is 15.1%, falling to 9.4% under the most realistic dispatcher. PJM goes from 28.2% to 12.7%.</li>
+								<li><strong>There are two ways to fail.</strong> In 9 of 13 regions the average signal picks the wrong hours, so the battery charges when marginal emissions are higher. In NYISO and the Netherlands it picks the right hours, but the gain is too small to cover a 13.6% round-trip loss floor.</li>
+								<li><strong>The right signal isn't always enough.</strong> In Germany and Poland a scheduler with perfect knowledge of the marginal signal still raises emissions. Poland's marginal profile varies by only 2.3% of its mean across the day.</li>
+								<li><strong>Signal shape predicts the damage. Grid cleanliness doesn't.</strong> A region's zero-carbon share correlates with the penalty at r = -0.40. The hourly correlation between its average and marginal profiles correlates at r = -0.91. Under the alternative dispatchers that predictor stays between -0.83 and -0.91, while the clean-share correlation decays to -0.11.</li>
+							</ul>
+
+							<blockquote>
+								You can screen a grid with two 24-hour profiles and no dispatch model: if the average and marginal signals don't line up, scheduling on the average will hurt.
+							</blockquote>
+
+							<h3>What failed: my own headline, twice</h3>
+							<p>
+								The first version covered only the seven US regions and reported that the inversion held everywhere. Adding six regions outside the US falsified that. The universal claim was an artifact of which grids I sampled, and the retraction stays in the README on purpose.
+							</p>
+							<p>
+								The next version named Spain and Sweden as genuine counterexamples. Neither held up. Spain's result flips with the dispatcher: it helps by 2.9% when the battery may discharge before it charges, and hurts by 7.6% once charging must come first. Sweden helps under every dispatcher, but its marginal fit has an R² of 0.29, below the repo's own 0.5 gate, so it can't carry a claim in either direction. There is no robust counterexample among the regions with a usable fit.
+							</p>
+							<p>
+								The literature search, run after the results existed, also cost the study its framing. Jiang et al. (ACM e-Energy 2025) and an ACM e-Energy 2024 paper had already shown that average-signal load shifting can be counterproductive. The repo now leads with those citations.
+							</p>
+
+							<h3>Where the rule still holds</h3>
+							<p>
+								Shifting load toward low-emission hours is the right idea. The trouble is the signal. Where the average and marginal profiles agree, as they do in Spain, the average signal picks roughly the right hours, and Spain is the one region with a usable fit where it helped under the headline dispatcher. Real-time marginal estimates would also beat the hour-of-day profiles used here.
+							</p>
+
+							<h3>What would change the verdict</h3>
+							<ul>
+								<li><strong>Interchange data.</strong> CarbonCast has no demand column, so total generation stands in for load. That understates marginal emissions in import-heavy grids like the Netherlands and Germany. EIA-930 and ENTSO-E interchange data would fix it.</li>
+								<li><strong>Newer years.</strong> 2020 and 2021 include pandemic load patterns, and California, Texas and Germany have added a lot of storage and renewables since.</li>
+								<li><strong>One region that breaks the mechanism.</strong> A grid where the average signal cuts marginal emissions while the two hourly signals are anti-correlated would falsify the predictor.</li>
+							</ul>
+							<p>
+								Code, data and a claim checker that recomputes every quoted number are at <a href="https://github.com/ASM-21/screenblind" target="_blank">github.com/ASM-21/screenblind</a>, in the carbon-signal-atlas folder. The repo's other two studies test the 15% interconnection screen and net metering export credits. If you find a mistake, open an issue.
+							</p>
+
+							<hr class="post-divider" />
+							<p><em>This post is part of Rules of thumb, tested: each of my repos takes a rule people repeat and checks it on public data, with a verdict of holds, narrower than claimed, or fails. The rest are on <a href="https://github.com/ASM-21" target="_blank">GitHub</a>. Questions or corrections are welcome via the <a href="../index.html#contact">contact form</a>.</em></p>
+						</div>
+
+						<a href="index.html" class="back-button">← Back to Blog</a>
+					</div>
+				</div>
+			</section>
+		</div>
+
+		<div id="footer">
+			<ul class="copyright">
+				<li>&copy; Andrew Morrissey. All rights reserved.</li><li>Design: <a href="http://html5up.net">HTML5 UP</a></li>
+			</ul>
+		</div>
+
+		<script src="../assets/js/jquery.min.js"></script>
+		<script src="../assets/js/jquery.scrolly.min.js"></script>
+		<script src="../assets/js/jquery.scrollex.min.js"></script>
+		<script src="../assets/js/browser.min.js"></script>
+		<script src="../assets/js/breakpoints.min.js"></script>
+		<script src="../assets/js/util.js"></script>
+		<script src="../assets/js/main.js"></script>
+	</body>
+</html>
