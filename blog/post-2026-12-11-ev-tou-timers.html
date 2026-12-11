@@ -1,0 +1,202 @@
+<!DOCTYPE HTML>
+<html>
+	<head>
+		<title>Do time-of-use timers ease EV load on a feeder? - Andrew Morrissey</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+		<meta name="description" content="On 300 synthetic feeders, one shared off-peak start time made the median feeder hit its limit at 15.2% EV adoption, against 22.5% unmanaged. Staggering the start across four groups lifted it to 25.8%." />
+		<meta name="author" content="Andrew Morrissey" />
+		<meta property="og:type" content="article" />
+		<meta property="og:url" content="https://asm-21.github.io/ASM/blog/post-2026-12-11-ev-tou-timers.html" />
+		<meta property="og:title" content="Do time-of-use timers ease EV load on a feeder?" />
+		<meta property="og:description" content="One shared off-peak start time made feeders hit their limit at lower EV adoption than no timer at all. Staggering fixed it." />
+		<meta property="og:image" content="https://asm-21.github.io/ASM/images/Avatar_1.jpg" />
+		<link rel="stylesheet" href="../assets/css/main.css" />
+		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+		<style>
+			.post-container {
+				padding: 20px;
+				background: #f9f9f9;
+				border-radius: 10px;
+				box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+				margin-top: 20px;
+				max-width: 720px;
+			}
+			.post-meta { color: #aaa; font-size: 0.85em; margin-bottom: 1.5em; }
+			.post-meta .tag {
+				display: inline-block;
+				background: #e8f5e9;
+				color: #2e7d32;
+				border-radius: 12px;
+				padding: 2px 10px;
+				font-size: 0.8em;
+				margin-left: 6px;
+			}
+			.post-body h3 { color: #4CAF50; margin-top: 1.5em; }
+			.post-body p  { line-height: 1.7; color: #444; }
+			.post-body ul, .post-body ol { color: #444; line-height: 1.8; }
+			.post-body blockquote {
+				border-left: 4px solid #4CAF50;
+				padding: 0.5em 1em;
+				background: #eaf7ea;
+				border-radius: 0 6px 6px 0;
+				margin: 1em 0;
+				font-style: italic;
+				color: #555;
+			}
+			.post-body code {
+				background: #f0f0f0;
+				padding: 2px 6px;
+				border-radius: 3px;
+				font-family: monospace;
+				font-size: 0.9em;
+			}
+			.post-body img { max-width: 100%; border-radius: 8px; margin: 1em 0; }
+			.post-divider { border: none; border-top: 1px solid #ddd; margin: 2em 0; }
+			.back-button {
+				display: inline-block;
+				margin-top: 1.5em;
+				padding: 10px 20px;
+				background: #4CAF50;
+				color: #fff;
+				text-decoration: none;
+				border-radius: 5px;
+				transition: background 0.3s ease;
+			}
+			.back-button:hover { background: #45a049; }
+		</style>
+		<script async src="https://www.googletagmanager.com/gtag/js?id=GTM-N34CKH5Q"></script>
+		<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','GTM-N34CKH5Q');</script>
+	</head>
+	<body class="is-preload">
+
+		<div id="header">
+			<div class="top">
+				<div id="logo">
+					<span class="image avatar48"><img src="../images/Avatar_1.jpg" alt="" /></span>
+					<h1 id="title">Andrew Morrissey</h1>
+					<p>Mechanical Engineer</p>
+				</div>
+				<nav id="nav">
+					<ul>
+						<li><a href="../index.html#top"><span class="icon solid fa-home">Intro</span></a></li>
+						<li><a href="../index.html#portfolio"><span class="icon solid fa-th">Portfolio</span></a></li>
+						<li><a href="../index.html#tools"><span class="icon solid fa-wrench">Tools</span></a></li>
+						<li><a href="../index.html#blog"><span class="icon solid fa-pen-nib">Blog</span></a></li>
+						<li><a href="../index.html#about"><span class="icon solid fa-user">About Me</span></a></li>
+						<li><a href="../index.html#contact"><span class="icon solid fa-envelope">Contact</span></a></li>
+					</ul>
+				</nav>
+			</div>
+			<div class="bottom">
+				<ul class="icons">
+					<li><a href="https://www.linkedin.com/in/asmorrissey" class="icon brands fa-linkedin" target="_blank"><span class="label">LinkedIn</span></a></li>
+					<li><a href="mailto:asmspartan21@gmail.com" class="icon solid fa-envelope"><span class="label">Email</span></a></li>
+					<li><a href="https://github.com/ASM-21" class="icon brands fa-github" target="_blank"><span class="label">Github</span></a></li>
+				</ul>
+			</div>
+		</div>
+
+		<div id="main">
+			<section id="post" class="two">
+				<div class="container">
+					<header>
+						<h2>Do time-of-use timers ease EV load on a feeder?</h2>
+					</header>
+
+					<div class="post-container">
+						<p class="post-meta">
+							<i class="fas fa-calendar-alt"></i> December 11, 2026
+							<span class="tag">power systems</span>
+							<span class="tag">data</span>
+							<span class="tag">rules of thumb</span>
+						</p>
+
+						<div class="post-body">
+							<p>
+								Not when every timer starts at the same minute. On a population of 300 synthetic distribution feeders, a time-of-use timer with one shared off-peak start time made the median feeder hit its first limit at 15.2% EV adoption, against 22.5% with no management at all. It was worse than doing nothing on 63% of feeders. Staggering the start time across four customer groups, at the same prices, lifted the median to 25.8%.
+							</p>
+							<p>
+								This is a personal project, separate from my work. It uses public data and models that are labeled as models.
+							</p>
+
+							<h3>The rule</h3>
+							<p>
+								Time-of-use rates charge less for electricity overnight, and many EVs and chargers have a timer to start charging when the off-peak window opens. The intuition is that this moves charging out of the evening peak and eases the load on the local grid.
+							</p>
+							<p>
+								A feeder sees something different. If every car on a street starts charging at the same minute, the evening peak is replaced by a new one when the window opens, and it can be taller.
+							</p>
+
+							<h3>How I tested it</h3>
+							<p>
+								The repo, saturationpoint, puts EV charging, heat pumps and a data-center-scale point load on the same 300 synthetic 12.47 kV feeders, and measures one thing for all of them: the adoption level at which a feeder first hits a steady-state limit. That means a line over its ampacity, a service transformer over nameplate, or a customer's voltage below 0.95 per unit.
+							</p>
+							<p>
+								Charging energy and power come from 49,864 sessions in the public ACN-Data set. Those are workplace sessions, so home arrival times are assumed, and checked against UK and US field trials. The model runs hourly over each feeder's coldest and hottest design day from real weather files. I compared four strategies: unmanaged charging, a single-boundary timer, feeder-level valley filling, and a timer staggered across four groups. The timer and staggering directions held in all 10 variants of the analyst choices behind them.
+							</p>
+
+							<h3>What came out</h3>
+							<ul>
+								<li><strong>The single timer is worse than nothing.</strong> Median saturation falls from 22.5% to 15.2%, and at 40% adoption the feeder peak is 1.14x the unmanaged peak.</li>
+								<li><strong>It's synchronization, not time-of-use.</strong> With only 30% of drivers responding to the timer, the peak drops to 0.97x unmanaged. A random delay of up to 600 seconds removes 87% of the switch-on step but leaves the peak at 1.19x unmanaged, still worse on 93% of feeders. Parity takes a spread of about three hours.</li>
+								<li><strong>The hourly model is the kind estimate.</strong> A separate 1-minute simulation puts the timer spike at 1.20x its own hourly average, against 1.10x for unmanaged charging, so the real effect is a little larger.</li>
+								<li><strong>Staggering fixes it with no hardware.</strong> Four groups with different start times raise median saturation to 25.8% and bring the feeder peak below the unmanaged one. The median paired gain over the single timer is +7.4 points.</li>
+								<li><strong>Smarter control has its own blind spot.</strong> Valley filling at the feeder head does best at the median (38.2%), but is worse than unmanaged on 13% of feeders, because it flattens the feeder without seeing which service transformer the load lands on.</li>
+							</ul>
+
+							<blockquote>
+								The problem isn't the off-peak price. It's everyone starting at the same minute.
+							</blockquote>
+
+							<h3>What failed, and what moved</h3>
+							<p>
+								The levels move a long way; the directions don't. The 22.5% figure holds service transformers to nameplate, a planning convention rather than a thermal limit. Held instead to the IEEE C57.91 normal-life temperature and aging limits, the median feeder reaches 78.7%, and the timer is still worse than unmanaged charging on 67% of feeders.
+							</p>
+							<p>
+								The synthetic feeders are also lighter than real ones. On seven public utility-derived test circuits, 6 of 7 were already over a steady-state limit before adding any EV. The timer direction held on 3 of the 5 circuits where it could be tested, and staggering beat the timer on 5 of 5. On one NREL SMART-DS feeder, both directions held.
+							</p>
+							<p>
+								A bug changed the staggering number before release: the fourth group's midnight start was being read as "any time after midnight", so that group was charging on arrival. Fixing it moved the median gain from +6.4 to +7.4 points. Staggering is also the least stable level in the robustness sweep: on a resampled population the gain is +2.6 points, still positive but on only 60% of feeders.
+							</p>
+
+							<h3>Where the rule still holds</h3>
+							<p>
+								Time-of-use itself isn't the problem. Once responses are spread out, by partial participation, by timers set across a window or by staggered start times, the new peak falls back to about the unmanaged one or below it. None of the mechanism is new: Jones et al. (2022) found peaks up to 20% higher on 10 US feeders, and EV Project home charging data spiked right at a midnight off-peak start. What the repo adds is the test across a population of feeders, including staggered start times, which are a published tariff design.
+							</p>
+
+							<h3>What would change the verdict</h3>
+							<ul>
+								<li><strong>Real feeder data.</strong> The public circuits bracket the synthetic levels, the utility-derived ones far below and the SMART-DS feeder near the middle. Neither says which a given utility's feeders resemble.</li>
+								<li><strong>Home charging data.</strong> Measured US home arrival and plug-in times would replace the assumed ones.</li>
+								<li><strong>Beyond steady state.</strong> The model is hourly, with no mid-line regulators, protection or dynamics.</li>
+							</ul>
+							<p>
+								The repo also covers heat pumps, data-center-scale loads (the median feeder hosts 3.1 MW; none hosts 25 MW) and who pays for upgrades. Code, results and a claim checker that rebuilds every number in the prose are at <a href="https://github.com/ASM-21/saturationpoint" target="_blank">github.com/ASM-21/saturationpoint</a>. If you find a mistake, open an issue.
+							</p>
+
+							<hr class="post-divider" />
+							<p><em>This post is part of Rules of thumb, tested: each of my repos takes a rule people repeat and checks it on public data, with a verdict of holds, narrower than claimed, or fails. The rest are on <a href="https://github.com/ASM-21" target="_blank">GitHub</a>. Questions or corrections are welcome via the <a href="../index.html#contact">contact form</a>.</em></p>
+						</div>
+
+						<a href="index.html" class="back-button">← Back to Blog</a>
+					</div>
+				</div>
+			</section>
+		</div>
+
+		<div id="footer">
+			<ul class="copyright">
+				<li>&copy; Andrew Morrissey. All rights reserved.</li><li>Design: <a href="http://html5up.net">HTML5 UP</a></li>
+			</ul>
+		</div>
+
+		<script src="../assets/js/jquery.min.js"></script>
+		<script src="../assets/js/jquery.scrolly.min.js"></script>
+		<script src="../assets/js/jquery.scrollex.min.js"></script>
+		<script src="../assets/js/browser.min.js"></script>
+		<script src="../assets/js/breakpoints.min.js"></script>
+		<script src="../assets/js/util.js"></script>
+		<script src="../assets/js/main.js"></script>
+	</body>
+</html>
