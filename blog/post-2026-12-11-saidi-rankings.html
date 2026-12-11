@@ -1,0 +1,207 @@
+<!DOCTYPE HTML>
+<html>
+	<head>
+		<title>Does SAIDI tell you which utility is more reliable? - Andrew Morrissey</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+		<meta name="description" content="Rank large utilities on the other published SAIDI series and 40 to 57% of them change quartile. What the major event day rule does to reliability rankings, tested on 6,245 EIA filings." />
+		<meta name="author" content="Andrew Morrissey" />
+		<meta property="og:type" content="article" />
+		<meta property="og:url" content="https://asm-21.github.io/ASM/blog/post-2026-12-11-saidi-rankings.html" />
+		<meta property="og:title" content="Does SAIDI tell you which utility is more reliable?" />
+		<meta property="og:description" content="Rank large utilities on the other published SAIDI series and 40 to 57% of them change quartile." />
+		<meta property="og:image" content="https://asm-21.github.io/ASM/images/Avatar_1.jpg" />
+		<link rel="stylesheet" href="../assets/css/main.css" />
+		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+		<style>
+			.post-container {
+				padding: 20px;
+				background: #f9f9f9;
+				border-radius: 10px;
+				box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+				margin-top: 20px;
+				max-width: 720px;
+			}
+			.post-meta { color: #aaa; font-size: 0.85em; margin-bottom: 1.5em; }
+			.post-meta .tag {
+				display: inline-block;
+				background: #e8f5e9;
+				color: #2e7d32;
+				border-radius: 12px;
+				padding: 2px 10px;
+				font-size: 0.8em;
+				margin-left: 6px;
+			}
+			.post-body h3 { color: #4CAF50; margin-top: 1.5em; }
+			.post-body p  { line-height: 1.7; color: #444; }
+			.post-body ul, .post-body ol { color: #444; line-height: 1.8; }
+			.post-body blockquote {
+				border-left: 4px solid #4CAF50;
+				padding: 0.5em 1em;
+				background: #eaf7ea;
+				border-radius: 0 6px 6px 0;
+				margin: 1em 0;
+				font-style: italic;
+				color: #555;
+			}
+			.post-body code {
+				background: #f0f0f0;
+				padding: 2px 6px;
+				border-radius: 3px;
+				font-family: monospace;
+				font-size: 0.9em;
+			}
+			.post-body img { max-width: 100%; border-radius: 8px; margin: 1em 0; }
+			.post-divider { border: none; border-top: 1px solid #ddd; margin: 2em 0; }
+			.back-button {
+				display: inline-block;
+				margin-top: 1.5em;
+				padding: 10px 20px;
+				background: #4CAF50;
+				color: #fff;
+				text-decoration: none;
+				border-radius: 5px;
+				transition: background 0.3s ease;
+			}
+			.back-button:hover { background: #45a049; }
+		</style>
+		<script async src="https://www.googletagmanager.com/gtag/js?id=GTM-N34CKH5Q"></script>
+		<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','GTM-N34CKH5Q');</script>
+	</head>
+	<body class="is-preload">
+
+		<div id="header">
+			<div class="top">
+				<div id="logo">
+					<span class="image avatar48"><img src="../images/Avatar_1.jpg" alt="" /></span>
+					<h1 id="title">Andrew Morrissey</h1>
+					<p>Mechanical Engineer</p>
+				</div>
+				<nav id="nav">
+					<ul>
+						<li><a href="../index.html#top"><span class="icon solid fa-home">Intro</span></a></li>
+						<li><a href="../index.html#portfolio"><span class="icon solid fa-th">Portfolio</span></a></li>
+						<li><a href="../index.html#tools"><span class="icon solid fa-wrench">Tools</span></a></li>
+						<li><a href="../index.html#blog"><span class="icon solid fa-pen-nib">Blog</span></a></li>
+						<li><a href="../index.html#about"><span class="icon solid fa-user">About Me</span></a></li>
+						<li><a href="../index.html#contact"><span class="icon solid fa-envelope">Contact</span></a></li>
+					</ul>
+				</nav>
+			</div>
+			<div class="bottom">
+				<ul class="icons">
+					<li><a href="https://www.linkedin.com/in/asmorrissey" class="icon brands fa-linkedin" target="_blank"><span class="label">LinkedIn</span></a></li>
+					<li><a href="mailto:asmspartan21@gmail.com" class="icon solid fa-envelope"><span class="label">Email</span></a></li>
+					<li><a href="https://github.com/ASM-21" class="icon brands fa-github" target="_blank"><span class="label">Github</span></a></li>
+				</ul>
+			</div>
+		</div>
+
+		<div id="main">
+			<section id="post" class="two">
+				<div class="container">
+					<header>
+						<h2>Does SAIDI tell you which utility is more reliable?</h2>
+					</header>
+
+					<div class="post-container">
+						<p class="post-meta">
+							<i class="fas fa-calendar-alt"></i> December 11, 2026
+							<span class="tag">power systems</span>
+							<span class="tag">data</span>
+							<span class="tag">rules of thumb</span>
+						</p>
+
+						<div class="post-body">
+							<p>
+								Only if you say which SAIDI. The US Energy Information Administration (EIA) publishes two SAIDI series for each utility: one with major event days included and one with them removed. Rank large investor-owned utilities on one series instead of the other and 40 to 57% of them land in a different performance quartile, depending on the year. That still holds when you compare utilities with similar storm exposure.
+							</p>
+							<p>
+								This is a personal project, separate from my work. It uses public data only.
+							</p>
+
+							<h3>The rule</h3>
+							<p>
+								SAIDI, the System Average Interruption Duration Index, is the standard reliability number for US distribution utilities: total customer-minutes of outage in a year divided by customers served. Lower is better, and it gets used to compare utilities and to set performance targets.
+							</p>
+							<p>
+								The IEEE 1366 standard lets a utility remove "major event days" from its reported SAIDI. A day qualifies if its SAIDI is above a threshold set 2.5 standard deviations up a log-normal fit to the utility's own daily outage history. The 2.5 was picked by an IEEE working group comparing alternatives against qualitative criteria, not derived from any reliability outcome. I wanted to know how much that rule, and the discretion around it, moves the number people treat as "reliability".
+							</p>
+
+							<h3>How I tested it</h3>
+							<p>
+								The repo, blinkrate, uses 6,245 utility-state-years of EIA Form 861 reliability filings, covering 2013-2018 and 2022. It asks eight questions, labels each answer as measured straight from the filings or implied by a model, and has a falsification track that attacks the rest. Fourteen attacks were run, and nine landed.
+							</p>
+							<p>
+								Two of the results don't need any model at all, so they're the ones I trust most.
+							</p>
+
+							<h3>What came out</h3>
+							<ul>
+								<li><strong>Rankings flip.</strong> Between the two published series, 40 to 57% of large investor-owned utilities change quartile. The extremes are big: one Florida utility files 1,150.5 minutes a year with major event days and 48.1 without, which moves it from 123rd of 126 to 7th.</li>
+								<li><strong>It isn't just hurricanes.</strong> Splitting the field by storm exposure, quartile change runs 45%, 54% and 69% across the three exposure groups, against 52% pooled, and 51% within states outside the hurricane belt.</li>
+								<li><strong>The national number depends on how you average.</strong> Six defensible ways of turning the same 2022 filings into one national figure give anywhere from 173.7 to 359.5 minutes a year with major event days included, a 2.07x range. That spread barely moves when the biggest contributors are removed.</li>
+								<li><strong>Many filings remove nothing.</strong> 29.8% of filings report no major event days at all. For large utilities using IEEE 1366 the rate is 12.2%, about what the standard's own design predicts. The excess is in smaller utilities and in those filing under a self-defined standard.</li>
+							</ul>
+							<p>
+								The rank flip is not an accusation. Gulf coast utilities have real hurricane days, and the exclusion exists to remove them. The point is narrower: the two series answer different questions. The series without major events asks how good the everyday distribution system is. The series with them asks how long customers were actually out. Both are legitimate. Publishing one and calling it "reliability" is a choice, not a measurement.
+							</p>
+
+							<blockquote>
+								Two choices that never appear next to a published reliability figure change who looks reliable and what the national number is.
+							</blockquote>
+
+							<h3>What failed: my own headline</h3>
+							<p>
+								An earlier version of blinkrate led with a bigger claim: moving the threshold from 1.5 to 3.0 changes one large utility's reported SAIDI by a median of 6.18x, more than the 3.92x spread between large utilities. That comparison needed a threshold window wider than the evidence supports. On the realistic range (one to fifteen qualifying days a year) the rule moves one utility less than the industry spans, under every tail model tested. By the falsification criterion the repo had committed to, that part of the claim failed, and it's marked as withdrawn in the README rather than deleted.
+							</p>
+							<p>
+								The threshold still matters. On the realistic range it moves customer-weighted fleet SAIDI by 1.52x to 3.16x depending on the tail model, roughly 50 to 120 minutes a year. Daily outage-map data for two utilities rejects the log-normal assumption and points to the low end of that range.
+							</p>
+
+							<h3>Where the rule still holds</h3>
+							<p>
+								SAIDI itself is sound data. A basic internal consistency check (CAIDI should equal SAIDI divided by SAIFI) reproduces in 100.00% of 3,838 filings. Both series are real measurements of real outages. What doesn't hold is treating either one, or a national average of them, as a single ranking without saying which series and which averaging rule produced it.
+							</p>
+							<p>
+								The critique of the 2.5 threshold also isn't new. Its instability was identified in the IEEE literature by 2013, and LBNL documented that state commissions use incompatible major event definitions. My threshold results are national-scale corroboration of that. The rank flip and averaging measurements are what the repo adds.
+							</p>
+
+							<h3>What would change the verdict</h3>
+							<ul>
+								<li><strong>Daily SAIDI at national scale.</strong> Every threshold number here is model-implied from annual aggregates. Real daily data for many utilities would replace that model with a measurement.</li>
+								<li><strong>The missing years.</strong> The 2019-2021 filings would close the gap in the panel.</li>
+								<li><strong>A storm severity index by service territory.</strong> That would turn the storm-exposure split into a direct test of weather versus methodology.</li>
+							</ul>
+							<p>
+								The practical takeaway: if you publish or read a utility reliability comparison, check which series it ranks on and how it averages. Those two choices can move the answer more than you'd expect.
+							</p>
+							<p>
+								Code, data and every number (each pinned by a test) are at <a href="https://github.com/ASM-21/blinkrate" target="_blank">github.com/ASM-21/blinkrate</a>. If you find a mistake, open an issue.
+							</p>
+
+							<hr class="post-divider" />
+							<p><em>This post is part of Rules of thumb, tested: each of my repos takes a rule people repeat and checks it on public data, with a verdict of holds, narrower than claimed, or fails. The rest are on <a href="https://github.com/ASM-21" target="_blank">GitHub</a>. Questions or corrections are welcome via the <a href="../index.html#contact">contact form</a>.</em></p>
+						</div>
+
+						<a href="index.html" class="back-button">← Back to Blog</a>
+					</div>
+				</div>
+			</section>
+		</div>
+
+		<div id="footer">
+			<ul class="copyright">
+				<li>&copy; Andrew Morrissey. All rights reserved.</li><li>Design: <a href="http://html5up.net">HTML5 UP</a></li>
+			</ul>
+		</div>
+
+		<script src="../assets/js/jquery.min.js"></script>
+		<script src="../assets/js/jquery.scrolly.min.js"></script>
+		<script src="../assets/js/jquery.scrollex.min.js"></script>
+		<script src="../assets/js/browser.min.js"></script>
+		<script src="../assets/js/breakpoints.min.js"></script>
+		<script src="../assets/js/util.js"></script>
+		<script src="../assets/js/main.js"></script>
+	</body>
+</html>
