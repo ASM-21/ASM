@@ -1,0 +1,221 @@
+<!DOCTYPE HTML>
+<html>
+	<head>
+		<title>Is a static thermal rating a safe number? - Andrew Morrissey</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+		<meta name="description" content="A static line rating is too high in 0.3% to 2.5% of hours, but an ambient-adjusted rating is too high in 5% to 15%, mostly on calm nights. For new EV load, a two-design-day transformer check overstates the room by about 3 homes in 10." />
+		<meta name="author" content="Andrew Morrissey" />
+		<meta property="og:type" content="article" />
+		<meta property="og:url" content="https://asm-21.github.io/ASM/blog/post-2026-12-14-thermal-ratings.html" />
+		<meta property="og:title" content="Is a static thermal rating a safe number?" />
+		<meta property="og:description" content="Static line ratings are safe mostly because their hot design day covers for a wind assumption that fails on calm nights. Adjust for temperature alone and that cover goes." />
+		<meta property="og:image" content="https://asm-21.github.io/ASM/images/Avatar_1.jpg" />
+		<link rel="stylesheet" href="../assets/css/main.css" />
+		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+		<style>
+			.post-container {
+				padding: 20px;
+				background: #f9f9f9;
+				border-radius: 10px;
+				box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+				margin-top: 20px;
+				max-width: 720px;
+			}
+			.post-meta { color: #aaa; font-size: 0.85em; margin-bottom: 1.5em; }
+			.post-meta .tag {
+				display: inline-block;
+				background: #e8f5e9;
+				color: #2e7d32;
+				border-radius: 12px;
+				padding: 2px 10px;
+				font-size: 0.8em;
+				margin-left: 6px;
+			}
+			.post-body h3 { color: #4CAF50; margin-top: 1.5em; }
+			.post-body p  { line-height: 1.7; color: #444; }
+			.post-body ul, .post-body ol { color: #444; line-height: 1.8; }
+			.post-body blockquote {
+				border-left: 4px solid #4CAF50;
+				padding: 0.5em 1em;
+				background: #eaf7ea;
+				border-radius: 0 6px 6px 0;
+				margin: 1em 0;
+				font-style: italic;
+				color: #555;
+			}
+			.post-body code {
+				background: #f0f0f0;
+				padding: 2px 6px;
+				border-radius: 3px;
+				font-family: monospace;
+				font-size: 0.9em;
+			}
+			.post-body img { max-width: 100%; border-radius: 8px; margin: 1em 0; }
+			.post-divider { border: none; border-top: 1px solid #ddd; margin: 2em 0; }
+			.back-button {
+				display: inline-block;
+				margin-top: 1.5em;
+				padding: 10px 20px;
+				background: #4CAF50;
+				color: #fff;
+				text-decoration: none;
+				border-radius: 5px;
+				transition: background 0.3s ease;
+			}
+			.back-button:hover { background: #45a049; }
+		</style>
+		<script async src="https://www.googletagmanager.com/gtag/js?id=GTM-N34CKH5Q"></script>
+		<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','GTM-N34CKH5Q');</script>
+	</head>
+	<body class="is-preload">
+
+		<div id="header">
+			<div class="top">
+				<div id="logo">
+					<span class="image avatar48"><img src="../images/Avatar_1.jpg" alt="" /></span>
+					<h1 id="title">Andrew Morrissey</h1>
+					<p>Mechanical Engineer</p>
+				</div>
+				<nav id="nav">
+					<ul>
+						<li><a href="../index.html#top"><span class="icon solid fa-home">Intro</span></a></li>
+						<li><a href="../index.html#portfolio"><span class="icon solid fa-th">Portfolio</span></a></li>
+						<li><a href="../index.html#tools"><span class="icon solid fa-wrench">Tools</span></a></li>
+						<li><a href="../index.html#blog"><span class="icon solid fa-pen-nib">Blog</span></a></li>
+						<li><a href="../index.html#about"><span class="icon solid fa-user">About Me</span></a></li>
+						<li><a href="../index.html#contact"><span class="icon solid fa-envelope">Contact</span></a></li>
+					</ul>
+				</nav>
+			</div>
+			<div class="bottom">
+				<ul class="icons">
+					<li><a href="https://www.linkedin.com/in/asmorrissey" class="icon brands fa-linkedin" target="_blank"><span class="label">LinkedIn</span></a></li>
+					<li><a href="mailto:asmspartan21@gmail.com" class="icon solid fa-envelope"><span class="label">Email</span></a></li>
+					<li><a href="https://github.com/ASM-21" class="icon brands fa-github" target="_blank"><span class="label">Github</span></a></li>
+				</ul>
+			</div>
+		</div>
+
+		<div id="main">
+			<section id="post" class="two">
+				<div class="container">
+					<header>
+						<h2>Is a static thermal rating a safe number?</h2>
+					</header>
+
+					<div class="post-container">
+						<p class="post-meta">
+							<i class="fas fa-calendar-alt"></i> December 14, 2026
+							<span class="tag">power systems</span>
+							<span class="tag">data</span>
+							<span class="tag">rules of thumb</span>
+						</p>
+
+						<div class="post-body">
+							<p>
+								Mostly, but not for the reason people give. A static rating on an overhead line is too high in 0.3% to 2.5% of hours at three US weather stations, and it stays that safe mainly because its design temperature is the hottest hour of the year. That covers for a wind assumption that fails on calm nights. Adjust the rating for the hour's temperature alone and the cover goes: the conductor is rated above what it can carry in 5% to 15% of hours. Transformers err the other way, and for new EV load the usual two-design-day check overstates how many homes fit by about 3 in 10.
+							</p>
+							<p>
+								This is a personal project, separate from my work. It uses public weather data and published standard methods, and it describes no utility's actual ratings practice.
+							</p>
+
+							<h3>The rule</h3>
+							<p>
+								A thermal rating is the current a wire or transformer can carry without getting too hot. A static rating picks one set of weather assumptions, usually a hot day, a light 0.61 m/s crosswind and full sun, and uses that number all year. The rule of thumb is that this is conservative: real weather is almost always kinder, so the static number is a safe floor.
+							</p>
+							<p>
+								FERC Order 881 moves transmission lines to ambient-adjusted ratings, which update the temperature every hour and keep the other assumptions. The question is which of those assumptions carries the error, and what happens when you change one and keep the others.
+							</p>
+
+							<h3>How I tested it</h3>
+							<p>
+								The repo, ratinggap, implements the IEEE 738 heat balance for an overhead conductor and checks it against the standard's own worked example: 1025 A here against the published 1025 A. It then runs one 795 kcmil ACSR (Drake) conductor at a 75 C limit through every hour of a typical meteorological year at Greensboro, NC, Miami, FL and Sand Point, AK, at four line orientations.
+							</p>
+							<p>
+								Each hour's rating error is split over its four inputs (ambient, wind speed, wind angle and sun) with an exact Shapley decomposition, so the shares add up to the total. Confidence intervals resample whole days, because hours in a day share weather. Transformers use the IEEE C57.91 hot spot and insulation aging model on a synthetic residential load shaped by each station's temperatures.
+							</p>
+
+							<h3>What came out</h3>
+							<ul>
+								<li><strong>Static line ratings are low almost every hour.</strong> The conductor could carry a median 1.79x to 1.85x its static rating. It is too high in 0.3% (Miami), 1.0% (Greensboro) and 2.5% (Sand Point) of hours.</li>
+								<li><strong>Wind carries all of that error.</strong> The Shapley split puts 100% of the shortfall on wind speed and wind angle at all three stations. Ambient only ever moves the static rating in the safe direction, because its design value is the hottest hour of the year.</li>
+								<li><strong>Adjusting for ambient alone removes the cover.</strong> An ambient-adjusted rating with the static wind kept is too high in 14.7% of hours at Greensboro, 5.2% at Miami and 10.2% at Sand Point. At Greensboro 75% of those hours are at night and 82% are reported calm.</li>
+								<li><strong>In those hours the wire runs hot and low.</strong> At the adjusted current the conductor reaches a median 101 C against its 75 C limit, and a 300 m span sags a median 0.83 m further, up to 1.21 m. Its thermal time constant is 12 to 16 minutes, short against an hour, so inertia does not rescue it.</li>
+								<li><strong>Transformer nameplates err the other way.</strong> With a load whose annual peak equals nameplate, insulation ages at 0.5% of the normal rate at Greensboro. But the hottest day binds before aging does: a 120 C hot spot limit allows a peak of 1.16x nameplate, while the aging arithmetic alone would allow 1.61x.</li>
+							</ul>
+
+							<blockquote>
+								The static rating is safe because its hot day pays for a wind assumption that fails on calm nights.
+							</blockquote>
+
+							<h3>New load on one transformer</h3>
+							<p>
+								The transformer result matters most for new electrified load. A common check, and the one my saturationpoint repo uses, runs the transformer limit on two design days: the coldest and the hottest of the year. ratinggap's Track 9 runs the same IEEE C57.91 limit over every day of the year instead, on one synthetic transformer serving 10 gas-heated homes, with the existing peak at 80% of nameplate and homes adopting in random order (median of 30 draws).
+							</p>
+							<ul>
+								<li><strong>Nameplate admits no EV homes at any station.</strong> Over a full year one car eventually lands in the evening peak hour of the peak day. The full-year thermal limit admits 30% at Greensboro, 10% at Miami and 30% at Sand Point.</li>
+								<li><strong>For heat pumps the design days hold.</strong> Heat pump load follows the weather, so the coldest day is a fair stand-in. At Greensboro the design-day check and the full year agree at 50% of homes.</li>
+								<li><strong>For EVs the design days overstate.</strong> The day that sets an EV limit is the day charging sessions happen to stack, and the weather does not pick it. The design-day check admits 50% against 30% over the full year at Greensboro, 50% against 10% at Miami and 60% against 30% at Sand Point. It never understated.</li>
+								<li><strong>A stacked design day mostly fixes it.</strong> Putting every car at the mean arrival time with a 90th percentile session overstated the unmanaged full year in none of the draws, though it still overstated the midnight timer case in 43% of draws at Sand Point.</li>
+								<li><strong>A midnight timer helps the first cars, then ages the transformer far faster.</strong> It fits 40% of homes at Greensboro against 30% unmanaged. With an EV in every home, the insulation ages at 23 times the normal rate against 0.6 unmanaged (302 against 7.7 at Miami, 530 against 5.3 at Sand Point). Staggering the start over four hours fits 60% and ages at 0.08 times normal.</li>
+							</ul>
+
+							<h3>What failed, and what moved</h3>
+							<p>
+								Track 8 reran the three line claims under 17 single changes to the analyst choices. "The ambient-adjusted rating is too high more often than the static rating" held in every case, including calm reports filled in at 1.5 m/s, where it is still too high in 4.7% of Greensboro hours against 0.1% for the static rating.
+							</p>
+							<p>
+								"Static ratings are conservative in at least 97% of hours" failed in 6 of 54 station-scenarios, five of them at Sand Point, the windiest and coolest station, with the worst at 8.9% of hours. So the static rating's safety is a property of how hot its ambient assumption is, not of the method, and the verdict was narrowed to say so.
+							</p>
+							<p>
+								Track 9's five claims were rerun under 13 changes. Two failed in 2 cases each: the design days cannot overstate when the transformer is already at nameplate before any car arrives, and the stacked design day still overstated with six homes per transformer at Miami and with 11.5 kW chargers at Sand Point. It is a better design day, not a sure one.
+							</p>
+							<p>
+								One bug changed numbers before release: pvlib labels the older TMY2 rows at the start of the hour and TMY3 rows at the end, so Miami was read one hour early until a test for sunlight at night caught it. The Miami numbers moved by a few tenths of a point and no conclusion changed.
+							</p>
+
+							<p>
+								The calm-night problem has been seen on a real line. Engel et al. (2021) monitored a 115 kV line in Massachusetts for a year and found its measured rating below the ambient-adjusted one 22% of the time in summer and 27% in winter, most often at night when wind is lower. What ratinggap adds is the split of that error, hour by hour, across temperature, wind and sun at three climates, which shows the static rating's hot design day was what had been covering for the wind assumption.
+							</p>
+
+							<h3>Where the rule still holds</h3>
+							<p>
+								Static ratings are conservative in nearly every hour, and transformer nameplates more so. The fix for the ambient-adjusted rating is in the wind, not the temperature: with a still-air assumption it is too high in 0.1% to 0.2% of hours, at or below the static rating. What it keeps of the gain depends on climate, a median 1.13x the static rating at inland Greensboro and about 1.0x at Miami and Sand Point. Getting both the gain and the safety takes measured wind, which is a dynamic rating, not an ambient one.
+							</p>
+
+							<h3>What would change the verdict</h3>
+							<ul>
+								<li><strong>Real years, not typical ones.</strong> A typical year stitches together months from different years and under-represents extremes. Greensboro's September comes from 2003 and reports 41% of its hours calm.</li>
+								<li><strong>Conductor-height wind.</strong> Airport anemometers sit at 10 m in open ground; real spans run through terrain and trees. The scenarios bracket this, but a real line needs its own sensors.</li>
+								<li><strong>Measured load.</strong> The transformer loads, cars and heat pumps are synthetic. Public charging-session and metered heat pump data would replace them.</li>
+							</ul>
+							<p>
+								Code, results and a check that rebuilds every number in the README and findings from the analysis output are at <a href="https://github.com/ASM-21/ratinggap" target="_blank">github.com/ASM-21/ratinggap</a>. If you find a mistake, open an issue.
+							</p>
+
+							<hr class="post-divider" />
+							<p><em>This post is part of Rules of thumb, tested: each of my repos takes a rule people repeat and checks it on public data, with a verdict of holds, narrower than claimed, or fails. The rest are on <a href="https://github.com/ASM-21" target="_blank">GitHub</a>. Questions or corrections are welcome via the <a href="../index.html#contact">contact form</a>.</em></p>
+						</div>
+
+						<a href="index.html" class="back-button">← Back to Blog</a>
+					</div>
+				</div>
+			</section>
+		</div>
+
+		<div id="footer">
+			<ul class="copyright">
+				<li>&copy; Andrew Morrissey. All rights reserved.</li><li>Design: <a href="http://html5up.net">HTML5 UP</a></li>
+			</ul>
+		</div>
+
+		<script src="../assets/js/jquery.min.js"></script>
+		<script src="../assets/js/jquery.scrolly.min.js"></script>
+		<script src="../assets/js/jquery.scrollex.min.js"></script>
+		<script src="../assets/js/browser.min.js"></script>
+		<script src="../assets/js/breakpoints.min.js"></script>
+		<script src="../assets/js/util.js"></script>
+		<script src="../assets/js/main.js"></script>
+	</body>
+</html>
