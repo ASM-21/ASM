@@ -1,0 +1,518 @@
+<!DOCTYPE HTML>
+<!--
+  RESEARCH INDEX
+  One card per public research repo. Generated from a data table; to add a repo,
+  copy a repo-card block, keep the verdict to Fails, Narrower than claimed, Holds,
+  Study or Tool, and put the DOI badge in once Zenodo mints it.
+-->
+<html>
+	<head>
+		<title>Research: Rules of thumb, tested - Andrew Morrissey</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+		<meta name="description" content="16 open research repositories that test numbers people quote against public data: grid and energy rules, the 4% retirement rule, housing, prediction markets, Anki, chess and puzzle math. Each has a verdict, reproduces from one command and is citable by DOI." />
+		<meta name="author" content="Andrew Morrissey" />
+		<meta property="og:type" content="website" />
+		<meta property="og:url" content="https://asm-21.github.io/ASM/research/" />
+		<meta property="og:title" content="Rules of thumb, tested" />
+		<meta property="og:description" content="Open research repos that check quoted numbers against public data, then try to break their own results. Each has one verdict and a DOI." />
+		<meta property="og:image" content="https://asm-21.github.io/ASM/images/Avatar_1.jpg" />
+		<link rel="canonical" href="https://asm-21.github.io/ASM/research/" />
+		<link rel="stylesheet" href="../assets/css/main.css" />
+		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+		<style>
+			.research-intro { max-width: 760px; }
+			.brand-line { font-size: 1.25em; font-weight: 700; color: #444; margin: 0 0 0.4em 0; }
+			.method { max-width: 760px; background: #f4f8f4; border-left: 4px solid #4CAF50; border-radius: 6px; padding: 1em 1.3em; margin: 1.2em 0 1.6em 0; font-size: 0.95em; }
+			.method ul { margin: 0.4em 0 0 0; }
+			.method li { margin-bottom: 0.25em; }
+			.legend { font-size: 0.9em; color: #666; margin-bottom: 1.2em; }
+			.group-title { margin: 1.8em 0 0.6em 0; font-size: 1.2em; color: #444; border-bottom: 1px solid #e3e3e3; padding-bottom: 0.3em; max-width: 760px; }
+			.repo-list { max-width: 760px; }
+			.repo-card { background: #f9f9f9; border-radius: 8px; padding: 1.2em 1.5em; margin-bottom: 1.1em; box-shadow: 0 2px 4px rgba(0,0,0,0.07); }
+			.repo-card:target { box-shadow: 0 0 0 2px #4CAF50; }
+			.repo-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.6em; margin-bottom: 0.4em; }
+			.repo-head h3 { margin: 0; font-size: 1.1em; font-family: monospace, monospace; }
+			.repo-head h3 a { color: #444; text-decoration: none; border-bottom: none; }
+			.repo-head h3 a:hover { color: #4CAF50; }
+			.topic { font-size: 0.8em; color: #777; background: #ececec; border-radius: 4px; padding: 0.1em 0.5em; }
+			.repo-card p { margin: 0 0 0.6em 0; line-height: 1.55; }
+			.rule { font-size: 0.92em; color: #555; }
+			.finding { font-size: 0.98em; color: #333; }
+			.verdict { display: inline-block; font-size: 0.78em; font-weight: 700; border-radius: 4px; padding: 0.1em 0.55em; margin-right: 0.35em; color: #fff; white-space: nowrap; }
+			.verdict.fails { background: #c0504d; }
+			.verdict.narrower { background: #c98a1b; }
+			.verdict.holds { background: #4CAF50; }
+			.verdict.study, .verdict.tool { background: #6b7a8a; }
+			.repo-links { font-size: 0.88em; margin: 0 !important; }
+			.repo-links a { border-bottom: none; }
+			.repo-links img { vertical-align: middle; height: 20px; }
+			.nodoi { color: #999; }
+			.independence { max-width: 760px; font-size: 0.88em; color: #666; border-top: 1px solid #e3e3e3; margin-top: 2em; padding-top: 1em; }
+		</style>
+		<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "ItemList",
+ "name": "Rules of thumb, tested: research repositories by Andrew Morrissey",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "item": {
+    "@type": "SoftwareSourceCode",
+    "name": "queuetax",
+    "description": "When a project withdraws, the projects behind it pay 1.17 to 1.91 times their original upgrade share, and the penalty covers 46.9% of the cost shifted onto them.",
+    "codeRepository": "https://github.com/ASM-21/queuetax",
+    "author": {
+     "@type": "Person",
+     "name": "Andrew Morrissey",
+     "@id": "https://orcid.org/0009-0004-8758-2687"
+    },
+    "keywords": "Interconnection cost allocation",
+    "identifier": "https://doi.org/10.5281/zenodo.25198248"
+   }
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "item": {
+    "@type": "SoftwareSourceCode",
+    "name": "blinkrate",
+    "description": "40 to 57% of large investor-owned utilities change quartile depending on which of EIA's two SAIDI series is ranked, and the national figure moves 2.07 times across six defensible averaging rules.",
+    "codeRepository": "https://github.com/ASM-21/blinkrate",
+    "author": {
+     "@type": "Person",
+     "name": "Andrew Morrissey",
+     "@id": "https://orcid.org/0009-0004-8758-2687"
+    },
+    "keywords": "Reliability reporting",
+    "identifier": "https://doi.org/10.5281/zenodo.25197974"
+   }
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "item": {
+    "@type": "SoftwareSourceCode",
+    "name": "screenblind",
+    "description": "The 15% screen was conservative on all 300 sampled feeders but fails where light-load voltage headroom is thin, and shifting load on an average carbon signal backfires in most regions, not all.",
+    "codeRepository": "https://github.com/ASM-21/screenblind",
+    "author": {
+     "@type": "Person",
+     "name": "Andrew Morrissey",
+     "@id": "https://orcid.org/0009-0004-8758-2687"
+    },
+    "keywords": "Interconnection screens and carbon signals",
+    "identifier": "https://doi.org/10.5281/zenodo.25198052"
+   }
+  },
+  {
+   "@type": "ListItem",
+   "position": 4,
+   "item": {
+    "@type": "SoftwareSourceCode",
+    "name": "phantomload",
+    "description": "Utilities deliver about 39% of the demand response capacity they enrol, but public data cannot tell capacity that was never called from capacity that failed, so the 61% gap is not evidence of waste.",
+    "codeRepository": "https://github.com/ASM-21/phantomload",
+    "author": {
+     "@type": "Person",
+     "name": "Andrew Morrissey",
+     "@id": "https://orcid.org/0009-0004-8758-2687"
+    },
+    "keywords": "Demand response",
+    "identifier": "https://doi.org/10.5281/zenodo.25198211"
+   }
+  },
+  {
+   "@type": "ListItem",
+   "position": 5,
+   "item": {
+    "@type": "SoftwareSourceCode",
+    "name": "saturationpoint",
+    "description": "On 300 synthetic feeders a single time-of-use timer lowers the EV adoption a feeder can take (median 15.2% against 22.5% unmanaged); staggering start times across four groups lifts it to 25.8%.",
+    "codeRepository": "https://github.com/ASM-21/saturationpoint",
+    "author": {
+     "@type": "Person",
+     "name": "Andrew Morrissey",
+     "@id": "https://orcid.org/0009-0004-8758-2687"
+    },
+    "keywords": "Electrified load on feeders",
+    "identifier": "https://doi.org/10.5281/zenodo.25198024"
+   }
+  },
+  {
+   "@type": "ListItem",
+   "position": 6,
+   "item": {
+    "@type": "SoftwareSourceCode",
+    "name": "ratinggap",
+    "description": "A static line rating is too high in at most 2.25% of line-hours at seven US sites; an ambient-adjusted rating (FERC Order 881) keeps the same wind assumption and is too high a median 26 times as often, mostly at night.",
+    "codeRepository": "https://github.com/ASM-21/ratinggap",
+    "author": {
+     "@type": "Person",
+     "name": "Andrew Morrissey",
+     "@id": "https://orcid.org/0009-0004-8758-2687"
+    },
+    "keywords": "Thermal ratings of grid hardware"
+   }
+  },
+  {
+   "@type": "ListItem",
+   "position": 7,
+   "item": {
+    "@type": "SoftwareSourceCode",
+    "name": "gatingfactor",
+    "description": "Where a project sits (its queue, feeder, tariff, market zone and carbon signal) moves its value far more than how it is controlled; in PJM 68% of queued projects withdraw against 24% that finish. Tracks 2 and 6 continue in screenblind.",
+    "codeRepository": "https://github.com/ASM-21/gatingfactor",
+    "author": {
+     "@type": "Person",
+     "name": "Andrew Morrissey",
+     "@id": "https://orcid.org/0009-0004-8758-2687"
+    },
+    "keywords": "What gates DER value",
+    "identifier": "https://doi.org/10.5281/zenodo.25198167"
+   }
+  },
+  {
+   "@type": "ListItem",
+   "position": 8,
+   "item": {
+    "@type": "SoftwareSourceCode",
+    "name": "luckycentury",
+    "description": "A 4% inflation-adjusted withdrawal from a 60/40 portfolio ran out within 30 years at least once in 15 of 16 countries; the worst US cohort (1966) could take 3.73%, and the data cannot pin that tighter than 2.07% to 4.67%.",
+    "codeRepository": "https://github.com/ASM-21/luckycentury",
+    "author": {
+     "@type": "Person",
+     "name": "Andrew Morrissey",
+     "@id": "https://orcid.org/0009-0004-8758-2687"
+    },
+    "keywords": "Retirement withdrawals",
+    "identifier": "https://doi.org/10.5281/zenodo.25197904"
+   }
+  },
+  {
+   "@type": "ListItem",
+   "position": 9,
+   "item": {
+    "@type": "SoftwareSourceCode",
+    "name": "vintagerisk",
+    "description": "A 2006 buyer beat renting in 4% of 906 US metros and a 2015 buyer in 99%; no signal for picking the metro worked out of sample. When you bought mattered more than where.",
+    "codeRepository": "https://github.com/ASM-21/vintagerisk",
+    "author": {
+     "@type": "Person",
+     "name": "Andrew Morrissey",
+     "@id": "https://orcid.org/0009-0004-8758-2687"
+    },
+    "keywords": "Housing",
+    "identifier": "https://doi.org/10.5281/zenodo.25198186"
+   }
+  },
+  {
+   "@type": "ListItem",
+   "position": 10,
+   "item": {
+    "@type": "SoftwareSourceCode",
+    "name": "seventypercent",
+    "description": "Polymarket prices are close to calibrated and Manifold's are not. Longshots are priced too high on both, but taking the other side stops paying once the spread is paid.",
+    "codeRepository": "https://github.com/ASM-21/seventypercent",
+    "author": {
+     "@type": "Person",
+     "name": "Andrew Morrissey",
+     "@id": "https://orcid.org/0009-0004-8758-2687"
+    },
+    "keywords": "Prediction markets"
+   }
+  },
+  {
+   "@type": "ListItem",
+   "position": 11,
+   "item": {
+    "@type": "SoftwareSourceCode",
+    "name": "revlogid",
+    "description": "They measure the scheduler, not memory: the scheduler chose the review intervals, so the forgetting curve is not identified from that data. That matters for anyone benchmarking SRS algorithms on review logs.",
+    "codeRepository": "https://github.com/ASM-21/revlogid",
+    "author": {
+     "@type": "Person",
+     "name": "Andrew Morrissey",
+     "@id": "https://orcid.org/0009-0004-8758-2687"
+    },
+    "keywords": "Spaced repetition",
+    "identifier": "https://doi.org/10.5281/zenodo.25197827"
+   }
+  },
+  {
+   "@type": "ListItem",
+   "position": 12,
+   "item": {
+    "@type": "SoftwareSourceCode",
+    "name": "deadlost",
+    "description": "For the same 730 titled players, 16.6% of online losses end in checkmate against 4.3% over the board. Online players don't defend better; over-the-board players resign.",
+    "codeRepository": "https://github.com/ASM-21/deadlost",
+    "author": {
+     "@type": "Person",
+     "name": "Andrew Morrissey",
+     "@id": "https://orcid.org/0009-0004-8758-2687"
+    },
+    "keywords": "Chess",
+    "identifier": "https://doi.org/10.5281/zenodo.25197089"
+   }
+  },
+  {
+   "@type": "ListItem",
+   "position": 13,
+   "item": {
+    "@type": "SoftwareSourceCode",
+    "name": "twistlab",
+    "description": "The demigod diameter bound overshoots every twisty puzzle small enough to solve exactly by 35 to 59%.",
+    "codeRepository": "https://github.com/ASM-21/twistlab",
+    "author": {
+     "@type": "Person",
+     "name": "Andrew Morrissey",
+     "@id": "https://orcid.org/0009-0004-8758-2687"
+    },
+    "keywords": "Twisty puzzle math",
+    "identifier": "https://doi.org/10.5281/zenodo.25197872"
+   }
+  },
+  {
+   "@type": "ListItem",
+   "position": 14,
+   "item": {
+    "@type": "SoftwareSourceCode",
+    "name": "reopt-billcheck",
+    "description": "An independent bill calculator built from the URDB field definitions found seven ways REopt.jl misreads real tariffs, such as tier bounds read as tier sizes and a $300 a year minimum billed as $192.",
+    "codeRepository": "https://github.com/ASM-21/reopt-billcheck",
+    "author": {
+     "@type": "Person",
+     "name": "Andrew Morrissey",
+     "@id": "https://orcid.org/0009-0004-8758-2687"
+    },
+    "keywords": "Tariff software audit",
+    "identifier": "https://doi.org/10.5281/zenodo.25198330"
+   }
+  },
+  {
+   "@type": "ListItem",
+   "position": 15,
+   "item": {
+    "@type": "SoftwareSourceCode",
+    "name": "plumbcert",
+    "description": "An untrusted solver finds the answer and the Lean 4 kernel re-derives the claim from a small certificate. Covers N-1 screening, tolerance stacks, scheduling and units.",
+    "codeRepository": "https://github.com/ASM-21/plumbcert",
+    "author": {
+     "@type": "Person",
+     "name": "Andrew Morrissey",
+     "@id": "https://orcid.org/0009-0004-8758-2687"
+    },
+    "keywords": "Formal verification",
+    "identifier": "https://doi.org/10.5281/zenodo.25198287"
+   }
+  },
+  {
+   "@type": "ListItem",
+   "position": 16,
+   "item": {
+    "@type": "SoftwareSourceCode",
+    "name": "olca-contrib",
+    "description": "Monte Carlo and batch runs that always clean up, name lookups that handle duplicates, and a path from metered machine energy to PACT v3 product carbon footprints.",
+    "codeRepository": "https://github.com/ASM-21/olca-contrib",
+    "author": {
+     "@type": "Person",
+     "name": "Andrew Morrissey",
+     "@id": "https://orcid.org/0009-0004-8758-2687"
+    },
+    "keywords": "Life cycle assessment",
+    "identifier": "https://doi.org/10.5281/zenodo.25198176"
+   }
+  }
+ ]
+}
+		</script>
+	</head>
+	<body class="is-preload">
+
+		<div id="header">
+			<div class="top">
+				<div id="logo">
+					<span class="image avatar48"><img src="../images/Avatar_1.jpg" alt="" /></span>
+					<h1 id="title">Andrew Morrissey</h1>
+					<p>Mechanical Engineer</p>
+				</div>
+				<nav id="nav">
+					<ul>
+						<li><a href="../index.html#top"><span class="icon solid fa-home">Intro</span></a></li>
+						<li><a href="../index.html#portfolio"><span class="icon solid fa-th">Portfolio</span></a></li>
+						<li><a href="#top" class="active"><span class="icon solid fa-flask">Research</span></a></li>
+						<li><a href="../index.html#tools"><span class="icon solid fa-wrench">Tools</span></a></li>
+						<li><a href="../index.html#blog"><span class="icon solid fa-pen-nib">Blog</span></a></li>
+						<li><a href="../index.html#about"><span class="icon solid fa-user">About Me</span></a></li>
+						<li><a href="../index.html#contact"><span class="icon solid fa-envelope">Contact</span></a></li>
+					</ul>
+				</nav>
+			</div>
+			<div class="bottom">
+				<ul class="icons">
+					<li><a href="https://www.linkedin.com/in/asmorrissey" class="icon brands fa-linkedin" target="_blank"><span class="label">LinkedIn</span></a></li>
+					<li><a href="mailto:asmspartan21@gmail.com" class="icon solid fa-envelope"><span class="label">Email</span></a></li>
+					<li><a href="https://github.com/ASM-21" class="icon brands fa-github" target="_blank"><span class="label">Github</span></a></li>
+				</ul>
+			</div>
+		</div>
+
+		<div id="main">
+			<section id="top" class="two">
+				<div class="container">
+					<header>
+						<h2>Research</h2>
+					</header>
+					<div class="research-intro">
+						<p class="brand-line">Rules of thumb, tested.</p>
+						<p>I take numbers people quote and check them against public data, then try to break my own result before publishing it. Each repo below states the rule it tested and gets one verdict: <b>Holds</b>, <b>Fails</b>, or <b>Narrower than claimed</b>. 14 of the 16 are archived on Zenodo with a DOI, so they can be cited like a paper.</p>
+					</div>
+
+					<div class="method">
+						<b>If you want to use one</b>
+						<ul>
+							<li><b>Reproduce it:</b> each repo installs and reruns from its README, using public data pinned by hash.</li>
+							<li><b>Trust the numbers:</b> every quoted figure is recomputed in CI, and the build fails if the prose drifts from the results.</li>
+							<li><b>Check what failed:</b> retracted claims stay in each repo's findings file, with the reason.</li>
+							<li><b>Cite it:</b> use the DOI badge, or GitHub's "Cite this repository" button, which reads each repo's CITATION.cff.</li>
+							<li><b>Tell me:</b> if you use, extend or find a mistake in one, open an issue on that repo. I'll link work that builds on it.</li>
+						</ul>
+					</div>
+
+					<p class="legend"><span class="verdict fails">Fails</span> the rule does not survive the test &nbsp; <span class="verdict narrower">Narrower than claimed</span> it holds only in part &nbsp; <span class="verdict holds">Holds</span> it survives</p>
+
+					<h3 class="group-title">Grid and energy</h3>
+					<div class="repo-list">
+						<div class="repo-card" id="queuetax">
+							<div class="repo-head"><h3><a href="https://github.com/ASM-21/queuetax" target="_blank" rel="noopener">queuetax</a></h3><span class="topic">Interconnection cost allocation</span></div>
+							<p class="rule"><span class="verdict narrower">Narrower than claimed</span> <span class="rule-text"><b>Rule tested:</b> FERC Order 2023&#x27;s withdrawal penalty makes a project that leaves the queue pay for the cost it shifts.</span></p>
+							<p class="finding">When a project withdraws, the projects behind it pay 1.17 to 1.91 times their original upgrade share, and the penalty covers 46.9% of the cost shifted onto them.</p>
+							<p class="repo-links"><a href="https://github.com/ASM-21/queuetax" target="_blank" rel="noopener"><i class="fab fa-github"></i> Code</a> &middot; <a href="https://doi.org/10.5281/zenodo.25198248" target="_blank" rel="noopener" class="doi-link"><img src="https://zenodo.org/badge/1422638253.svg" alt="DOI 10.5281/zenodo.25198248" loading="lazy" /></a> &middot; <a href="https://github.com/ASM-21/queuetax/issues/new" target="_blank" rel="noopener"><i class="fas fa-comment"></i> Used it? Tell me</a></p>
+						</div>
+						<div class="repo-card" id="blinkrate">
+							<div class="repo-head"><h3><a href="https://github.com/ASM-21/blinkrate" target="_blank" rel="noopener">blinkrate</a></h3><span class="topic">Reliability reporting</span></div>
+							<p class="rule"><span class="verdict narrower">Narrower than claimed</span> <span class="rule-text"><b>Rule tested:</b> SAIDI ranks how reliable a utility is.</span></p>
+							<p class="finding">40 to 57% of large investor-owned utilities change quartile depending on which of EIA&#x27;s two SAIDI series is ranked, and the national figure moves 2.07 times across six defensible averaging rules.</p>
+							<p class="repo-links"><a href="https://github.com/ASM-21/blinkrate" target="_blank" rel="noopener"><i class="fab fa-github"></i> Code</a> &middot; <a href="https://doi.org/10.5281/zenodo.25197974" target="_blank" rel="noopener" class="doi-link"><img src="https://zenodo.org/badge/1422632464.svg" alt="DOI 10.5281/zenodo.25197974" loading="lazy" /></a> &middot; <a href="../blog/post-2026-12-11-saidi-rankings.html"><i class="fas fa-pen-nib"></i> Blog post</a> &middot; <a href="https://github.com/ASM-21/blinkrate/issues/new" target="_blank" rel="noopener"><i class="fas fa-comment"></i> Used it? Tell me</a></p>
+						</div>
+						<div class="repo-card" id="screenblind">
+							<div class="repo-head"><h3><a href="https://github.com/ASM-21/screenblind" target="_blank" rel="noopener">screenblind</a></h3><span class="topic">Interconnection screens and carbon signals</span></div>
+							<p class="rule"><span class="verdict narrower">Narrower than claimed</span> <span class="rule-text"><b>Rule tested:</b> The 15% screen, average carbon signals and annual net metering are safe shortcuts.</span></p>
+							<p class="finding">The 15% screen was conservative on all 300 sampled feeders but fails where light-load voltage headroom is thin, and shifting load on an average carbon signal backfires in most regions, not all.</p>
+							<p class="repo-links"><a href="https://github.com/ASM-21/screenblind" target="_blank" rel="noopener"><i class="fab fa-github"></i> Code</a> &middot; <a href="https://doi.org/10.5281/zenodo.25198052" target="_blank" rel="noopener" class="doi-link"><img src="https://zenodo.org/badge/1424882056.svg" alt="DOI 10.5281/zenodo.25198052" loading="lazy" /></a> &middot; <a href="../blog/post-2026-12-11-clean-grid-battery.html"><i class="fas fa-pen-nib"></i> Blog post</a> &middot; <a href="https://github.com/ASM-21/screenblind/issues/new" target="_blank" rel="noopener"><i class="fas fa-comment"></i> Used it? Tell me</a></p>
+						</div>
+						<div class="repo-card" id="phantomload">
+							<div class="repo-head"><h3><a href="https://github.com/ASM-21/phantomload" target="_blank" rel="noopener">phantomload</a></h3><span class="topic">Demand response</span></div>
+							<p class="rule"><span class="verdict fails">Fails</span> <span class="rule-text"><b>Rule tested:</b> Demand response capacity that is enrolled but never delivered is wasted money.</span></p>
+							<p class="finding">Utilities deliver about 39% of the demand response capacity they enrol, but public data cannot tell capacity that was never called from capacity that failed, so the 61% gap is not evidence of waste.</p>
+							<p class="repo-links"><a href="https://github.com/ASM-21/phantomload" target="_blank" rel="noopener"><i class="fab fa-github"></i> Code</a> &middot; <a href="https://doi.org/10.5281/zenodo.25198211" target="_blank" rel="noopener" class="doi-link"><img src="https://zenodo.org/badge/1422625198.svg" alt="DOI 10.5281/zenodo.25198211" loading="lazy" /></a> &middot; <a href="https://github.com/ASM-21/phantomload/issues/new" target="_blank" rel="noopener"><i class="fas fa-comment"></i> Used it? Tell me</a></p>
+						</div>
+						<div class="repo-card" id="saturationpoint">
+							<div class="repo-head"><h3><a href="https://github.com/ASM-21/saturationpoint" target="_blank" rel="noopener">saturationpoint</a></h3><span class="topic">Electrified load on feeders</span></div>
+							<p class="rule"><span class="verdict fails">Fails</span> <span class="rule-text"><b>Rule tested:</b> Time-of-use timers ease EV load on a feeder.</span></p>
+							<p class="finding">On 300 synthetic feeders a single time-of-use timer lowers the EV adoption a feeder can take (median 15.2% against 22.5% unmanaged); staggering start times across four groups lifts it to 25.8%.</p>
+							<p class="repo-links"><a href="https://github.com/ASM-21/saturationpoint" target="_blank" rel="noopener"><i class="fab fa-github"></i> Code</a> &middot; <a href="https://doi.org/10.5281/zenodo.25198024" target="_blank" rel="noopener" class="doi-link"><img src="https://zenodo.org/badge/1422625432.svg" alt="DOI 10.5281/zenodo.25198024" loading="lazy" /></a> &middot; <a href="../blog/post-2026-12-11-ev-tou-timers.html"><i class="fas fa-pen-nib"></i> Blog post</a> &middot; <a href="https://github.com/ASM-21/saturationpoint/issues/new" target="_blank" rel="noopener"><i class="fas fa-comment"></i> Used it? Tell me</a></p>
+						</div>
+						<div class="repo-card" id="ratinggap">
+							<div class="repo-head"><h3><a href="https://github.com/ASM-21/ratinggap" target="_blank" rel="noopener">ratinggap</a></h3><span class="topic">Thermal ratings of grid hardware</span></div>
+							<p class="rule"><span class="verdict narrower">Narrower than claimed</span> <span class="rule-text"><b>Rule tested:</b> Static thermal ratings are a safe number for lines and transformers.</span></p>
+							<p class="finding">A static line rating is too high in at most 2.25% of line-hours at seven US sites; an ambient-adjusted rating (FERC Order 881) keeps the same wind assumption and is too high a median 26 times as often, mostly at night.</p>
+							<p class="repo-links"><a href="https://github.com/ASM-21/ratinggap" target="_blank" rel="noopener"><i class="fab fa-github"></i> Code</a> &middot; <span class="nodoi">DOI pending</span> &middot; <a href="../blog/post-2026-12-14-thermal-ratings.html"><i class="fas fa-pen-nib"></i> Blog post</a> &middot; <a href="https://github.com/ASM-21/ratinggap/issues/new" target="_blank" rel="noopener"><i class="fas fa-comment"></i> Used it? Tell me</a></p>
+						</div>
+						<div class="repo-card" id="gatingfactor">
+							<div class="repo-head"><h3><a href="https://github.com/ASM-21/gatingfactor" target="_blank" rel="noopener">gatingfactor</a></h3><span class="topic">What gates DER value</span></div>
+							<p class="rule"><span class="verdict study">Study</span> <span class="rule-text"><b>Question:</b> Five studies of what sets the value of a distributed energy project.</span></p>
+							<p class="finding">Where a project sits (its queue, feeder, tariff, market zone and carbon signal) moves its value far more than how it is controlled; in PJM 68% of queued projects withdraw against 24% that finish. Tracks 2 and 6 continue in screenblind.</p>
+							<p class="repo-links"><a href="https://github.com/ASM-21/gatingfactor" target="_blank" rel="noopener"><i class="fab fa-github"></i> Code</a> &middot; <a href="https://doi.org/10.5281/zenodo.25198167" target="_blank" rel="noopener" class="doi-link"><img src="https://zenodo.org/badge/1423881639.svg" alt="DOI 10.5281/zenodo.25198167" loading="lazy" /></a> &middot; <a href="https://github.com/ASM-21/gatingfactor/issues/new" target="_blank" rel="noopener"><i class="fas fa-comment"></i> Used it? Tell me</a></p>
+						</div>
+					</div>
+
+					<h3 class="group-title">Other questions</h3>
+					<div class="repo-list">
+						<div class="repo-card" id="luckycentury">
+							<div class="repo-head"><h3><a href="https://github.com/ASM-21/luckycentury" target="_blank" rel="noopener">luckycentury</a></h3><span class="topic">Retirement withdrawals</span></div>
+							<p class="rule"><span class="verdict fails">Fails</span> <span class="rule-text"><b>Rule tested:</b> The 4% retirement rule is safe.</span></p>
+							<p class="finding">A 4% inflation-adjusted withdrawal from a 60/40 portfolio ran out within 30 years at least once in 15 of 16 countries; the worst US cohort (1966) could take 3.73%, and the data cannot pin that tighter than 2.07% to 4.67%.</p>
+							<p class="repo-links"><a href="https://github.com/ASM-21/luckycentury" target="_blank" rel="noopener"><i class="fab fa-github"></i> Code</a> &middot; <a href="https://doi.org/10.5281/zenodo.25197904" target="_blank" rel="noopener" class="doi-link"><img src="https://zenodo.org/badge/1393020910.svg" alt="DOI 10.5281/zenodo.25197904" loading="lazy" /></a> &middot; <a href="../blog/post-2026-12-08-four-percent-rule.html"><i class="fas fa-pen-nib"></i> Blog post</a> &middot; <a href="https://github.com/ASM-21/luckycentury/issues/new" target="_blank" rel="noopener"><i class="fas fa-comment"></i> Used it? Tell me</a></p>
+						</div>
+						<div class="repo-card" id="vintagerisk">
+							<div class="repo-head"><h3><a href="https://github.com/ASM-21/vintagerisk" target="_blank" rel="noopener">vintagerisk</a></h3><span class="topic">Housing</span></div>
+							<p class="rule"><span class="verdict fails">Fails</span> <span class="rule-text"><b>Rule tested:</b> In housing, picking the right metro is what matters.</span></p>
+							<p class="finding">A 2006 buyer beat renting in 4% of 906 US metros and a 2015 buyer in 99%; no signal for picking the metro worked out of sample. When you bought mattered more than where.</p>
+							<p class="repo-links"><a href="https://github.com/ASM-21/vintagerisk" target="_blank" rel="noopener"><i class="fab fa-github"></i> Code</a> &middot; <a href="https://doi.org/10.5281/zenodo.25198186" target="_blank" rel="noopener" class="doi-link"><img src="https://zenodo.org/badge/1422661477.svg" alt="DOI 10.5281/zenodo.25198186" loading="lazy" /></a> &middot; <a href="https://github.com/ASM-21/vintagerisk/issues/new" target="_blank" rel="noopener"><i class="fas fa-comment"></i> Used it? Tell me</a></p>
+						</div>
+						<div class="repo-card" id="seventypercent">
+							<div class="repo-head"><h3><a href="https://github.com/ASM-21/seventypercent" target="_blank" rel="noopener">seventypercent</a></h3><span class="topic">Prediction markets</span></div>
+							<p class="rule"><span class="verdict narrower">Narrower than claimed</span> <span class="rule-text"><b>Rule tested:</b> When a prediction market says 70%, it happens 70% of the time.</span></p>
+							<p class="finding">Polymarket prices are close to calibrated and Manifold&#x27;s are not. Longshots are priced too high on both, but taking the other side stops paying once the spread is paid.</p>
+							<p class="repo-links"><a href="https://github.com/ASM-21/seventypercent" target="_blank" rel="noopener"><i class="fab fa-github"></i> Code</a> &middot; <span class="nodoi">DOI pending</span> &middot; <a href="https://github.com/ASM-21/seventypercent/issues/new" target="_blank" rel="noopener"><i class="fas fa-comment"></i> Used it? Tell me</a></p>
+						</div>
+						<div class="repo-card" id="revlogid">
+							<div class="repo-head"><h3><a href="https://github.com/ASM-21/revlogid" target="_blank" rel="noopener">revlogid</a></h3><span class="topic">Spaced repetition</span></div>
+							<p class="rule"><span class="verdict fails">Fails</span> <span class="rule-text"><b>Rule tested:</b> Forgetting curves fit to Anki review logs measure memory.</span></p>
+							<p class="finding">They measure the scheduler, not memory: the scheduler chose the review intervals, so the forgetting curve is not identified from that data. That matters for anyone benchmarking SRS algorithms on review logs.</p>
+							<p class="repo-links"><a href="https://github.com/ASM-21/revlogid" target="_blank" rel="noopener"><i class="fab fa-github"></i> Code</a> &middot; <a href="https://doi.org/10.5281/zenodo.25197827" target="_blank" rel="noopener" class="doi-link"><img src="https://zenodo.org/badge/1393146501.svg" alt="DOI 10.5281/zenodo.25197827" loading="lazy" /></a> &middot; <a href="https://github.com/ASM-21/revlogid/issues/new" target="_blank" rel="noopener"><i class="fas fa-comment"></i> Used it? Tell me</a></p>
+						</div>
+						<div class="repo-card" id="deadlost">
+							<div class="repo-head"><h3><a href="https://github.com/ASM-21/deadlost" target="_blank" rel="noopener">deadlost</a></h3><span class="topic">Chess</span></div>
+							<p class="rule"><span class="verdict narrower">Narrower than claimed</span> <span class="rule-text"><b>Rule tested:</b> A lost position is lost.</span></p>
+							<p class="finding">For the same 730 titled players, 16.6% of online losses end in checkmate against 4.3% over the board. Online players don&#x27;t defend better; over-the-board players resign.</p>
+							<p class="repo-links"><a href="https://github.com/ASM-21/deadlost" target="_blank" rel="noopener"><i class="fab fa-github"></i> Code</a> &middot; <a href="https://doi.org/10.5281/zenodo.25197089" target="_blank" rel="noopener" class="doi-link"><img src="https://zenodo.org/badge/1402221575.svg" alt="DOI 10.5281/zenodo.25197089" loading="lazy" /></a> &middot; <a href="../blog/post-2026-12-11-chess-resignation.html"><i class="fas fa-pen-nib"></i> Blog post</a> &middot; <a href="https://github.com/ASM-21/deadlost/issues/new" target="_blank" rel="noopener"><i class="fas fa-comment"></i> Used it? Tell me</a></p>
+						</div>
+						<div class="repo-card" id="twistlab">
+							<div class="repo-head"><h3><a href="https://github.com/ASM-21/twistlab" target="_blank" rel="noopener">twistlab</a></h3><span class="topic">Twisty puzzle math</span></div>
+							<p class="rule"><span class="verdict fails">Fails</span> <span class="rule-text"><b>Rule tested:</b> Published diameter bounds for twisty puzzles are tight.</span></p>
+							<p class="finding">The demigod diameter bound overshoots every twisty puzzle small enough to solve exactly by 35 to 59%.</p>
+							<p class="repo-links"><a href="https://github.com/ASM-21/twistlab" target="_blank" rel="noopener"><i class="fab fa-github"></i> Code</a> &middot; <a href="https://doi.org/10.5281/zenodo.25197872" target="_blank" rel="noopener" class="doi-link"><img src="https://zenodo.org/badge/1393034959.svg" alt="DOI 10.5281/zenodo.25197872" loading="lazy" /></a> &middot; <a href="https://github.com/ASM-21/twistlab/issues/new" target="_blank" rel="noopener"><i class="fas fa-comment"></i> Used it? Tell me</a></p>
+						</div>
+					</div>
+
+					<h3 class="group-title">Tools behind the checks</h3>
+					<div class="repo-list">
+						<div class="repo-card" id="reopt-billcheck">
+							<div class="repo-head"><h3><a href="https://github.com/ASM-21/reopt-billcheck" target="_blank" rel="noopener">reopt-billcheck</a></h3><span class="topic">Tariff software audit</span></div>
+							<p class="rule"><span class="verdict tool">Tool</span> <span class="rule-text"><b>Question:</b> Does REopt.jl bill real utility tariffs correctly?</span></p>
+							<p class="finding">An independent bill calculator built from the URDB field definitions found seven ways REopt.jl misreads real tariffs, such as tier bounds read as tier sizes and a $300 a year minimum billed as $192.</p>
+							<p class="repo-links"><a href="https://github.com/ASM-21/reopt-billcheck" target="_blank" rel="noopener"><i class="fab fa-github"></i> Code</a> &middot; <a href="https://doi.org/10.5281/zenodo.25198330" target="_blank" rel="noopener" class="doi-link"><img src="https://zenodo.org/badge/1478446535.svg" alt="DOI 10.5281/zenodo.25198330" loading="lazy" /></a> &middot; <a href="https://github.com/ASM-21/reopt-billcheck/issues/new" target="_blank" rel="noopener"><i class="fas fa-comment"></i> Used it? Tell me</a></p>
+						</div>
+						<div class="repo-card" id="plumbcert">
+							<div class="repo-head"><h3><a href="https://github.com/ASM-21/plumbcert" target="_blank" rel="noopener">plumbcert</a></h3><span class="topic">Formal verification</span></div>
+							<p class="rule"><span class="verdict tool">Tool</span> <span class="rule-text"><b>Question:</b> Can an engineering study&#x27;s answer be machine-checked?</span></p>
+							<p class="finding">An untrusted solver finds the answer and the Lean 4 kernel re-derives the claim from a small certificate. Covers N-1 screening, tolerance stacks, scheduling and units.</p>
+							<p class="repo-links"><a href="https://github.com/ASM-21/plumbcert" target="_blank" rel="noopener"><i class="fab fa-github"></i> Code</a> &middot; <a href="https://doi.org/10.5281/zenodo.25198287" target="_blank" rel="noopener" class="doi-link"><img src="https://zenodo.org/badge/1375864598.svg" alt="DOI 10.5281/zenodo.25198287" loading="lazy" /></a> &middot; <a href="https://github.com/ASM-21/plumbcert/issues/new" target="_blank" rel="noopener"><i class="fas fa-comment"></i> Used it? Tell me</a></p>
+						</div>
+						<div class="repo-card" id="olca-contrib">
+							<div class="repo-head"><h3><a href="https://github.com/ASM-21/olca-contrib" target="_blank" rel="noopener">olca-contrib</a></h3><span class="topic">Life cycle assessment</span></div>
+							<p class="rule"><span class="verdict tool">Tool</span> <span class="rule-text"><b>Question:</b> Safer openLCA from Python.</span></p>
+							<p class="finding">Monte Carlo and batch runs that always clean up, name lookups that handle duplicates, and a path from metered machine energy to PACT v3 product carbon footprints.</p>
+							<p class="repo-links"><a href="https://github.com/ASM-21/olca-contrib" target="_blank" rel="noopener"><i class="fab fa-github"></i> Code</a> &middot; <a href="https://doi.org/10.5281/zenodo.25198176" target="_blank" rel="noopener" class="doi-link"><img src="https://zenodo.org/badge/1465861045.svg" alt="DOI 10.5281/zenodo.25198176" loading="lazy" /></a> &middot; <a href="https://github.com/ASM-21/olca-contrib/issues/new" target="_blank" rel="noopener"><i class="fas fa-comment"></i> Used it? Tell me</a></p>
+						</div>
+					</div>
+
+
+					<div class="independence">
+						<p>This is independent personal work, done on my own time. It is separate from my job, nothing from my employer is connected to it, and it uses no employer data, information or resources. Every repo uses public data or synthetic models only.</p>
+						<p>Built with Claude Code. I direct the research and answer for every claim. Author ORCID: <a href="https://orcid.org/0009-0004-8758-2687" target="_blank" rel="noopener">0009-0004-8758-2687</a>.</p>
+					</div>
+				</div>
+			</section>
+		</div>
+
+		<div id="footer">
+			<ul class="copyright">
+				<li>&copy; Andrew Morrissey. All rights reserved.</li><li>Design: <a href="http://html5up.net">HTML5 UP</a></li>
+			</ul>
+		</div>
+
+		<script src="../assets/js/jquery.min.js"></script>
+		<script src="../assets/js/jquery.scrolly.min.js"></script>
+		<script src="../assets/js/jquery.scrollex.min.js"></script>
+		<script src="../assets/js/browser.min.js"></script>
+		<script src="../assets/js/breakpoints.min.js"></script>
+		<script src="../assets/js/util.js"></script>
+		<script src="../assets/js/main.js"></script>
+	</body>
+</html>
