@@ -14,6 +14,8 @@ The research repos themselves live on the [GitHub profile](https://github.com/AS
 | `tools/` | Calculators (beam deflection, Reynolds number, unit converter and others), plus `_template.html` |
 | `images/`, `assets/` | Figures, photos and the site's CSS, JS and fonts |
 | `scripts/build_thesis_figures.py` | Rebuilds the two thesis-page SVGs from the public data in [Oil-Pump-and-WattTime-Sustainability-Scripts](https://github.com/ASM-21/Oil-Pump-and-WattTime-Sustainability-Scripts) |
+| `scripts/hide_future_posts.py` | Runs before each deploy and hides blog posts dated after today (US Eastern), so scheduled posts appear on their date |
+| `scripts/check_site.py` | Site checks run on every pull request: internal links and anchors, image alt text, CSS assets, sitemap coverage, and no broken links on any scheduled publish date |
 
 ## Preview locally
 
@@ -28,6 +30,7 @@ Then open http://localhost:8000.
 - **Blog post:** copy `blog/_template.html` to `blog/post-YYYY-MM-DD-slug.html`, follow the STEP comments, and link it from `blog/index.html` (and from the home page's blog section to feature it).
 - **Calculator:** copy `tools/_template.html`, follow its comments, and link it from the home page.
 - Add new pages to `sitemap.xml`.
+- Run `python3 scripts/check_site.py` before pushing. It fails if a link is broken, an image has no alt text or a page is missing from the sitemap.
 
 ## Credits and license
 
