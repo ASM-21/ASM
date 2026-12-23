@@ -12,6 +12,31 @@
 		<meta name="description" content="Case study of Andrew Morrissey's Purdue MS research: metering a CNC machine once a second, splitting energy by operation, building a product carbon footprint for an oil pump, and testing carbon-aware scheduling across six US grid regions." />
 		<meta name="author" content="Andrew Morrissey" />
 		<link rel="icon" type="image/png" href="images/favicon.png" />
+		<link rel="canonical" href="https://asm-21.github.io/ASM/thesis-carbon-aware-manufacturing.html" />
+		<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Thesis",
+   "name": "Energy Monitoring and Carbon-Aware Scheduling for Sustainable Manufacturing",
+   "inSupportOf": "MS in Mechanical Engineering",
+   "datePublished": "2026",
+   "identifier": "https://doi.org/10.25394/PGS.32114086",
+   "author": {"@type": "Person", "name": "Andrew Morrissey", "@id": "https://orcid.org/0009-0004-8758-2687"},
+   "sourceOrganization": {"@type": "CollegeOrUniversity", "name": "Purdue University"}
+  },
+  {
+   "@type": "ScholarlyArticle",
+   "name": "Synchronized Power Metering and Operation Tracking for Product-Level Energy and Carbon Footprinting",
+   "identifier": "MSEC2026-182984",
+   "datePublished": "2026",
+   "author": {"@type": "Person", "name": "Andrew Morrissey", "@id": "https://orcid.org/0009-0004-8758-2687"},
+   "isPartOf": {"@type": "Event", "name": "ASME Manufacturing Science and Engineering Conference (MSEC 2026)"}
+  }
+ ]
+}
+		</script>
 		<meta property="og:type" content="article" />
 		<meta property="og:url" content="https://asm-21.github.io/ASM/thesis-carbon-aware-manufacturing.html" />
 		<meta property="og:title" content="Product-Level Energy and Carbon Footprinting for Manufacturing" />
@@ -32,6 +57,7 @@
 			.project-details h3:first-of-type { margin-top: 0; }
 			.project-details p, .project-details li { font-size: 1rem; line-height: 1.65; color: #333; }
 			.lede { font-size: 1.12rem !important; color: #222 !important; }
+			.cite { white-space: pre-wrap; font-size: 0.85rem; background: #fff; border-left: 4px solid #4CAF50; padding: 10px 12px; color: #333; }
 			.meta-line { color: #777 !important; font-size: 0.9rem !important; margin-bottom: 1.2em; }
 
 			.stats { display: flex; flex-wrap: wrap; gap: 14px; margin: 1.4em 0 0.6em; }
@@ -189,6 +215,11 @@
 							<li><i class="fas fa-graduation-cap"></i> MS thesis, Purdue University, 2026: <a href="https://doi.org/10.25394/PGS.32114086" target="_blank" rel="noopener noreferrer">doi.org/10.25394/PGS.32114086</a></li>
 							<li><i class="fab fa-github"></i> Analysis code and raw CNC logs: <a href="https://github.com/ASM-21/Oil-Pump-and-WattTime-Sustainability-Scripts" target="_blank" rel="noopener noreferrer">ASM-21/Oil-Pump-and-WattTime-Sustainability-Scripts</a></li>
 						</ul>
+						<h3>Cite this work</h3>
+						<pre class="cite">Morrissey, A. (2026). Energy Monitoring and Carbon-Aware Scheduling for
+Sustainable Manufacturing [Master's thesis, Purdue University].
+https://doi.org/10.25394/PGS.32114086</pre>
+						<p>Author ORCID: <a href="https://orcid.org/0009-0004-8758-2687" target="_blank" rel="noopener noreferrer">0009-0004-8758-2687</a>. Related tool: <a href="research/#olca-contrib">olca-contrib</a>, which carries metered machine energy into openLCA and PACT v3 product footprints. More tested work is on the <a href="research/">Research</a> page.</p>
 						<p style="font-size: 0.85rem; color: #777;">Figures 2 and 3 are rebuilt from the public repository by <code>scripts/build_thesis_figures.py</code> in this site's source.</p>
 
 						<a href="index.html#portfolio" class="back-button">Back to Portfolio</a>
