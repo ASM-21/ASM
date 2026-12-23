@@ -1,0 +1,195 @@
+<!DOCTYPE HTML>
+<html>
+	<head>
+		<title>Do the textbook tolerance checks tell you whether parts will assemble? - Andrew Morrissey</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+		<meta name="description" content="Not exactly. An RSS check can pass a stack with a legal build outside the window, and the per-hole floating-fastener rule can reject a joint that always assembles. Lean 4 proves the exact checks for two-feature joints." />
+		<meta name="author" content="Andrew Morrissey" />
+		<meta property="og:type" content="article" />
+		<meta property="og:url" content="https://asm-21.github.io/ASM/blog/post-2027-02-16-tolerance-checks.html" />
+		<meta property="og:title" content="Do the textbook tolerance checks tell you whether parts will assemble?" />
+		<meta property="og:description" content="RSS can pass parts that won't fit, and the per-hole fastener rule can reject parts that will. Both checked in Lean 4." />
+		<meta property="og:image" content="https://asm-21.github.io/ASM/images/Avatar_1.jpg" />
+		<link rel="stylesheet" href="../assets/css/main.css" />
+		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+		<style>
+			.post-container {
+				padding: 20px;
+				background: #f9f9f9;
+				border-radius: 10px;
+				box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+				margin-top: 20px;
+				max-width: 720px;
+			}
+			.post-meta { color: #aaa; font-size: 0.85em; margin-bottom: 1.5em; }
+			.post-meta .tag {
+				display: inline-block;
+				background: #e8f5e9;
+				color: #2e7d32;
+				border-radius: 12px;
+				padding: 2px 10px;
+				font-size: 0.8em;
+				margin-left: 6px;
+			}
+			.post-body h3 { color: #4CAF50; margin-top: 1.5em; }
+			.post-body p  { line-height: 1.7; color: #444; }
+			.post-body ul, .post-body ol { color: #444; line-height: 1.8; }
+			.post-body blockquote {
+				border-left: 4px solid #4CAF50;
+				padding: 0.5em 1em;
+				background: #eaf7ea;
+				border-radius: 0 6px 6px 0;
+				margin: 1em 0;
+				font-style: italic;
+				color: #555;
+			}
+			.post-body code {
+				background: #f0f0f0;
+				padding: 2px 6px;
+				border-radius: 3px;
+				font-family: monospace;
+				font-size: 0.9em;
+			}
+			.post-body img { max-width: 100%; border-radius: 8px; margin: 1em 0; }
+			.post-divider { border: none; border-top: 1px solid #ddd; margin: 2em 0; }
+			.back-button {
+				display: inline-block;
+				margin-top: 1.5em;
+				padding: 10px 20px;
+				background: #4CAF50;
+				color: #fff;
+				text-decoration: none;
+				border-radius: 5px;
+				transition: background 0.3s ease;
+			}
+			.back-button:hover { background: #45a049; }
+		</style>
+		<script async src="https://www.googletagmanager.com/gtag/js?id=GTM-N34CKH5Q"></script>
+		<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','GTM-N34CKH5Q');</script>
+	</head>
+	<body class="is-preload">
+
+		<div id="header">
+			<div class="top">
+				<div id="logo">
+					<span class="image avatar48"><img src="../images/Avatar_1.jpg" alt="" /></span>
+					<h1 id="title">Andrew Morrissey</h1>
+					<p>Mechanical Engineer</p>
+				</div>
+				<nav id="nav">
+					<ul>
+						<li><a href="../index.html#top"><span class="icon solid fa-home">Intro</span></a></li>
+						<li><a href="../index.html#portfolio"><span class="icon solid fa-th">Portfolio</span></a></li>
+						<li><a href="../index.html#tools"><span class="icon solid fa-wrench">Tools</span></a></li>
+						<li><a href="../index.html#blog"><span class="icon solid fa-pen-nib">Blog</span></a></li>
+						<li><a href="../index.html#about"><span class="icon solid fa-user">About Me</span></a></li>
+						<li><a href="../index.html#contact"><span class="icon solid fa-envelope">Contact</span></a></li>
+					</ul>
+				</nav>
+			</div>
+			<div class="bottom">
+				<ul class="icons">
+					<li><a href="https://www.linkedin.com/in/asmorrissey" class="icon brands fa-linkedin" target="_blank"><span class="label">LinkedIn</span></a></li>
+					<li><a href="mailto:asmspartan21@gmail.com" class="icon solid fa-envelope"><span class="label">Email</span></a></li>
+					<li><a href="https://github.com/ASM-21" class="icon brands fa-github" target="_blank"><span class="label">Github</span></a></li>
+				</ul>
+			</div>
+		</div>
+
+		<div id="main">
+			<section id="post" class="two">
+				<div class="container">
+					<header>
+						<h2>Do the textbook tolerance checks tell you whether parts will assemble?</h2>
+					</header>
+
+					<div class="post-container">
+						<p class="post-meta">
+							<i class="fas fa-calendar-alt"></i> February 16, 2027
+							<span class="tag">mechanical design</span>
+							<span class="tag">formal methods</span>
+							<span class="tag">rules of thumb</span>
+						</p>
+
+						<div class="post-body">
+							<p>
+								Not exactly, and they miss in opposite directions. A root-sum-square check can pass a stack that has a legal build outside the window. The per-hole rule for floating fasteners can reject a joint where every conforming bolt goes through every conforming pair of holes. For joints with two features, plumbcert proves the exact checks in Lean 4, so a pass covers every in-tolerance part and a fail names the parts that don't go together.
+							</p>
+							<p>
+								This is a personal project, separate from my work. Every input is a synthetic or hand-built example.
+							</p>
+
+							<h3>The rule</h3>
+							<p>
+								Two checks most mechanical designers learn early. The first is RSS: if the root-sum-square of the tolerances fits the window, the assembly fits. The second is the floating-fastener rule: if each clearance hole's virtual condition clears the bolt, the bolt passes through. Both get used as if they were the line between parts that fit and parts that don't. I wanted to know whether they are, and whether a proof assistant could check a stack-up rather than a spreadsheet.
+							</p>
+
+							<h3>How I tested it</h3>
+							<p>
+								The repo, plumbcert, holds five small tools built the same way. An untrusted Python search finds the answer, and the Lean 4 kernel re-derives the engineering claim from a small certificate. The tolerance tool, tolstack, has 188 theorems, no unfinished proofs and no dependencies, not even mathlib. Dimensions are carried as whole micrometres, so every check is exact integer arithmetic and nothing is approximated.
+							</p>
+							<p>
+								Each claim is quantified over every in-tolerance part, not a sample of them. And every checker is complete as well as sound: when it rejects a design, it hands back the specific parts that break it, proved to be in tolerance.
+							</p>
+
+							<h3>What came out</h3>
+							<ul>
+								<li><strong>RSS is not a bound.</strong> Four parts, each 1.000 mm ±0.100 mm, stack against a ±0.200 mm window on a 4.000 mm nominal. The RSS spread is exactly 0.400 mm, so the RSS check passes. All four parts can still come in at their upper limit, which puts the assembly at 4.400 mm. Lean also proves the reason people use RSS: it is never more conservative than worst case.</li>
+								<li><strong>The per-hole rule is safe but not exact.</strong> In a worked M10 joint through two plates, plate A's hole has a virtual condition of 9.600 mm, below the 10.000 mm bolt, so the per-hole rule fails it. But the bolt floats, and plate B's hole has exactly the 0.400 mm of spare room plate A needs. The exact check passes at zero combined slack.</li>
+								<li><strong>RFS rejects parts that assemble.</strong> A hole at 8.140 mm with its axis 0.085 mm off fails a regardless-of-feature-size check, passes at maximum material condition, and fits every conforming dowel.</li>
+								<li><strong>Rotation matters only past two features.</strong> For every two-feature joint, letting the floating part turn changes no verdict. A kernel-checked three-pin part fits only after a 1.15° turn and by no slide at all.</li>
+							</ul>
+
+							<blockquote>
+								One textbook check can pass parts that won't fit. The other can reject parts that will.
+							</blockquote>
+
+							<h3>What failed</h3>
+							<p>
+								The repo tests its own proofs by mutation: it changes each constant in a generated module and reruns the full gate. The first run found a real defect. A hand-written theorem in tolstack used window constants, 350 and 550, that could be changed to give a different statement that was still true, so the theorem wasn't pinning what it claimed to. That is the failure an axiom audit can't catch, and it is now pinned by a second theorem.
+							</p>
+							<p>
+								The literature search cost the repo a headline as well. RSS being non-conservative is standard engineering knowledge, stated in Fischer's, Drake's and Creveling's tolerance texts, and an earlier version of the repo presented the RSS counterexample as if it were new. It's now described as a known result, machine-checked with an explicit counterexample. What appears to be new is the formalization itself: no stack-up or GD&amp;T development turned up in any proof assistant.
+							</p>
+
+							<h3>Where the rule still holds</h3>
+							<p>
+								Both rules keep their place, just not the one they're often given. RSS is a reasonable statistical estimate, and any stack that passes worst case passes RSS. The per-hole rule never accepts a joint that fails: Lean proves it implies the exact check. It costs tolerance, not fit. Tightening any tolerance can never turn a passing stack into a failing one, so a conservative check is safe to use. It's just not the boundary.
+							</p>
+
+							<h3>What would change the verdict</h3>
+							<ul>
+								<li><strong>The model.</strong> Lean guarantees the theorems follow from the definitions, not that the definitions match your drawing. A chain that leaves out a contributor is still provably correct about the chain it was given.</li>
+								<li><strong>The geometry.</strong> The position results use one cross-section with perfect circles, so orientation through the depth, projected zones and form error aren't modeled, and there is no LMC.</li>
+								<li><strong>Bigger patterns.</strong> With three or more features the results are sufficient only. Whether parts go together can depend on details the margins don't capture, and the exact condition isn't attempted.</li>
+							</ul>
+							<p>
+								The proofs, the Python tools and a script that recomputes every quoted figure (392 theorems across the five tools) are at <a href="https://github.com/ASM-21/plumbcert" target="_blank">github.com/ASM-21/plumbcert</a>. One command checks all of it. If you find a mistake, open an issue.
+							</p>
+
+							<hr class="post-divider" />
+							<p><em>This post is part of Rules of thumb, tested: each of my repos takes a rule people repeat and checks it on public data, with a verdict of holds, narrower than claimed, or fails. The rest are on <a href="https://github.com/ASM-21" target="_blank">GitHub</a>. Questions or corrections are welcome via the <a href="../index.html#contact">contact form</a>.</em></p>
+						</div>
+
+						<a href="index.html" class="back-button">← Back to Blog</a>
+					</div>
+				</div>
+			</section>
+		</div>
+
+		<div id="footer">
+			<ul class="copyright">
+				<li>&copy; Andrew Morrissey. All rights reserved.</li><li>Design: <a href="http://html5up.net">HTML5 UP</a></li>
+			</ul>
+		</div>
+
+		<script src="../assets/js/jquery.min.js"></script>
+		<script src="../assets/js/jquery.scrolly.min.js"></script>
+		<script src="../assets/js/jquery.scrollex.min.js"></script>
+		<script src="../assets/js/browser.min.js"></script>
+		<script src="../assets/js/breakpoints.min.js"></script>
+		<script src="../assets/js/util.js"></script>
+		<script src="../assets/js/main.js"></script>
+	</body>
+</html>
