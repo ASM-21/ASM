@@ -30,6 +30,12 @@
 
   <!-- Blog -->
   <url>
+    <loc>https://asm-21.github.io/ASM/blog/post-2027-05-11-withdrawal-penalty.html</loc>
+    <lastmod>2027-05-11</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://asm-21.github.io/ASM/blog/post-2027-04-27-interconnection-wait.html</loc>
     <lastmod>2027-04-27</lastmod>
     <changefreq>yearly</changefreq>
