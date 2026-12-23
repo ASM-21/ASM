@@ -4,12 +4,12 @@
 		<title>Is a static thermal rating a safe number? - Andrew Morrissey</title>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-		<meta name="description" content="A static line rating is too high in 0.3% to 2.5% of hours, but an ambient-adjusted rating is too high in 5% to 15%, mostly on calm nights. For new EV load, a two-design-day transformer check overstates the room by about 3 homes in 10." />
+		<meta name="description" content="Across seven US climates, a static line rating is too high in at most 2.25% of line-hours, mostly because its 40 C, full-sun design hides a calm-night wind assumption. The ambient-adjusted rating drops those margins and is too high a median 26 times as often." />
 		<meta name="author" content="Andrew Morrissey" />
 		<meta property="og:type" content="article" />
 		<meta property="og:url" content="https://asm-21.github.io/ASM/blog/post-2026-12-14-thermal-ratings.html" />
 		<meta property="og:title" content="Is a static thermal rating a safe number?" />
-		<meta property="og:description" content="Static line ratings are safe mostly because their hot design day covers for a wind assumption that fails on calm nights. Adjust for temperature alone and that cover goes." />
+		<meta property="og:description" content="Static line ratings are rarely too high. The ambient-adjusted rating keeps their wind assumption and is too high a median 26 times as often." />
 		<meta property="og:image" content="https://asm-21.github.io/ASM/images/Avatar_1.jpg" />
 		<link rel="stylesheet" href="../assets/css/main.css" />
 		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
@@ -114,84 +114,65 @@
 
 						<div class="post-body">
 							<p>
-								Mostly, but not for the reason people give. A static rating on an overhead line is too high in 0.3% to 2.5% of hours at three US weather stations, and it stays that safe mainly because its design temperature is the hottest hour of the year. That covers for a wind assumption that fails on calm nights. Adjust the rating for the hour's temperature alone and the cover goes: the conductor is rated above what it can carry in 5% to 15% of hours. Transformers err the other way, and for new EV load the usual two-design-day check overstates how many homes fit by about 3 in 10.
+								Mostly, for lines, and for a reason people don't usually give. Across seven US climates in a typical weather year, a static rating on an overhead conductor is too high in at most 2.25% of line-hours, even with every reported calm treated as still air. It stays that safe largely because it assumes 40 C air and full sun, margins that hide a wind assumption that fails on calm nights. The ambient-adjusted rating that FERC Order 881 requires drops those two margins and keeps the wind, and it is too high a median 26 times as often.
 							</p>
 							<p>
 								This is a personal project, separate from my work. It uses public weather data and published standard methods, and it describes no utility's actual ratings practice.
 							</p>
+							<p>
+								<em>Updated December 23, 2026: this post now reports ratinggap v0.9.0, which replaced the three-station analysis the first version described with seven climates, actual-year weather, measured building loads and conductor sag.</em>
+							</p>
 
 							<h3>The rule</h3>
 							<p>
-								A thermal rating is the current a wire or transformer can carry without getting too hot. A static rating picks one set of weather assumptions, usually a hot day, a light 0.61 m/s crosswind and full sun, and uses that number all year. The rule of thumb is that this is conservative: real weather is almost always kinder, so the static number is a safe floor.
-							</p>
-							<p>
-								FERC Order 881 moves transmission lines to ambient-adjusted ratings, which update the temperature every hour and keep the other assumptions. The question is which of those assumptions carries the error, and what happens when you change one and keep the others.
+								A thermal rating is the current a wire or transformer can carry without getting too hot. A static rating picks one set of weather assumptions, for a line usually 40 C air, a 0.61 m/s crosswind and 1000 W/m² of sun, and uses that number all year. The rule of thumb is that this is conservative: real weather is almost always kinder, so the static number is a safe floor. The question is which assumption carries the error, and what happens when you change one and keep the others.
 							</p>
 
 							<h3>How I tested it</h3>
 							<p>
-								The repo, ratinggap, implements the IEEE 738 heat balance for an overhead conductor and checks it against the standard's own worked example: 1025 A here against the published 1025 A. It then runs one 795 kcmil ACSR (Drake) conductor at a 75 C limit through every hour of a typical meteorological year at Greensboro, NC, Miami, FL and Sand Point, AK, at four line orientations.
-							</p>
-							<p>
-								Each hour's rating error is split over its four inputs (ambient, wind speed, wind angle and sun) with an exact Shapley decomposition, so the shares add up to the total. Confidence intervals resample whole days, because hours in a day share weather. Transformers use the IEEE C57.91 hot spot and insulation aging model on a synthetic residential load shaped by each station's temperatures.
+								The repo, ratinggap, rates a Drake 795 kcmil ACSR conductor at 75 C with the IEEE 738 heat balance for every hour of a typical year at seven climates, from Houston and Phoenix to Duluth and Helena, at four line orientations. Each hour's error is split exactly over wind, air temperature and sun with a Shapley decomposition. Airport anemometers report anything at or below 1.03 m/s as calm, so every calm hour is run twice, at 0 and at 1.03 m/s, and the true answer lies between. Later sessions add actual-year station and reanalysis weather, the Order 881 rule, a load shape, the conductor's heat capacity, sag, and transformers under simulated homes and 1,418 measured building-years. Three independent implementations of the line model agree within 4% at static conditions.
 							</p>
 
 							<h3>What came out</h3>
 							<ul>
-								<li><strong>Static line ratings are low almost every hour.</strong> The conductor could carry a median 1.79x to 1.85x its static rating. It is too high in 0.3% (Miami), 1.0% (Greensboro) and 2.5% (Sand Point) of hours.</li>
-								<li><strong>Wind carries all of that error.</strong> The Shapley split puts 100% of the shortfall on wind speed and wind angle at all three stations. Ambient only ever moves the static rating in the safe direction, because its design value is the hottest hour of the year.</li>
-								<li><strong>Adjusting for ambient alone removes the cover.</strong> An ambient-adjusted rating with the static wind kept is too high in 14.7% of hours at Greensboro, 5.2% at Miami and 10.2% at Sand Point. At Greensboro 75% of those hours are at night and 82% are reported calm.</li>
-								<li><strong>In those hours the wire runs hot and low.</strong> At the adjusted current the conductor reaches a median 101 C against its 75 C limit, and a 300 m span sags a median 0.83 m further, up to 1.21 m. Its thermal time constant is 12 to 16 minutes, short against an hour, so inertia does not rescue it.</li>
-								<li><strong>Transformer nameplates err the other way.</strong> With a load whose annual peak equals nameplate, insulation ages at 0.5% of the normal rate at Greensboro. But the hottest day binds before aging does: a 120 C hot spot limit allows a peak of 1.16x nameplate, while the aging arithmetic alone would allow 1.61x.</li>
+								<li><strong>Static line ratings are rarely too high.</strong> In a typical year the static rating is unsafe in at most 2.25% of line-hours (Phoenix) and at most 0.83% at the other six sites. In the hours it is safe, the weather-true rating sits a median 68% to 130% above it.</li>
+								<li><strong>Wind carries the error.</strong> Wind explains 86% to 112% of the variance of the hourly rating error at the seven sites; air temperature explains at most 29%. And 85% to 100% of unsafe line-hours are hours the station reported as calm, below what the anemometer can measure.</li>
+								<li><strong>The ambient-adjusted rating trades a rare error for a common one.</strong> It lifts the rating a mean 29% to 55% above static, but exceeds the weather-true rating in 3.4% to 23.4% of line-hours at the pessimistic end, against 0.04% to 7.17% for the static rule. Between 46% and 81% of those hours fall at night.</li>
+								<li><strong>Most of that risk lands on lightly loaded hours.</strong> On a line whose demand peaks 20% above the static rating, only 0.1% to 10.9% of the ambient-adjusted rating's unsafe hours carry enough current to overheat it. The ones that do run hotter: a peak of 101 C against 96 C under the static rule.</li>
+								<li><strong>An overheated hour costs about 0.8 m of clearance.</strong> On a 300 m span, the hottest such hour sags a further 0.81 m past the 75 C design sag. Aluminium creep equal to 15 C adds 0.38 m.</li>
 							</ul>
 
 							<blockquote>
-								The static rating is safe because its hot day pays for a wind assumption that fails on calm nights.
+								The static rating is safe because its hot, sunny design day pays for a wind assumption that fails on calm nights.
 							</blockquote>
 
-							<h3>New load on one transformer</h3>
+							<h3>Transformers err the other way</h3>
 							<p>
-								The transformer result matters most for new electrified load. A common check, and the one my saturationpoint repo uses, runs the transformer limit on two design days: the coldest and the hottest of the year. ratinggap's Track 9 runs the same IEEE C57.91 limit over every day of the year instead, on one synthetic transformer serving 10 gas-heated homes, with the existing peak at 80% of nameplate and homes adopting in random order (median of 30 draws).
-							</p>
-							<ul>
-								<li><strong>Nameplate admits no EV homes at any station.</strong> Over a full year one car eventually lands in the evening peak hour of the peak day. The full-year thermal limit admits 30% at Greensboro, 10% at Miami and 30% at Sand Point.</li>
-								<li><strong>For heat pumps the design days hold.</strong> Heat pump load follows the weather, so the coldest day is a fair stand-in. At Greensboro the design-day check and the full year agree at 50% of homes.</li>
-								<li><strong>For EVs the design days overstate.</strong> The day that sets an EV limit is the day charging sessions happen to stack, and the weather does not pick it. The design-day check admits 50% against 30% over the full year at Greensboro, 50% against 10% at Miami and 60% against 30% at Sand Point. It never understated.</li>
-								<li><strong>A stacked design day mostly fixes it.</strong> Putting every car at the mean arrival time with a 90th percentile session overstated the unmanaged full year in none of the draws, though it still overstated the midnight timer case in 43% of draws at Sand Point.</li>
-								<li><strong>A midnight timer helps the first cars, then ages the transformer far faster.</strong> It fits 40% of homes at Greensboro against 30% unmanaged. With an EV in every home, the insulation ages at 23 times the normal rate against 0.6 unmanaged (302 against 7.7 at Miami, 530 against 5.3 at Sand Point). Staggering the start over four hours fits 60% and ages at 0.08 times normal.</li>
-							</ul>
-
-							<h3>What failed, and what moved</h3>
-							<p>
-								Track 8 reran the three line claims under 17 single changes to the analyst choices. "The ambient-adjusted rating is too high more often than the static rating" held in every case, including calm reports filled in at 1.5 m/s, where it is still too high in 4.7% of Greensboro hours against 0.1% for the static rating.
-							</p>
-							<p>
-								"Static ratings are conservative in at least 97% of hours" failed in 6 of 54 station-scenarios, five of them at Sand Point, the windiest and coolest station, with the worst at 8.9% of hours. So the static rating's safety is a property of how hot its ambient assumption is, not of the method, and the verdict was narrowed to say so.
-							</p>
-							<p>
-								Track 9's five claims were rerun under 13 changes. Two failed in 2 cases each: the design days cannot overstate when the transformer is already at nameplate before any car arrives, and the stacked design day still overstated with six homes per transformer at Miami and with 11.5 kW chargers at Sand Point. It is a better design day, not a sure one.
-							</p>
-							<p>
-								One bug changed numbers before release: pvlib labels the older TMY2 rows at the start of the hour and TMY3 rows at the end, so Miami was read one hour early until a test for sunlight at night caught it. The Miami numbers moved by a few tenths of a point and no conclusion changed.
+								On 1,418 measured building-years, each treated as if it had its own transformer, the annual peak at which insulation ages at the normal rate is a median 1.66 times nameplate. What sets it is load shape, not climate: load factor alone ranks it at Spearman -0.79, and air temperature in the busiest hours carries 9% of the explained variance. Sharing a transformer saves less than the coincidence factor says: sizing eight buildings by their coincidence factor undersizes the shared unit by a median 7.2%, because the summed load is flatter and can be run less far above nameplate.
 							</p>
 
+							<h3>What failed</h3>
 							<p>
-								The calm-night problem has been seen on a real line. Engel et al. (2021) monitored a 115 kV line in Massachusetts for a year and found its measured rating below the ambient-adjusted one 22% of the time in summer and 27% in winter, most often at night when wind is lower. What ratinggap adds is the split of that error, hour by hour, across temperature, wind and sun at three climates, which shows the static rating's hot design day was what had been covering for the wind assumption.
+								The project plan stated one idea before any track was built: every rating here is written against air temperature, and temperature explains under half the error in all three asset classes. It held for conductors and generators and failed for transformers on the first test, where the week explained 50% to 59% of the aging variance at Denver, Duluth and Helena. Re-tested later on measured loads it holds, at 9%, but that second test was added afterwards and is labelled as such.
+							</p>
+							<p>
+								The session 8 prediction failed outright. I wrote down, before the script existed, that a temperature limit would bind before insulation aging in more than half of the building-years. Under the residential limits it binds in 44%, and the median tolerable peak moves only from 1.66 to 1.61 times nameplate. From session 7 on, each prediction was written down and pushed before its script existed, and it is scored as written.
 							</p>
 
 							<h3>Where the rule still holds</h3>
 							<p>
-								Static ratings are conservative in nearly every hour, and transformer nameplates more so. The fix for the ambient-adjusted rating is in the wind, not the temperature: with a still-air assumption it is too high in 0.1% to 0.2% of hours, at or below the static rating. What it keeps of the gain depends on climate, a median 1.13x the static rating at inland Greensboro and about 1.0x at Miami and Sand Point. Getting both the gain and the safety takes measured wind, which is a dynamic rating, not an ambient one.
+								For static line ratings in a typical year, the rule mostly holds, and actual years narrow it. At the same metro, the pessimistic bound runs 1.9 to 3.5 times higher in recent station years than in the typical year: from 2.25% to 4.43% in Phoenix-Tempe, from 0.64% to 2.26% in Orlando. At station sites, the value an analyst gives a reported calm moves that answer more than any other modelling choice. The calm-night problem has also been seen on a real line: Engel et al. (2021) found a 115 kV line's measured rating below its ambient-adjusted one 22% of the time in summer and 27% in winter. Getting both the gain and the safety takes measured wind, which is a dynamic rating, not an ambient one.
 							</p>
 
 							<h3>What would change the verdict</h3>
 							<ul>
-								<li><strong>Real years, not typical ones.</strong> A typical year stitches together months from different years and under-represents extremes. Greensboro's September comes from 2003 and reports 41% of its hours calm.</li>
-								<li><strong>Conductor-height wind.</strong> Airport anemometers sit at 10 m in open ground; real spans run through terrain and trees. The scenarios bracket this, but a real line needs its own sensors.</li>
-								<li><strong>Measured load.</strong> The transformer loads, cars and heat pumps are synthetic. Public charging-session and metered heat pump data would replace them.</li>
+								<li><strong>Conductor-height wind.</strong> Airport wind is used at its 10 m measurement height. Real spans run through terrain and trees.</li>
+								<li><strong>Within-hour weather.</strong> Ratings use hourly averages, so gusts and lulls inside the hour aren't represented.</li>
+								<li><strong>A real line's flow.</strong> The load is a balancing-area shape driven by one station's temperature, the case most favourable to coincidence.</li>
+								<li><strong>Owners' forecasts and margins.</strong> The ambient-adjusted rating assumes a perfect temperature forecast and no added margin, so the finding is the rule itself, not any owner's version of it.</li>
 							</ul>
 							<p>
-								Code, results and a check that rebuilds every number in the README and findings from the analysis output are in <a href="https://github.com/ASM-21/ratinggap/tree/0e970e0067562b0dbb9ab9d11093915f163b341e" target="_blank">the Dec 11 version of ratinggap</a>, the one this post describes. The repo's main branch has since moved on to a newer analysis. If you find a mistake, open an issue.
+								Code, pinned weather and every number, with a check that fails the build if the findings drift from the results, are at <a href="https://github.com/ASM-21/ratinggap" target="_blank">github.com/ASM-21/ratinggap</a>. Each session's prediction is in its notes before its results. If you find a mistake, open an issue.
 							</p>
 
 							<hr class="post-divider" />
