@@ -1,0 +1,19 @@
+name: Site checks
+
+on:
+  pull_request:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Links, alt text, sitemap and scheduled-post builds
+        run: python3 scripts/check_site.py
