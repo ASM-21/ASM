@@ -1,0 +1,198 @@
+<!DOCTYPE HTML>
+<html>
+	<head>
+		<title>When a prediction market says 70%, does it happen 70% of the time? - Andrew Morrissey</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+		<meta name="description" content="Roughly on Polymarket, not on Manifold. Where prices miss, longshots are priced too high and favourites too low, and that pattern doesn't pay a trader once the spread is paid." />
+		<meta name="author" content="Andrew Morrissey" />
+		<meta property="og:type" content="article" />
+		<meta property="og:url" content="https://asm-21.github.io/ASM/blog/post-2027-01-19-prediction-market-calibration.html" />
+		<meta property="og:title" content="When a prediction market says 70%, does it happen 70% of the time?" />
+		<meta property="og:description" content="Close on Polymarket, off on Manifold. Longshots are overpriced, but betting against them doesn't pay after the spread." />
+		<meta property="og:image" content="https://asm-21.github.io/ASM/images/Avatar_1.jpg" />
+		<link rel="stylesheet" href="../assets/css/main.css" />
+		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+		<style>
+			.post-container {
+				padding: 20px;
+				background: #f9f9f9;
+				border-radius: 10px;
+				box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+				margin-top: 20px;
+				max-width: 720px;
+			}
+			.post-meta { color: #aaa; font-size: 0.85em; margin-bottom: 1.5em; }
+			.post-meta .tag {
+				display: inline-block;
+				background: #e8f5e9;
+				color: #2e7d32;
+				border-radius: 12px;
+				padding: 2px 10px;
+				font-size: 0.8em;
+				margin-left: 6px;
+			}
+			.post-body h3 { color: #4CAF50; margin-top: 1.5em; }
+			.post-body p  { line-height: 1.7; color: #444; }
+			.post-body ul, .post-body ol { color: #444; line-height: 1.8; }
+			.post-body blockquote {
+				border-left: 4px solid #4CAF50;
+				padding: 0.5em 1em;
+				background: #eaf7ea;
+				border-radius: 0 6px 6px 0;
+				margin: 1em 0;
+				font-style: italic;
+				color: #555;
+			}
+			.post-body code {
+				background: #f0f0f0;
+				padding: 2px 6px;
+				border-radius: 3px;
+				font-family: monospace;
+				font-size: 0.9em;
+			}
+			.post-body img { max-width: 100%; border-radius: 8px; margin: 1em 0; }
+			.post-divider { border: none; border-top: 1px solid #ddd; margin: 2em 0; }
+			.back-button {
+				display: inline-block;
+				margin-top: 1.5em;
+				padding: 10px 20px;
+				background: #4CAF50;
+				color: #fff;
+				text-decoration: none;
+				border-radius: 5px;
+				transition: background 0.3s ease;
+			}
+			.back-button:hover { background: #45a049; }
+		</style>
+		<script async src="https://www.googletagmanager.com/gtag/js?id=GTM-N34CKH5Q"></script>
+		<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','GTM-N34CKH5Q');</script>
+	</head>
+	<body class="is-preload">
+
+		<div id="header">
+			<div class="top">
+				<div id="logo">
+					<span class="image avatar48"><img src="../images/Avatar_1.jpg" alt="" /></span>
+					<h1 id="title">Andrew Morrissey</h1>
+					<p>Mechanical Engineer</p>
+				</div>
+				<nav id="nav">
+					<ul>
+						<li><a href="../index.html#top"><span class="icon solid fa-home">Intro</span></a></li>
+						<li><a href="../index.html#portfolio"><span class="icon solid fa-th">Portfolio</span></a></li>
+						<li><a href="../index.html#tools"><span class="icon solid fa-wrench">Tools</span></a></li>
+						<li><a href="../index.html#blog"><span class="icon solid fa-pen-nib">Blog</span></a></li>
+						<li><a href="../index.html#about"><span class="icon solid fa-user">About Me</span></a></li>
+						<li><a href="../index.html#contact"><span class="icon solid fa-envelope">Contact</span></a></li>
+					</ul>
+				</nav>
+			</div>
+			<div class="bottom">
+				<ul class="icons">
+					<li><a href="https://www.linkedin.com/in/asmorrissey" class="icon brands fa-linkedin" target="_blank"><span class="label">LinkedIn</span></a></li>
+					<li><a href="mailto:asmspartan21@gmail.com" class="icon solid fa-envelope"><span class="label">Email</span></a></li>
+					<li><a href="https://github.com/ASM-21" class="icon brands fa-github" target="_blank"><span class="label">Github</span></a></li>
+				</ul>
+			</div>
+		</div>
+
+		<div id="main">
+			<section id="post" class="two">
+				<div class="container">
+					<header>
+						<h2>When a prediction market says 70%, does it happen 70% of the time?</h2>
+					</header>
+
+					<div class="post-container">
+						<p class="post-meta">
+							<i class="fas fa-calendar-alt"></i> January 19, 2027
+							<span class="tag">prediction markets</span>
+							<span class="tag">data</span>
+							<span class="tag">rules of thumb</span>
+						</p>
+
+						<div class="post-body">
+							<p>
+								Roughly, on Polymarket, and not on Manifold. Across 1,573 resolved Polymarket markets, prices sat about as close to the outcomes as perfectly calibrated prices would, but 2 of 12 reasonable re-cuts of the data break that result. Where prices miss, they miss the same way on both venues: longshots priced too high, favourites too low. And that pattern doesn't pay anyone who trades against it once the spread is paid.
+							</p>
+							<p>
+								This is research on historical public data, not trading advice. It places no trades, and nothing here says anyone could profit.
+							</p>
+
+							<h3>The rule</h3>
+							<p>
+								"When a prediction market says 70%, it happens 70% of the time." People read market prices as probabilities, and the whole pitch for prediction markets rests on that reading being right. The repo tests thirteen folk claims about prediction markets. This post covers the headline one and the few that follow from it.
+							</p>
+
+							<h3>How I tested it</h3>
+							<p>
+								The repo, seventypercent, starts from ForecastBench's market questions: 2,279 resolved markets on Polymarket, Manifold, Metaculus and INFER, with prices dated July 2024 to November 2026. It adds Kalshi's election-day prices on the 2026 midterms, PredictIt's prices for the 2016 and 2018 congressional races, Polymarket order books with real bids and asks, and every recorded Polymarket fill. Every source is pinned by commit and hash and downloaded at run time, so no data is committed.
+							</p>
+							<p>
+								The main test scores each venue's expected calibration error and compares it with what perfectly calibrated prices would show at the same sample size. A calibration slope above 1 means prices sit too close to 50%, which is what "longshots are overpriced" looks like in numbers. Intervals resample whole markets, never rows.
+							</p>
+
+							<h3>What came out</h3>
+							<ul>
+								<li><strong>Polymarket is close.</strong> Its calibration error is 0.017, against 0.025 for the 95th percentile of what calibrated prices would show (p = 0.43, 1,573 markets). Manifold's is 0.072 against 0.061 (p = 0.0095, 385 markets), so Manifold is off beyond noise.</li>
+								<li><strong>Longshots are overpriced on both.</strong> The slope is 1.14 [1.03, 1.27] on Polymarket and 1.34 [1.11, 1.64] on Manifold. Buying YES on every Polymarket market priced under 15% lost 47% per dollar [-73%, -16%] before fees, across 854 markets. The slope stays above 1 in 13 of 13 attacks on both venues.</li>
+								<li><strong>Election favourites won more often than their prices said.</strong> Kalshi's 2026 midterm favourites priced at 90% or more never lost: 375 races, 10.7 upsets implied, none happened. PredictIt's 2018 midterms had 13 upsets where 24.7 were implied. But 2016 went the other way, with 10 upsets where 7.7 were implied, nine of them against Democratic favourites.</li>
+								<li><strong>Real money and play money score the same on the same question.</strong> On 147 questions listed on both Polymarket and Manifold, the Brier score gap is under 0.005 at every checkpoint. Polymarket does move first: it led in 63% of pairs.</li>
+							</ul>
+
+							<blockquote>
+								The prices are close to right on average. Where they're wrong, they're wrong in a direction you can't profitably bet against.
+							</blockquote>
+
+							<h3>What failed</h3>
+							<p>
+								Several claims that follow from the longshot pattern didn't survive. Fading Polymarket longshots earned +1.3% per dollar at quoted prices, and that was gone once every price paid was 1.7 cents worse. On real order books, backing favourites at the ask returned +0.2% [-1.6%, +1.5%] before fees. The pattern is real at the midpoint and about as wide as the spread.
+							</p>
+							<p>
+								The superforecasters' edge over the market in ForecastBench's July 2024 round shrank to -0.026 [-0.056, +0.004] once five questions settled during a nine-day information gap were removed. A public World Cup archive's "draws were overpriced" (priced 28%, happened 19.2%) came from scoring knockout games after penalties. On the group stage, draws happened 27.8% of the time and were priced at 27.9%.
+							</p>
+							<p>
+								One input failed too. A public dataset's lifetime average price for Polymarket ranks losers above winners in multi-outcome events, and lifetime averages create an apparent longshot bias on their own, so slopes computed on them aren't evidence. I excluded that column.
+							</p>
+
+							<h3>Where the rule still holds</h3>
+							<p>
+								Scored at each market's first observed price, Polymarket passes, and Metaculus's community forecast passes as well (p = 0.85). Prices also sharpen as resolution nears: within the same 837 markets, the Brier score falls from 0.129 at the earliest price to 0.087 at the latest, which matches what Page and Clemen (2013) found on InTrade. So "70% means about 70%" is a fair reading of Polymarket, with two cautions. It's fragile: scored at each market's last observed price it fails (p = 0.008). And far from resolution, a cheap contract is worth less than its odds, because the money behind it is locked up.
+							</p>
+
+							<h3>What would change the verdict</h3>
+							<ul>
+								<li><strong>Unresolved markets.</strong> 76.5% of the Polymarket markets ForecastBench sampled have resolved and 47.2% of Manifold's. The open ones are mostly long-dated, and the result is about resolved markets only.</li>
+								<li><strong>More point-in-time prices.</strong> A larger sample of Kalshi or Polymarket prices giving a slope whose interval sits below 1 would overturn the longshot finding.</li>
+								<li><strong>More election cycles.</strong> Three cycles on two venues can't say how often each direction happens. If 2028 favourites lose at about the rate their prices imply, the underconfidence finding goes.</li>
+							</ul>
+							<p>
+								Code, pinned sources and every number, with a claims guard that fails the build if the prose drifts from the results, are at <a href="https://github.com/ASM-21/seventypercent" target="_blank">github.com/ASM-21/seventypercent</a>. If you find a mistake, open an issue.
+							</p>
+
+							<hr class="post-divider" />
+							<p><em>This post is part of Rules of thumb, tested: each of my repos takes a rule people repeat and checks it on public data, with a verdict of holds, narrower than claimed, or fails. The rest are on <a href="https://github.com/ASM-21" target="_blank">GitHub</a>. Questions or corrections are welcome via the <a href="../index.html#contact">contact form</a>.</em></p>
+						</div>
+
+						<a href="index.html" class="back-button">← Back to Blog</a>
+					</div>
+				</div>
+			</section>
+		</div>
+
+		<div id="footer">
+			<ul class="copyright">
+				<li>&copy; Andrew Morrissey. All rights reserved.</li><li>Design: <a href="http://html5up.net">HTML5 UP</a></li>
+			</ul>
+		</div>
+
+		<script src="../assets/js/jquery.min.js"></script>
+		<script src="../assets/js/jquery.scrolly.min.js"></script>
+		<script src="../assets/js/jquery.scrollex.min.js"></script>
+		<script src="../assets/js/browser.min.js"></script>
+		<script src="../assets/js/breakpoints.min.js"></script>
+		<script src="../assets/js/util.js"></script>
+		<script src="../assets/js/main.js"></script>
+	</body>
+</html>
