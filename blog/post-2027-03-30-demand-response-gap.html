@@ -1,0 +1,194 @@
+<!DOCTYPE HTML>
+<html>
+	<head>
+		<title>Is demand response that's enrolled but never delivered wasted money? - Andrew Morrissey</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+		<meta name="description" content="Utilities report delivering 39.2% of enrolled demand response, but the EIA measures that in one hour a year. The public data can't separate uncalled capacity from capacity that fails, and on cost the accounting decides." />
+		<meta name="author" content="Andrew Morrissey" />
+		<meta property="og:type" content="article" />
+		<meta property="og:url" content="https://asm-21.github.io/ASM/blog/post-2027-03-30-demand-response-gap.html" />
+		<meta property="og:title" content="Is demand response that's enrolled but never delivered wasted money?" />
+		<meta property="og:description" content="Utilities report delivering 39.2% of enrolled demand response, measured in one hour a year. That can't show waste." />
+		<meta property="og:image" content="https://asm-21.github.io/ASM/images/Avatar_1.jpg" />
+		<link rel="stylesheet" href="../assets/css/main.css" />
+		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+		<style>
+			.post-container {
+				padding: 20px;
+				background: #f9f9f9;
+				border-radius: 10px;
+				box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+				margin-top: 20px;
+				max-width: 720px;
+			}
+			.post-meta { color: #aaa; font-size: 0.85em; margin-bottom: 1.5em; }
+			.post-meta .tag {
+				display: inline-block;
+				background: #e8f5e9;
+				color: #2e7d32;
+				border-radius: 12px;
+				padding: 2px 10px;
+				font-size: 0.8em;
+				margin-left: 6px;
+			}
+			.post-body h3 { color: #4CAF50; margin-top: 1.5em; }
+			.post-body p  { line-height: 1.7; color: #444; }
+			.post-body ul, .post-body ol { color: #444; line-height: 1.8; }
+			.post-body blockquote {
+				border-left: 4px solid #4CAF50;
+				padding: 0.5em 1em;
+				background: #eaf7ea;
+				border-radius: 0 6px 6px 0;
+				margin: 1em 0;
+				font-style: italic;
+				color: #555;
+			}
+			.post-body code {
+				background: #f0f0f0;
+				padding: 2px 6px;
+				border-radius: 3px;
+				font-family: monospace;
+				font-size: 0.9em;
+			}
+			.post-body img { max-width: 100%; border-radius: 8px; margin: 1em 0; }
+			.post-divider { border: none; border-top: 1px solid #ddd; margin: 2em 0; }
+			.back-button {
+				display: inline-block;
+				margin-top: 1.5em;
+				padding: 10px 20px;
+				background: #4CAF50;
+				color: #fff;
+				text-decoration: none;
+				border-radius: 5px;
+				transition: background 0.3s ease;
+			}
+			.back-button:hover { background: #45a049; }
+		</style>
+		<script async src="https://www.googletagmanager.com/gtag/js?id=GTM-N34CKH5Q"></script>
+		<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','GTM-N34CKH5Q');</script>
+	</head>
+	<body class="is-preload">
+
+		<div id="header">
+			<div class="top">
+				<div id="logo">
+					<span class="image avatar48"><img src="../images/Avatar_1.jpg" alt="" /></span>
+					<h1 id="title">Andrew Morrissey</h1>
+					<p>Mechanical Engineer</p>
+				</div>
+				<nav id="nav">
+					<ul>
+						<li><a href="../index.html#top"><span class="icon solid fa-home">Intro</span></a></li>
+						<li><a href="../index.html#portfolio"><span class="icon solid fa-th">Portfolio</span></a></li>
+						<li><a href="../index.html#tools"><span class="icon solid fa-wrench">Tools</span></a></li>
+						<li><a href="../index.html#blog"><span class="icon solid fa-pen-nib">Blog</span></a></li>
+						<li><a href="../index.html#about"><span class="icon solid fa-user">About Me</span></a></li>
+						<li><a href="../index.html#contact"><span class="icon solid fa-envelope">Contact</span></a></li>
+					</ul>
+				</nav>
+			</div>
+			<div class="bottom">
+				<ul class="icons">
+					<li><a href="https://www.linkedin.com/in/asmorrissey" class="icon brands fa-linkedin" target="_blank"><span class="label">LinkedIn</span></a></li>
+					<li><a href="mailto:asmspartan21@gmail.com" class="icon solid fa-envelope"><span class="label">Email</span></a></li>
+					<li><a href="https://github.com/ASM-21" class="icon brands fa-github" target="_blank"><span class="label">Github</span></a></li>
+				</ul>
+			</div>
+		</div>
+
+		<div id="main">
+			<section id="post" class="two">
+				<div class="container">
+					<header>
+						<h2>Is demand response that's enrolled but never delivered wasted money?</h2>
+					</header>
+
+					<div class="post-container">
+						<p class="post-meta">
+							<i class="fas fa-calendar-alt"></i> March 30, 2027
+							<span class="tag">power systems</span>
+							<span class="tag">data</span>
+							<span class="tag">rules of thumb</span>
+						</p>
+
+						<div class="post-body">
+							<p>
+								The public data can't show that. US utilities report to the EIA how much peak reduction their demand response programs could deliver and how much they did. From 2013 to 2024 the second averaged 39.2% of the first. But the EIA defines the delivered figure at one hour: the company's annual system peak hour. So the ratio is the share of enrolled capacity running in one hour a year, not the share used during the year. A program called on ten other afternoons and not in that hour reports zero.
+							</p>
+							<p>
+								This is a personal project, separate from my work. It uses public data only.
+							</p>
+
+							<h3>The rule</h3>
+							<p>
+								The gap between enrolled and delivered is roughly 19 GW, and it has held for twelve years. It's the basis of a familiar argument: a large share of enrolled demand response is capacity nobody can call on, paid for by ratepayers and counted in reliability filings.
+							</p>
+
+							<h3>How I tested it</h3>
+							<p>
+								The repo, phantomload, uses EIA-861 national demand response totals for 2013 to 2024 and the utility-level files for 2016 to 2018, PJM's published capacity auction parameters as the cost comparator, FERC's 2025 demand response assessment, and hourly generation by fuel for three grid regions. Every result is labeled measured, swept assumption or identity, and a claim checker pins 221 quoted figures to the code. I took three questions in turn: is the missing capacity absent or just uncalled, is it expensive, and do utilities even report the same thing?
+							</p>
+
+							<h3>What came out</h3>
+							<ul>
+								<li><strong>Absent and uncalled can't be told apart yet.</strong> A 12-year panel can only rule out reserves designed for events more frequent than every 4.5 years. Ruling out a 1-in-10-year reserve at 95% confidence takes 29 years of quiet, and 65 if extreme conditions persist from year to year (at a persistence of 0.6).</li>
+								<li><strong>Exact zeros look like non-dispatch.</strong> Capacity that fails when called delivers partially. Capacity never called delivers exactly zero. Utilities reporting exactly zero held 10.0% to 17.8% of enrolled capacity each year. Only 15% of that capacity shows a measured delivery in another year, so for most of it three years of data can't separate a rare reserve from a program that doesn't operate.</li>
+								<li><strong>Nearly a third of deliveries aren't measurements.</strong> 30% of positive reports set delivered exactly equal to enrolled, which is a contract recorded as a delivery.</li>
+								<li><strong>On cost, the accounting decides.</strong> Demand response costs $50.39 per kW-year on an enrolled basis and $128.78 delivered, against PJM's $149.31 gross and $68.35 net cost of new entry for a peaker. It wins 6 of 8 pairings of accounting bases, including both that mix nothing. Accredited the way resource adequacy studies accredit it, it costs $60.71 per accredited kW-year and wins 5 of 6, losing only the winter four-hour case.</li>
+								<li><strong>The call window aims at scarcity.</strong> It hits the highest net-load hours 11x to 15x more often than chance.</li>
+							</ul>
+
+							<blockquote>
+								The gap is real. Calling it waste means knowing when demand response was called, and the public data doesn't say.
+							</blockquote>
+
+
+							<h3>What failed: several of my first readings</h3>
+							<p>
+								Earlier versions described the ratio as the share used during the year, before I read the EIA form instructions. I published a steep fall in utilization with program size, from 96% of potential in the smallest quarter of programs to 48% in the largest. Most of that was the copied-contract convention; on reports that carry a measurement the relationship is weak. I read the 79% of zero-reported capacity that shows something positive in another year as evidence the capacity was available. Reading the 26 utilities behind it brought the meaningful share to 15%. And my first cost comparison swept an assumed peaker range of $80 to $150. PJM's actual net figure, $68.35, sits below that floor.
+							</p>
+							<p>
+								The headline isn't new, either. ACEEE analyzed the same EIA series in 2017, reported the same utilization and stated the uncalled-versus-absent problem in one sentence. This part is a reproduction, not a discovery.
+							</p>
+
+							<h3>Where the rule still holds</h3>
+							<p>
+								Some of the gap does look bad. Against the net cost of new entry, demand response needs 73.7% utilization to clear, and measured utilization is 39.2%. Commercial demand response costs more per delivered kW than building the peaker on either basis. And reporting isn't consistent: 18 utility-years from 8 utilities report more potential than their own load in the peak hour, which the definition rules out. The rule isn't absurd. It just can't be established from these files.
+							</p>
+
+							<h3>What would change the verdict</h3>
+							<ul>
+								<li><strong>Whether partial delivery follows system need.</strong> It is 49% to 57% of the gap, and the evidence is mixed. This is the most important open question in the repo.</li>
+								<li><strong>Event-level dispatch records.</strong> Call dates and hours would separate uncalled capacity from capacity that fails.</li>
+								<li><strong>The price in the called hours.</strong> It decides the economics, and neither the retail nor the wholesale accounting reports it.</li>
+							</ul>
+							<p>
+								Code, data and every figure are at <a href="https://github.com/ASM-21/phantomload" target="_blank">github.com/ASM-21/phantomload</a>, with a checklist of eight questions to ask before reading the gap as underperformance. The name is part of the lesson: the README explains why "PhantomLoad" claims more than the findings support. If you find a mistake, open an issue.
+							</p>
+
+							<hr class="post-divider" />
+							<p><em>This post is part of Rules of thumb, tested: each of my repos takes a rule people repeat and checks it on public data, with a verdict of holds, narrower than claimed, or fails. The rest are on <a href="https://github.com/ASM-21" target="_blank">GitHub</a>. Questions or corrections are welcome via the <a href="../index.html#contact">contact form</a>.</em></p>
+						</div>
+
+						<a href="index.html" class="back-button">← Back to Blog</a>
+					</div>
+				</div>
+			</section>
+		</div>
+
+		<div id="footer">
+			<ul class="copyright">
+				<li>&copy; Andrew Morrissey. All rights reserved.</li><li>Design: <a href="http://html5up.net">HTML5 UP</a></li>
+			</ul>
+		</div>
+
+		<script src="../assets/js/jquery.min.js"></script>
+		<script src="../assets/js/jquery.scrolly.min.js"></script>
+		<script src="../assets/js/jquery.scrollex.min.js"></script>
+		<script src="../assets/js/browser.min.js"></script>
+		<script src="../assets/js/breakpoints.min.js"></script>
+		<script src="../assets/js/util.js"></script>
+		<script src="../assets/js/main.js"></script>
+	</body>
+</html>
