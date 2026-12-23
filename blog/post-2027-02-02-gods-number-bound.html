@@ -1,0 +1,198 @@
+<!DOCTYPE HTML>
+<html>
+	<head>
+		<title>Is "twice the mean distance" a tight bound on God's number? - Andrew Morrissey</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+		<meta name="description" content="On 14 puzzle groups searched completely, up to 88 million states, twice the mean distance overshoots the true diameter by 35 to 59%. The slack is structural, and size doesn't decide it." />
+		<meta name="author" content="Andrew Morrissey" />
+		<meta property="og:type" content="article" />
+		<meta property="og:url" content="https://asm-21.github.io/ASM/blog/post-2027-02-02-gods-number-bound.html" />
+		<meta property="og:title" content="Is &quot;twice the mean distance&quot; a tight bound on God's number?" />
+		<meta property="og:description" content="On 14 fully searched puzzle groups it overshoots the true diameter by 35 to 59%." />
+		<meta property="og:image" content="https://asm-21.github.io/ASM/images/Avatar_1.jpg" />
+		<link rel="stylesheet" href="../assets/css/main.css" />
+		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+		<style>
+			.post-container {
+				padding: 20px;
+				background: #f9f9f9;
+				border-radius: 10px;
+				box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+				margin-top: 20px;
+				max-width: 720px;
+			}
+			.post-meta { color: #aaa; font-size: 0.85em; margin-bottom: 1.5em; }
+			.post-meta .tag {
+				display: inline-block;
+				background: #e8f5e9;
+				color: #2e7d32;
+				border-radius: 12px;
+				padding: 2px 10px;
+				font-size: 0.8em;
+				margin-left: 6px;
+			}
+			.post-body h3 { color: #4CAF50; margin-top: 1.5em; }
+			.post-body p  { line-height: 1.7; color: #444; }
+			.post-body ul, .post-body ol { color: #444; line-height: 1.8; }
+			.post-body blockquote {
+				border-left: 4px solid #4CAF50;
+				padding: 0.5em 1em;
+				background: #eaf7ea;
+				border-radius: 0 6px 6px 0;
+				margin: 1em 0;
+				font-style: italic;
+				color: #555;
+			}
+			.post-body code {
+				background: #f0f0f0;
+				padding: 2px 6px;
+				border-radius: 3px;
+				font-family: monospace;
+				font-size: 0.9em;
+			}
+			.post-body img { max-width: 100%; border-radius: 8px; margin: 1em 0; }
+			.post-divider { border: none; border-top: 1px solid #ddd; margin: 2em 0; }
+			.back-button {
+				display: inline-block;
+				margin-top: 1.5em;
+				padding: 10px 20px;
+				background: #4CAF50;
+				color: #fff;
+				text-decoration: none;
+				border-radius: 5px;
+				transition: background 0.3s ease;
+			}
+			.back-button:hover { background: #45a049; }
+		</style>
+		<script async src="https://www.googletagmanager.com/gtag/js?id=GTM-N34CKH5Q"></script>
+		<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','GTM-N34CKH5Q');</script>
+	</head>
+	<body class="is-preload">
+
+		<div id="header">
+			<div class="top">
+				<div id="logo">
+					<span class="image avatar48"><img src="../images/Avatar_1.jpg" alt="" /></span>
+					<h1 id="title">Andrew Morrissey</h1>
+					<p>Mechanical Engineer</p>
+				</div>
+				<nav id="nav">
+					<ul>
+						<li><a href="../index.html#top"><span class="icon solid fa-home">Intro</span></a></li>
+						<li><a href="../index.html#portfolio"><span class="icon solid fa-th">Portfolio</span></a></li>
+						<li><a href="../index.html#tools"><span class="icon solid fa-wrench">Tools</span></a></li>
+						<li><a href="../index.html#blog"><span class="icon solid fa-pen-nib">Blog</span></a></li>
+						<li><a href="../index.html#about"><span class="icon solid fa-user">About Me</span></a></li>
+						<li><a href="../index.html#contact"><span class="icon solid fa-envelope">Contact</span></a></li>
+					</ul>
+				</nav>
+			</div>
+			<div class="bottom">
+				<ul class="icons">
+					<li><a href="https://www.linkedin.com/in/asmorrissey" class="icon brands fa-linkedin" target="_blank"><span class="label">LinkedIn</span></a></li>
+					<li><a href="mailto:asmspartan21@gmail.com" class="icon solid fa-envelope"><span class="label">Email</span></a></li>
+					<li><a href="https://github.com/ASM-21" class="icon brands fa-github" target="_blank"><span class="label">Github</span></a></li>
+				</ul>
+			</div>
+		</div>
+
+		<div id="main">
+			<section id="post" class="two">
+				<div class="container">
+					<header>
+						<h2>Is "twice the mean distance" a tight bound on God's number?</h2>
+					</header>
+
+					<div class="post-container">
+						<p class="post-meta">
+							<i class="fas fa-calendar-alt"></i> February 2, 2027
+							<span class="tag">puzzles</span>
+							<span class="tag">math</span>
+							<span class="tag">rules of thumb</span>
+						</p>
+
+						<div class="post-body">
+							<p>
+								No. A 2026 paper bounds a puzzle's diameter, God's number, by twice the average distance of a position from solved. On the 3x3x3 that gives 36 against the true 20. I measured the slack exactly on 14 puzzle groups small enough to search completely, up to 88,179,840 states. On every one, twice the mean distance overshoots the true diameter by 35 to 59%, and the overshoot doesn't shrink reliably as puzzles get bigger.
+							</p>
+
+							<h3>The rule</h3>
+							<p>
+								Merino and Subercaseaux (FUN 2026) prove that on a vertex-transitive graph the diameter D is less than 2&mu;, where &mu; is the mean distance from the identity. A twisty puzzle's positions form such a graph when every piece is distinguishable. The appeal is that &mu; can be estimated by solving random scrambles, which is far cheaper than searching the whole puzzle. The paper validates the bound on one puzzle.
+							</p>
+							<p>
+								A bound like this is only as useful as it is tight. I wanted to know how much the factor of two costs, and whether it gets cheaper on bigger puzzles.
+							</p>
+
+							<h3>How I tested it</h3>
+							<p>
+								The repo, twistlab, derives each puzzle from 3D geometry rather than typing in a permutation table, then runs a complete breadth-first search. That gives the exact diameter and exact mean distance, with no solver and no sampling. Every search reproduces its published diameter where one exists, and every generated group matches its published order.
+							</p>
+							<p>
+								I started from the five groups in the original comparison and added nine chosen to vary size and branching separately, including three between 75 and 88 million states reached with a coordinate-based search. Each of those three grows a smaller group in a known way, so size can be separated from structure.
+							</p>
+
+							<h3>What came out</h3>
+							<ul>
+								<li><strong>The overshoot is large everywhere.</strong> D/&mu; lies between 1.255 and 1.481 across all 14 groups, so 2&mu; overshoots by 35 to 59% even with a perfect solver.</li>
+								<li><strong>The error is structural, not statistical.</strong> On the Pyraminx and the 2x2x2, with exact &mu; and 200,000 samples, the concentration pad is 0.12 and 0.13 moves and costs nothing after rounding. The factor of two costs 4 and 6 moves. Every move of average solver overshoot costs two moves of bound, so solver quality decides whether the method is useful.</li>
+								<li><strong>Size doesn't decide it.</strong> The 3x3x3 corners are a 24-fold cover of the 2x2x2, and D/&mu; goes from 1.256 to 1.255. The Pyraminx with tips is 81 times larger than the tipless one, and D/&mu; rises from 1.411 to 1.434. The same 2x2x2 gives 1.256 or 1.313 depending only on the turn metric.</li>
+								<li><strong>On the 4x4x4 and up, the proof doesn't apply.</strong> Same-colored centers are interchangeable, which breaks the vertex-transitivity the bound needs. I tested that on a 2x2x2 with opposite face colors merged, which has the same defect in 25,515 states: its positions have eccentricities 8 and 9, so the graph isn't vertex-transitive. The bound isn't shown to be wrong there, only unjustified.</li>
+							</ul>
+
+							<blockquote>
+								Twice the mean distance is a valid ceiling, not an estimate of God's number.
+							</blockquote>
+
+
+							<h3>What failed: my own headline, and a "first"</h3>
+							<p>
+								An earlier version, on five groups, said D/&mu; falls monotonically toward 1 as the group grows. I added six groups specifically to vary size and branching independently, and that failed: sorted by size, D/&mu; rises 5 times. The three larger groups weakened even the tendency. The rank correlation between log size and D/&mu; went from -0.70 on 11 groups to -0.61 on 14. The superseded wording is in the git history.
+							</p>
+							<p>
+								I also claimed my 660-move Megaminx upper bound was the first published. It wasn't. The published upper bound is 116, posted on speedsolving.com rather than arXiv, which is why my first literature search missed it. Mine is 5.7 times worse. What survives is narrower: 660 is what a generic algorithm gets with no Megaminx-specific reasoning.
+							</p>
+
+							<h3>Where the rule still holds</h3>
+							<p>
+								The bound is a theorem, and it held on every group here: twice the mean was always above the true diameter. None of this is a discovery either. Exact distance distributions for several of these puzzles are individually published, and the concentration of distances on large groups has been reported directly. What the repo adds is the collected comparison of exact D/&mu; against the bound, across groups that vary size and branching separately.
+							</p>
+							<p>
+								The 3x3x3 itself can't be enumerated. Its D/&mu; of 1.092 uses the paper's mean solver length, an upper bound on the true mean, so 1.092 is a lower bound. Whatever drives it, the results here say it isn't size alone.
+							</p>
+
+							<h3>What would change the verdict</h3>
+							<ul>
+								<li><strong>Generic groups far larger than 88 million states.</strong> The two constructions above show size isn't sufficient. They aren't an estimate of D/&mu; on large puzzles in general.</li>
+								<li><strong>Published diameters for the 3x3x3 corners.</strong> I couldn't locate one, so those rows rest on the group order and the cover inequalities.</li>
+							</ul>
+							<p>
+								The repo also independently checks a July 2026 result that lowers the 4x4x4 upper bound to 54 outer block turns; its composition step held under a separate implementation. Code, results and a claims checker that recomputes every quoted figure from the results files are at <a href="https://github.com/ASM-21/twistlab" target="_blank">github.com/ASM-21/twistlab</a>. <code>pip install .</code> then <code>twistlab findings</code> reproduces the tables. If you find a mistake, open an issue.
+							</p>
+
+							<hr class="post-divider" />
+							<p><em>This post is part of Rules of thumb, tested: each of my repos takes a rule people repeat and checks it on public data, with a verdict of holds, narrower than claimed, or fails. The rest are on <a href="https://github.com/ASM-21" target="_blank">GitHub</a>. Questions or corrections are welcome via the <a href="../index.html#contact">contact form</a>.</em></p>
+						</div>
+
+						<a href="index.html" class="back-button">← Back to Blog</a>
+					</div>
+				</div>
+			</section>
+		</div>
+
+		<div id="footer">
+			<ul class="copyright">
+				<li>&copy; Andrew Morrissey. All rights reserved.</li><li>Design: <a href="http://html5up.net">HTML5 UP</a></li>
+			</ul>
+		</div>
+
+		<script src="../assets/js/jquery.min.js"></script>
+		<script src="../assets/js/jquery.scrolly.min.js"></script>
+		<script src="../assets/js/jquery.scrollex.min.js"></script>
+		<script src="../assets/js/browser.min.js"></script>
+		<script src="../assets/js/breakpoints.min.js"></script>
+		<script src="../assets/js/util.js"></script>
+		<script src="../assets/js/main.js"></script>
+	</body>
+</html>
