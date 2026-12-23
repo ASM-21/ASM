@@ -8,7 +8,7 @@ The research repos themselves live on the [GitHub profile](https://github.com/AS
 
 | Path | What it is |
 |---|---|
-| `index.html` | Home page: about, experience, projects, contact |
+| `index.html` | Home page: intro, research and publications, projects grouped by kind, tools, blog, about, contact |
 | `*.html` (root) | One page per project, such as `thesis-carbon-aware-manufacturing.html` |
 | `blog/` | Posts, plus `_template.html` for new ones |
 | `tools/` | Calculators (beam deflection, Reynolds number, unit converter and others), plus `_template.html` |
