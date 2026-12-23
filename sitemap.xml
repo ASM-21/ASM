@@ -30,6 +30,12 @@
 
   <!-- Blog -->
   <url>
+    <loc>https://asm-21.github.io/ASM/blog/post-2027-01-05-metro-vs-vintage.html</loc>
+    <lastmod>2027-01-05</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://asm-21.github.io/ASM/blog/post-2026-12-14-thermal-ratings.html</loc>
     <lastmod>2026-12-14</lastmod>
     <changefreq>yearly</changefreq>
