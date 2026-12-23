@@ -1,0 +1,197 @@
+<!DOCTYPE HTML>
+<html>
+	<head>
+		<title>Is a REopt year-one bill the bill the tariff describes? - Andrew Morrissey</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+		<meta name="description" content="An independent calculator reproduces REopt's bill to within $0.44 on all 43 cases it solved, so every gap from the tariff gets a name. Tier limits alone move 411 of 5,350 residential rates by more than 1%." />
+		<meta name="author" content="Andrew Morrissey" />
+		<meta property="og:type" content="article" />
+		<meta property="og:url" content="https://asm-21.github.io/ASM/blog/post-2027-04-13-reopt-bill-check.html" />
+		<meta property="og:title" content="Is a REopt year-one bill the bill the tariff describes?" />
+		<meta property="og:description" content="An independent calculator matches REopt to within $0.44, so every gap from the tariff gets a name." />
+		<meta property="og:image" content="https://asm-21.github.io/ASM/images/Avatar_1.jpg" />
+		<link rel="stylesheet" href="../assets/css/main.css" />
+		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+		<style>
+			.post-container {
+				padding: 20px;
+				background: #f9f9f9;
+				border-radius: 10px;
+				box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+				margin-top: 20px;
+				max-width: 720px;
+			}
+			.post-meta { color: #aaa; font-size: 0.85em; margin-bottom: 1.5em; }
+			.post-meta .tag {
+				display: inline-block;
+				background: #e8f5e9;
+				color: #2e7d32;
+				border-radius: 12px;
+				padding: 2px 10px;
+				font-size: 0.8em;
+				margin-left: 6px;
+			}
+			.post-body h3 { color: #4CAF50; margin-top: 1.5em; }
+			.post-body p  { line-height: 1.7; color: #444; }
+			.post-body ul, .post-body ol { color: #444; line-height: 1.8; }
+			.post-body blockquote {
+				border-left: 4px solid #4CAF50;
+				padding: 0.5em 1em;
+				background: #eaf7ea;
+				border-radius: 0 6px 6px 0;
+				margin: 1em 0;
+				font-style: italic;
+				color: #555;
+			}
+			.post-body code {
+				background: #f0f0f0;
+				padding: 2px 6px;
+				border-radius: 3px;
+				font-family: monospace;
+				font-size: 0.9em;
+			}
+			.post-body img { max-width: 100%; border-radius: 8px; margin: 1em 0; }
+			.post-divider { border: none; border-top: 1px solid #ddd; margin: 2em 0; }
+			.back-button {
+				display: inline-block;
+				margin-top: 1.5em;
+				padding: 10px 20px;
+				background: #4CAF50;
+				color: #fff;
+				text-decoration: none;
+				border-radius: 5px;
+				transition: background 0.3s ease;
+			}
+			.back-button:hover { background: #45a049; }
+		</style>
+		<script async src="https://www.googletagmanager.com/gtag/js?id=GTM-N34CKH5Q"></script>
+		<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','GTM-N34CKH5Q');</script>
+	</head>
+	<body class="is-preload">
+
+		<div id="header">
+			<div class="top">
+				<div id="logo">
+					<span class="image avatar48"><img src="../images/Avatar_1.jpg" alt="" /></span>
+					<h1 id="title">Andrew Morrissey</h1>
+					<p>Mechanical Engineer</p>
+				</div>
+				<nav id="nav">
+					<ul>
+						<li><a href="../index.html#top"><span class="icon solid fa-home">Intro</span></a></li>
+						<li><a href="../index.html#portfolio"><span class="icon solid fa-th">Portfolio</span></a></li>
+						<li><a href="../index.html#tools"><span class="icon solid fa-wrench">Tools</span></a></li>
+						<li><a href="../index.html#blog"><span class="icon solid fa-pen-nib">Blog</span></a></li>
+						<li><a href="../index.html#about"><span class="icon solid fa-user">About Me</span></a></li>
+						<li><a href="../index.html#contact"><span class="icon solid fa-envelope">Contact</span></a></li>
+					</ul>
+				</nav>
+			</div>
+			<div class="bottom">
+				<ul class="icons">
+					<li><a href="https://www.linkedin.com/in/asmorrissey" class="icon brands fa-linkedin" target="_blank"><span class="label">LinkedIn</span></a></li>
+					<li><a href="mailto:asmspartan21@gmail.com" class="icon solid fa-envelope"><span class="label">Email</span></a></li>
+					<li><a href="https://github.com/ASM-21" class="icon brands fa-github" target="_blank"><span class="label">Github</span></a></li>
+				</ul>
+			</div>
+		</div>
+
+		<div id="main">
+			<section id="post" class="two">
+				<div class="container">
+					<header>
+						<h2>Is a REopt year-one bill the bill the tariff describes?</h2>
+					</header>
+
+					<div class="post-container">
+						<p class="post-meta">
+							<i class="fas fa-calendar-alt"></i> April 13, 2027
+							<span class="tag">power systems</span>
+							<span class="tag">data</span>
+							<span class="tag">rules of thumb</span>
+						</p>
+
+						<div class="post-body">
+							<p>
+								Usually, and when it isn't, every gap has a name. REopt is NREL's open-source tool for sizing solar, storage and other on-site energy, and its year-one utility bill is the baseline that savings are measured from. I wrote an independent bill calculator from the URDB field definitions and ran both on 44 cases. Given REopt's conventions, my calculator matches REopt to within $0.44 on all 43 cases REopt solved. Against the tariff as URDB defines it, REopt's bill on real rates runs anywhere from 33.1% under to 5.9% over.
+							</p>
+							<p>
+								This is a personal project, separate from my work. It uses public rate data and synthetic loads only.
+							</p>
+
+							<h3>The rule</h3>
+							<p>
+								Tools built on URDB, the public Utility Rate Database, are trusted to bill a rate the way the tariff does. For REopt the stakes are specific: if the business-as-usual bill is off, the savings from solar or storage are measured against the wrong baseline. I wanted to know whether REopt's year-one bill is the bill the tariff describes, and where it isn't, why.
+							</p>
+
+							<h3>How I tested it</h3>
+							<p>
+								The repo, reopt-billcheck, has two modes. One reads a rate as URDB defines it. The other switches on REopt's conventions one field at a time. If the second reproduces REopt, every gap between the two is a convention I can name, and the attribution steps sum exactly to the total. REopt ran with no technologies, so its bill is just its reading of the tariff.
+							</p>
+							<p>
+								The 44 cases are 30 real URDB rates (5 commercial or demand-metered from REopt's test fixtures, 25 residential from the OpenStudio-HPXML rate archive), 4 REopt fixture rates and 10 synthetic rates built to isolate one mechanism each, run against REopt.jl master as of November 25, 2026. Loads are scaled DOE reference building shapes. I then ran the tier comparison across all 5,350 residential rates in the archive.
+							</p>
+
+							<h3>What came out</h3>
+							<ul>
+								<li><strong>Tier limits are read as tier sizes.</strong> URDB stores tier limits as cumulative bounds (1,025 of 1,027 multi-tier residential records have strictly increasing values). REopt treats each one as that tier's size. On real rates that's +5.9% and -5.0%; inclining rates are under-billed and declining ones over-billed. Across the archive at 10,800 kWh a year, it moves the bill by more than 1% for 411 rates and more than 5% for 139. At 18,000 kWh, 598 and 169.</li>
+								<li><strong>Minimum charges almost never apply.</strong> REopt compares the one-year minimum with lifecycle charges, so a customer under a $25 monthly minimum every month is billed $192 instead of $300.</li>
+								<li><strong>Leap-year Decembers shift a day.</strong> TOU demand windows run November 30 to December 30. A synthetic bill of $1,110 comes out as $2,100 or as $120, depending on the day of the peak.</li>
+								<li><strong>Sub-hourly declining blocks are under-billed.</strong> Same load and rate: $20,200 hourly, $18,175 at 15 minutes, against $19,600 under the tariff.</li>
+								<li><strong>Two known issues, measured.</strong> One tier ladder per month (REopt #538) puts one real rate 33.1% low. Daily kWh tiers (#540) stop the run on all five archive rates that use them.</li>
+							</ul>
+
+							<blockquote>
+								Once a second calculator reproduces REopt, a gap stops being a disagreement and becomes a named convention.
+							</blockquote>
+
+
+							<h3>What I couldn't check</h3>
+							<p>
+								Nothing here has been withdrawn yet, so this is where it's weakest. It checks business as usual only: grid purchases equal the load. Export and net metering, where minimum charges matter most, aren't checked, and REopt #609 is about exactly that. Loads are reference shapes, not metered customers, and the size of a tier gap depends on where usage sits relative to the tier breaks. OpenEI wasn't reachable from my build machine, so the archive-wide numbers are residential only. Where URDB itself is ambiguous, such as tiers across TOU periods with different ladders, the report flags those months rather than claiming one right answer.
+							</p>
+							<p>
+								The tier finding has a clear falsifier. The URDB API documentation types the limit as a decimal without saying which reading is meant, so the evidence is the data and SAM's implementation. If URDB documents it as a block size, the finding fails.
+							</p>
+
+							<h3>Where the rule still holds</h3>
+							<p>
+								For most rates, the bill is right. At 10,800 kWh a year the tier reading moves 731 of 5,350 residential rates by more than $1, which leaves most untouched. The fixes are also small. I wrote fixes for the first four findings, with tests, on a branch of a REopt.jl fork and reran it, and all 43 solved cases match the patched conventions within $0.44, so the fixes do what they claim and nothing else moved. Every case behind those findings now bills what the tariff says. What still differs is left alone on purpose: 30.4375-day months, one ladder per month, the optimizer's tier allocation across periods, and the annual minimum.
+							</p>
+
+							<h3>What would change the verdict</h3>
+							<ul>
+								<li><strong>A real rate where REopt's tier reading is right</strong> and the cumulative reading is wrong.</li>
+								<li><strong>Metered loads</strong> where usage sits far from tier breaks, which would shrink the tier effect for those customers.</li>
+								<li><strong>A tariff that really applies its minimum annually.</strong> The monthly reading assumes "minimum monthly charge" means each month.</li>
+							</ul>
+							<p>
+								Code, all 44 cases, REopt's outputs and a script that recomputes every quoted figure from the results are at <a href="https://github.com/ASM-21/reopt-billcheck" target="_blank">github.com/ASM-21/reopt-billcheck</a>. If you find a mistake, open an issue.
+							</p>
+
+							<hr class="post-divider" />
+							<p><em>This post is part of Rules of thumb, tested: each of my repos takes a rule people repeat and checks it on public data, with a verdict of holds, narrower than claimed, or fails. The rest are on <a href="https://github.com/ASM-21" target="_blank">GitHub</a>. Questions or corrections are welcome via the <a href="../index.html#contact">contact form</a>.</em></p>
+						</div>
+
+						<a href="index.html" class="back-button">← Back to Blog</a>
+					</div>
+				</div>
+			</section>
+		</div>
+
+		<div id="footer">
+			<ul class="copyright">
+				<li>&copy; Andrew Morrissey. All rights reserved.</li><li>Design: <a href="http://html5up.net">HTML5 UP</a></li>
+			</ul>
+		</div>
+
+		<script src="../assets/js/jquery.min.js"></script>
+		<script src="../assets/js/jquery.scrolly.min.js"></script>
+		<script src="../assets/js/jquery.scrollex.min.js"></script>
+		<script src="../assets/js/browser.min.js"></script>
+		<script src="../assets/js/breakpoints.min.js"></script>
+		<script src="../assets/js/util.js"></script>
+		<script src="../assets/js/main.js"></script>
+	</body>
+</html>
