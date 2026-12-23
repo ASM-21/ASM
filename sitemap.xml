@@ -30,6 +30,12 @@
 
   <!-- Blog -->
   <url>
+    <loc>https://asm-21.github.io/ASM/blog/post-2027-02-16-tolerance-checks.html</loc>
+    <lastmod>2027-02-16</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://asm-21.github.io/ASM/blog/post-2027-02-02-gods-number-bound.html</loc>
     <lastmod>2027-02-02</lastmod>
     <changefreq>yearly</changefreq>
