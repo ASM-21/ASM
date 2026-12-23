@@ -1,0 +1,196 @@
+<!DOCTYPE HTML>
+<html>
+	<head>
+		<title>Does an Anki forgetting curve measure your memory? - Andrew Morrissey</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+		<meta name="description" content="On a real 12,580-review log, recall rises from 0.774 to 0.861 as intervals lengthen, then falls. The scheduler chose the intervals, and every forgetting curve loses to a constant." />
+		<meta name="author" content="Andrew Morrissey" />
+		<meta property="og:type" content="article" />
+		<meta property="og:url" content="https://asm-21.github.io/ASM/blog/post-2027-03-02-anki-forgetting-curve.html" />
+		<meta property="og:title" content="Does an Anki forgetting curve measure your memory?" />
+		<meta property="og:description" content="On a real Anki log, recall rises with the interval before it falls, because the scheduler chose the intervals." />
+		<meta property="og:image" content="https://asm-21.github.io/ASM/images/Avatar_1.jpg" />
+		<link rel="stylesheet" href="../assets/css/main.css" />
+		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+		<style>
+			.post-container {
+				padding: 20px;
+				background: #f9f9f9;
+				border-radius: 10px;
+				box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+				margin-top: 20px;
+				max-width: 720px;
+			}
+			.post-meta { color: #aaa; font-size: 0.85em; margin-bottom: 1.5em; }
+			.post-meta .tag {
+				display: inline-block;
+				background: #e8f5e9;
+				color: #2e7d32;
+				border-radius: 12px;
+				padding: 2px 10px;
+				font-size: 0.8em;
+				margin-left: 6px;
+			}
+			.post-body h3 { color: #4CAF50; margin-top: 1.5em; }
+			.post-body p  { line-height: 1.7; color: #444; }
+			.post-body ul, .post-body ol { color: #444; line-height: 1.8; }
+			.post-body blockquote {
+				border-left: 4px solid #4CAF50;
+				padding: 0.5em 1em;
+				background: #eaf7ea;
+				border-radius: 0 6px 6px 0;
+				margin: 1em 0;
+				font-style: italic;
+				color: #555;
+			}
+			.post-body code {
+				background: #f0f0f0;
+				padding: 2px 6px;
+				border-radius: 3px;
+				font-family: monospace;
+				font-size: 0.9em;
+			}
+			.post-body img { max-width: 100%; border-radius: 8px; margin: 1em 0; }
+			.post-divider { border: none; border-top: 1px solid #ddd; margin: 2em 0; }
+			.back-button {
+				display: inline-block;
+				margin-top: 1.5em;
+				padding: 10px 20px;
+				background: #4CAF50;
+				color: #fff;
+				text-decoration: none;
+				border-radius: 5px;
+				transition: background 0.3s ease;
+			}
+			.back-button:hover { background: #45a049; }
+		</style>
+		<script async src="https://www.googletagmanager.com/gtag/js?id=GTM-N34CKH5Q"></script>
+		<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','GTM-N34CKH5Q');</script>
+	</head>
+	<body class="is-preload">
+
+		<div id="header">
+			<div class="top">
+				<div id="logo">
+					<span class="image avatar48"><img src="../images/Avatar_1.jpg" alt="" /></span>
+					<h1 id="title">Andrew Morrissey</h1>
+					<p>Mechanical Engineer</p>
+				</div>
+				<nav id="nav">
+					<ul>
+						<li><a href="../index.html#top"><span class="icon solid fa-home">Intro</span></a></li>
+						<li><a href="../index.html#portfolio"><span class="icon solid fa-th">Portfolio</span></a></li>
+						<li><a href="../index.html#tools"><span class="icon solid fa-wrench">Tools</span></a></li>
+						<li><a href="../index.html#blog"><span class="icon solid fa-pen-nib">Blog</span></a></li>
+						<li><a href="../index.html#about"><span class="icon solid fa-user">About Me</span></a></li>
+						<li><a href="../index.html#contact"><span class="icon solid fa-envelope">Contact</span></a></li>
+					</ul>
+				</nav>
+			</div>
+			<div class="bottom">
+				<ul class="icons">
+					<li><a href="https://www.linkedin.com/in/asmorrissey" class="icon brands fa-linkedin" target="_blank"><span class="label">LinkedIn</span></a></li>
+					<li><a href="mailto:asmspartan21@gmail.com" class="icon solid fa-envelope"><span class="label">Email</span></a></li>
+					<li><a href="https://github.com/ASM-21" class="icon brands fa-github" target="_blank"><span class="label">Github</span></a></li>
+				</ul>
+			</div>
+		</div>
+
+		<div id="main">
+			<section id="post" class="two">
+				<div class="container">
+					<header>
+						<h2>Does an Anki forgetting curve measure your memory?</h2>
+					</header>
+
+					<div class="post-container">
+						<p class="post-meta">
+							<i class="fas fa-calendar-alt"></i> March 2, 2027
+							<span class="tag">learning</span>
+							<span class="tag">data</span>
+							<span class="tag">rules of thumb</span>
+						</p>
+
+						<div class="post-body">
+							<p>
+								Not on its own. On a real log of 12,580 Anki reviews, recall gets better as the interval gets longer, from 0.774 at one to three days to 0.861 at one to two weeks, and only then falls, to 0.436 past a month. No forgetting curve can have that shape. The interval isn't an experimental condition. Anki chose it, and it gives long intervals to the cards you already know, so a curve fit to the log measures the scheduler as much as your memory.
+							</p>
+
+							<h3>The rule</h3>
+							<p>
+								Spaced repetition apps keep a review history: every time you see a card, how long it had been, and whether you got it right. Fit a forgetting curve to that history and you get, the thinking goes, a measurement of how fast you forget. Schedulers like FSRS and SM-2 are often benchmarked the same way, by how well they predict recall on logs like these.
+							</p>
+							<p>
+								The catch is that nobody randomized the intervals. I wanted to know how much that matters on a real log.
+							</p>
+
+							<h3>How I tested it</h3>
+							<p>
+								The repo, revlogid, uses a real export bundled with it: 12,580 reviews of 1,205 cards by one learner over 190 days, MIT licensed, from the test fixtures of the open-source py-fsrs library. Before fitting anything I dropped first exposures and same-session re-drills. Re-drills are Anki's learning steps, a lapsed card shown again minutes later, and they were 44% of all intervals. Left in, they put every fitted curve near 1.8 nats of log loss, far behind a lookup table at 0.5.
+							</p>
+							<p>
+								That leaves 6,372 retention tests. I fit four families from the literature (exponential, power law, a two-component model and a Leitner lookup table) and scored them on held-out cards, so every test row was both a card the model hadn't seen and a later date.
+							</p>
+
+							<h3>What came out</h3>
+							<ul>
+								<li><strong>Recall rises, then falls.</strong> By interval: 0.774 at 1 to 3 days (3,180 reviews), 0.843 at 3 to 7, 0.861 at 7 to 14, 0.693 at 14 to 30, and 0.436 past 30 days. This is measured before any model is fitted.</li>
+								<li><strong>Every curve loses to a constant.</strong> All four families impose recall that falls with delay, so all four are wrong together. Against simply predicting the training base rate, the best skill is -0.01 (the Leitner table) and the best fitted curve is -0.02.</li>
+								<li><strong>About half the rise is which cards, not memory.</strong> Removing each card's own average and asking whether <em>that card</em> recalls better after a longer gap shrinks the rise by 46% on the wall clock, with a bootstrap interval of 28% to 63%.</li>
+								<li><strong>Comparing across cards also hides forgetting.</strong> Within a card, the association between interval and recall is 2.29x more negative than the pooled one. The same composition effect that inflates the rise understates the fall.</li>
+							</ul>
+
+							<blockquote>
+								The interval in a review log is the scheduler's opinion of the card, not an experimental condition.
+							</blockquote>
+
+
+							<h3>What failed: two of my own statements</h3>
+							<p>
+								An earlier version said most of the rise was composition. That rested on a day index: first one starting each day at UTC midnight (63%), then one starting at the learner's own rollover hour (59%). UTC midnight fell inside this learner's study sessions. It scored 30 re-drills (median gap ten minutes) as one-day retention tests and threw away 370 genuine next-day reviews as re-drills. Moving the day boundary alone moves the share anywhere from 52% to 76%. Measured on the wall clock it's 46%, so the statement the data supports is "roughly half, imprecisely." The adversarial re-run also turned the peak from a point into a range: it lands somewhere between 3 and 21 days depending on binning and pooling.
+							</p>
+							<p>
+								One check in the repo exists because of a worse mistake. Before tracks had to declare how many learners they need, one of them ran on this single-learner file and returned a zero-width confidence interval, [-0.175, -0.175], flagged as significant. It was one person resampled twenty times. That track now refuses to run on this data.
+							</p>
+
+							<h3>Where the rule still holds</h3>
+							<p>
+								Forgetting is real and it shows. Past two weeks recall falls hard, and within a card the decline is steeper than the pooled curve suggests. The mechanism isn't new either: selection effects in spaced repetition logs are a known hazard, and Tabibian et al. (PNAS 2019) spend an appendix ruling out item-difficulty selection in their own comparison. What the repo adds is a measured, reproducible demonstration on a specific real log. It's one learner, so it is not a population estimate, and the rise-then-fall shape may not generalize.
+							</p>
+
+							<h3>What would change the verdict</h3>
+							<ul>
+								<li><strong>Randomized intervals.</strong> A source where intervals were assigned at random and recall still fell monotonically would identify the curve directly.</li>
+								<li><strong>Your export.</strong> One collection that contradicts this one would rescope the claim again.</li>
+								<li><strong>Many learners.</strong> A population large enough to compare learners who got different intervals for comparable cards. The two larger public datasets that would allow this need a manual download, so that track hasn't run yet.</li>
+							</ul>
+							<p>
+								Code, the bundled log and every number (257 tests, plus a script that fails CI if a quoted figure drifts from the code) are at <a href="https://github.com/ASM-21/revlogid" target="_blank">github.com/ASM-21/revlogid</a>. The most useful thing you can do is run it on your own Anki export: <code>python -m tracks.forgetting_curves.run --anki-export your_export.csv</code>. If you find a mistake, open an issue.
+							</p>
+
+							<hr class="post-divider" />
+							<p><em>This post is part of Rules of thumb, tested: each of my repos takes a rule people repeat and checks it on public data, with a verdict of holds, narrower than claimed, or fails. The rest are on <a href="https://github.com/ASM-21" target="_blank">GitHub</a>. Questions or corrections are welcome via the <a href="../index.html#contact">contact form</a>.</em></p>
+						</div>
+
+						<a href="index.html" class="back-button">← Back to Blog</a>
+					</div>
+				</div>
+			</section>
+		</div>
+
+		<div id="footer">
+			<ul class="copyright">
+				<li>&copy; Andrew Morrissey. All rights reserved.</li><li>Design: <a href="http://html5up.net">HTML5 UP</a></li>
+			</ul>
+		</div>
+
+		<script src="../assets/js/jquery.min.js"></script>
+		<script src="../assets/js/jquery.scrolly.min.js"></script>
+		<script src="../assets/js/jquery.scrollex.min.js"></script>
+		<script src="../assets/js/browser.min.js"></script>
+		<script src="../assets/js/breakpoints.min.js"></script>
+		<script src="../assets/js/util.js"></script>
+		<script src="../assets/js/main.js"></script>
+	</body>
+</html>
