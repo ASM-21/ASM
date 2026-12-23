@@ -6,13 +6,13 @@
 -->
 <html>
 	<head>
-		<title>Andrew Morrissey - Portfolio</title>
+		<title>Andrew Morrissey - Mechanical Engineer, Energy and Infrastructure</title>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
 
 		<!-- SEO Meta Tags -->
-		<meta name="description" content="Andrew Morrissey - Mechanical Engineering portfolio showcasing senior design projects, robotics, sustainability research, and venture capital experience at Purdue University." />
-		<meta name="keywords" content="Andrew Morrissey, Mechanical Engineering, Purdue University, Senior Design, Robotics, Sustainability, Venture Capital, Controls, Product Design, NDE, Ultrasonic Testing" />
+		<meta name="description" content="Andrew Morrissey, mechanical engineer (EI) working in energy infrastructure. Purdue MS research on measuring energy and carbon in manufacturing, open research repos, a blog and free engineering calculators." />
+		<meta name="keywords" content="Andrew Morrissey, Mechanical Engineer, EI, Energy Infrastructure, Energy Systems, Manufacturing Energy, Carbon Footprint, Life Cycle Assessment, Carbon-Aware Scheduling, Purdue University, Engineering Calculators" />
 		<meta name="author" content="Andrew Morrissey" />
 
 		<!-- Favicon -->
@@ -21,15 +21,15 @@
 		<!-- Open Graph / Facebook -->
 		<meta property="og:type" content="website" />
 		<meta property="og:url" content="https://asm-21.github.io/ASM/" />
-		<meta property="og:title" content="Andrew Morrissey - Mechanical Engineering Portfolio" />
-		<meta property="og:description" content="Mechanical Engineering projects showcasing product design, robotics, sustainability research, and venture capital experience at Purdue University." />
+		<meta property="og:title" content="Andrew Morrissey - Mechanical Engineer, Energy and Infrastructure" />
+		<meta property="og:description" content="Mechanical engineer working in energy infrastructure. Purdue MS research on where energy and carbon go in manufacturing, plus open research repos and engineering calculators." />
 		<meta property="og:image" content="https://asm-21.github.io/ASM/images/Avatar_1.jpg" />
 
 		<!-- Twitter Card -->
 		<meta name="twitter:card" content="summary_large_image" />
 		<meta name="twitter:url" content="https://asm-21.github.io/ASM/" />
-		<meta name="twitter:title" content="Andrew Morrissey - Mechanical Engineering Portfolio" />
-		<meta name="twitter:description" content="Mechanical Engineering projects showcasing product design, robotics, sustainability research, and venture capital experience at Purdue University." />
+		<meta name="twitter:title" content="Andrew Morrissey - Mechanical Engineer, Energy and Infrastructure" />
+		<meta name="twitter:description" content="Mechanical engineer working in energy infrastructure. Purdue MS research on where energy and carbon go in manufacturing, plus open research repos and engineering calculators." />
 		<meta name="twitter:image" content="https://asm-21.github.io/ASM/images/Avatar_1.jpg" />
 
 		<link rel="stylesheet" href="assets/css/main.css" />
@@ -89,8 +89,25 @@
 		.blog-post-card h3 a:hover { color: #4CAF50; }
 		.post-meta { color: #aaa; font-size: 0.85em; margin-bottom: 0.6em; }
 		.blog-post-card p.excerpt { margin: 0 0 0.8em 0; font-size: 0.95em; color: #555; line-height: 1.6; }
+		.independence-note { font-size: 0.85em; color: #888; }
 		.read-more { color: #4CAF50; font-weight: 600; text-decoration: none; font-size: 0.9em; }
 		.read-more:hover { color: #45a049; }
+
+		/* Intro buttons */
+		.intro-actions .button { margin: 0.3em; }
+
+		/* Research section */
+		.pub-list { text-align: left; max-width: 820px; margin: 1.5em auto 0 auto; }
+		.pub-card { background: #fff; border-radius: 8px; padding: 1.2em 1.5em; margin-bottom: 1.2em; box-shadow: 0 2px 4px rgba(0,0,0,0.07); }
+		.pub-card h3 { margin: 0 0 0.3em 0; font-size: 1.05em; line-height: 1.4; }
+		.pub-card h3 a { color: #444; text-decoration: none; border-bottom: none; }
+		.pub-card h3 a:hover { color: #4CAF50; }
+		.pub-card p { margin: 0 0 0.6em 0; font-size: 0.95em; color: #555; line-height: 1.6; }
+		.pub-card p.pub-meta { color: #888; font-size: 0.85em; }
+
+		/* Project groups */
+		.project-group { text-align: left; color: #4CAF50; border-bottom: 1px solid #ddd; padding-bottom: 0.4em; margin: 1.6em 0 0.4em 0; font-size: 1.1em; }
+		.project-group-blurb { text-align: left; color: #888; font-size: 0.9em; margin-bottom: 1em; }
 		</style>
 
 		<!-- Structured Data (Schema.org) -->
@@ -100,6 +117,11 @@
 			"@type": "Person",
 			"name": "Andrew Morrissey",
 			"jobTitle": "Mechanical Engineer",
+			"hasCredential": {
+				"@type": "EducationalOccupationalCredential",
+				"credentialCategory": "license",
+				"name": "Engineer Intern (EI)"
+			},
 			"alumniOf": {
 				"@type": "CollegeOrUniversity",
 				"name": "Purdue University"
@@ -107,16 +129,17 @@
 			"url": "https://asm-21.github.io/ASM/",
 			"sameAs": [
 				"https://www.linkedin.com/in/asmorrissey",
-				"https://github.com/ASM-21"
+				"https://github.com/ASM-21",
+				"https://orcid.org/0009-0004-8758-2687"
 			],
 			"knowsAbout": [
 				"Mechanical Engineering",
-				"Product Design",
-				"Robotics",
-				"Controls Engineering",
-				"Sustainability",
-				"Venture Capital",
-				"Nondestructive Evaluation"
+				"Energy Systems",
+				"Manufacturing Energy Analysis",
+				"Life Cycle Assessment",
+				"Carbon Accounting",
+				"Carbon-Aware Scheduling",
+				"Python"
 			],
 			"email": "asmspartan21@gmail.com"
 		}
@@ -143,13 +166,14 @@
 				<div id="logo">
 					<span class="image avatar48"><img src="images/Avatar_1.jpg" alt="" /></span>
 					<h1 id="title">Andrew Morrissey</h1>
-					<p>Mechanical Engineer</p>
+					<p>Mechanical Engineer, EI</p>
 				</div>
 
 				<!-- Nav -->
 				<nav id="nav">
 					<ul>
 						<li><a href="#top" id="top-link"><span class="icon solid fa-home">Intro</span></a></li>
+						<li><a href="#research" id="research-link"><span class="icon solid fa-flask">Research</span></a></li>
 						<li><a href="#portfolio" id="portfolio-link"><span class="icon solid fa-th">Portfolio</span></a></li>
 						<li><a href="#tools" id="tools-link"><span class="icon solid fa-wrench">Tools</span></a></li>
 						<li><a href="#blog" id="blog-link"><span class="icon solid fa-pen-nib">Blog</span></a></li>
@@ -177,11 +201,43 @@
 				<div class="container">
 					<header>
 						<h2 class="alt">Hi! I'm <strong>Andrew Morrissey</strong>.</h2>
-						<p>"Ideas are cheap. It's only what you do with them that counts." -Isaac Asimov</p>
+						<p>A mechanical engineer working in energy infrastructure. I measure where energy and carbon actually go, from one machined part to the grid it runs on.</p>
 					</header>
-					<footer>
-						<a href="#portfolio" class="button scrolly">View Portfolio</a>
+					<footer class="intro-actions">
+						<a href="#research" class="button scrolly">Research</a>
+						<a href="#portfolio" class="button scrolly">Projects</a>
+						<a href="#blog" class="button scrolly">Blog</a>
 					</footer>
+				</div>
+			</section>
+
+			<!-- Research -->
+			<section id="research" class="three">
+				<div class="container">
+					<header>
+						<h2>Research</h2>
+					</header>
+					<p>My graduate research asked how much energy and carbon one machined part costs, and whether it matters when you make it.</p>
+
+					<div class="pub-list">
+						<div class="pub-card">
+							<h3><a href="thesis-carbon-aware-manufacturing.html">Energy Monitoring and Carbon-Aware Scheduling for Sustainable Manufacturing</a></h3>
+							<p class="pub-meta">MS thesis, Purdue University, 2026 &middot; <a href="https://doi.org/10.25394/PGS.32114086" target="_blank" rel="noopener noreferrer">doi:10.25394/PGS.32114086</a></p>
+							<p>Second-by-second power metering tied to each machining operation, carried into a cradle-to-gate footprint and carbon-aware scheduling across six US grid regions. For the part studied, materials were 97.9% of the footprint and machining electricity 2.1%.</p>
+							<a href="thesis-carbon-aware-manufacturing.html" class="read-more">Read the case study &rarr;</a>
+						</div>
+						<div class="pub-card">
+							<h3>Synchronized Power Metering and Operation Tracking for Product-Level Energy and Carbon Footprinting</h3>
+							<p class="pub-meta">Lead author &middot; ASME Manufacturing Science and Engineering Conference (MSEC 2026), paper MSEC2026-182984 &middot; Presented June 2026</p>
+							<p>The peer-reviewed paper on the thesis method.</p>
+						</div>
+						<div class="pub-card">
+							<h3><a href="research/">Rules of thumb, tested</a></h3>
+							<p class="pub-meta">16 open research repositories</p>
+							<p>Each one checks a number people quote against public data and ends in one verdict. Most are citable by DOI.</p>
+							<a href="research/" class="read-more">See all 16 &rarr;</a>
+						</div>
+					</div>
 				</div>
 			</section>
 
@@ -189,35 +245,18 @@
 			<section id="portfolio" class="two">
 				<div class="container">
 					<header>
-						<h2>Portfolio</h2>
+						<h2>Projects</h2>
 					</header>
-					<p>Here are some of my projects, experiences, and interests.</p>
-					<p><b>Research repos:</b> <a href="research/">Rules of thumb, tested</a>. 16 open repos that check numbers people quote against public data, each with one verdict, most with a DOI.</p>
+					<p>Selected engineering, research and venture work, grouped by kind. Click any project for the write-up.</p>
 
+					<h3 class="project-group">Energy and carbon</h3>
+					<p class="project-group-blurb">Measuring and modeling where energy goes and what it emits.</p>
 					<div class="row">
 						<div class="col-4 col-12-mobile">
 							<article class="item">
 								<a href="thesis-carbon-aware-manufacturing.html" class="image fit"><img src="images/thesis/fig-power-trace.svg" alt="Metered CNC machine power shaded by operation, from MS thesis research" /></a>
 								<header>
 									<h3>MS Thesis - Product-Level Energy and Carbon Footprinting</h3>
-								</header>
-							</article>
-							<article class="item">
-								<a href="automatic-leveling-table.html" class="image fit"><img src="images/SR_1.PNG" alt="Automatic leveling table for NDE — Senior Design" /></a>
-								<header>
-									<h3>Senior Design - Automatic Leveling Table for Nondestructive Evaluation</h3>
-								</header>
-							</article>
-							<article class="item">
-								<a href="economics-decarbonization.html" class="image fit"><img src="images/TIVA_1.png" alt="Economics of decarbonization — global trade visualization" /></a>
-								<header>
-									<h3>ME Research - Economics of Decarbonization</h3>
-								</header>
-							</article>
-							<article class="item">
-								<a href="carbon-accounting.html" class="image fit"><img src="images/Soy_1.PNG" alt="Soy-Mal-Tan adhesive carbon footprint analysis" /></a>
-								<header>
-									<h3>Carbon Accounting - Soy-Mal-Tan Adhesive Footprint</h3>
 								</header>
 							</article>
 						</div>
@@ -228,16 +267,41 @@
 									<h3>Data Center Sustainability Analysis</h3>
 								</header>
 							</article>
+						</div>
+						<div class="col-4 col-12-mobile">
 							<article class="item">
-								<a href="krishi-due-diligence.html" class="image fit"><img src="images/Krishi_1.PNG" alt="Krishi agricultural startup — due diligence analysis" /></a>
+								<a href="economics-decarbonization.html" class="image fit"><img src="images/TIVA_1.png" alt="Economics of decarbonization, global trade visualization" /></a>
 								<header>
-									<h3>Student Managed Venture Fund - Krishi Due Diligence</h3>
+									<h3>ME Research - Economics of Decarbonization</h3>
 								</header>
 							</article>
+						</div>
+						<div class="col-4 col-12-mobile">
 							<article class="item">
-								<a href="ritecarb-market-research.html" class="image fit"><img src="images/Rite_1.PNG" alt="RiteCarb startup market research" /></a>
+								<a href="carbon-accounting.html" class="image fit"><img src="images/Soy_1.PNG" alt="Soy-Mal-Tan adhesive carbon footprint analysis" /></a>
 								<header>
-									<h3>Student Managed Venture Fund - RiteCarb Market Research</h3>
+									<h3>Carbon Accounting - Soy-Mal-Tan Adhesive Footprint</h3>
+								</header>
+							</article>
+						</div>
+					</div>
+
+					<h3 class="project-group">Mechanical design and testing</h3>
+					<p class="project-group-blurb">Machines, mechanisms, controls and lab work from Purdue.</p>
+					<div class="row">
+						<div class="col-4 col-12-mobile">
+							<article class="item">
+								<a href="automatic-leveling-table.html" class="image fit"><img src="images/SR_1.PNG" alt="Automatic leveling table for NDE, Senior Design" /></a>
+								<header>
+									<h3>Senior Design - Automatic Leveling Table for Nondestructive Evaluation</h3>
+								</header>
+							</article>
+						</div>
+						<div class="col-4 col-12-mobile">
+							<article class="item">
+								<a href="transmission-unit.html" class="image fit"><img src="images/Machine_1.PNG" alt="Transmission unit, Machine Design" /></a>
+								<header>
+									<h3>Machine Design - Transmission Unit</h3>
 								</header>
 							</article>
 						</div>
@@ -248,34 +312,28 @@
 									<h3>Product and Process Design - Safety Motorcycle Attachment</h3>
 								</header>
 							</article>
+						</div>
+						<div class="col-4 col-12-mobile">
 							<article class="item">
-								<a href="skitter-robot.html" class="image fit"><img src="images/375_Pic1.PNG" alt="Skitter robot — Controls II Lab" /></a>
+								<a href="skitter-robot.html" class="image fit"><img src="images/375_Pic1.PNG" alt="Skitter robot, Controls II Lab" /></a>
 								<header>
 									<h3>Controls II Lab - Skitter Robot</h3>
 								</header>
 							</article>
+						</div>
+						<div class="col-4 col-12-mobile">
 							<article class="item">
-								<a href="transmission-unit.html" class="image fit"><img src="images/Machine_1.PNG" alt="Transmission unit — Machine Design" /></a>
+								<a href="motor-selection.html" class="image fit"><img src="images/541_Image_1.PNG" alt="Motor selection decision matrix" /></a>
 								<header>
-									<h3>Machine Design - Transmission Unit</h3>
+									<h3>Engineering Design: A Decision Based Approach - Motor Selection</h3>
 								</header>
 							</article>
 						</div>
-					</div>
-
-					<!-- Additional Projects -->
-					<div class="row">
 						<div class="col-4 col-12-mobile">
 							<article class="item">
 								<a href="fluid-dynamics-lab.html" class="image fit"><img src="images/fluids_setup1.PNG" alt="Artery blockage flow visualization experiment" /></a>
 								<header>
 									<h3>Fluid Dynamics Lab: Artery Blockage Through Flow Visualization</h3>
-								</header>
-							</article>
-							<article class="item">
-								<a href="motor-selection.html" class="image fit"><img src="images/541_Image_1.PNG" alt="Motor selection decision matrix" /></a>
-								<header>
-									<h3>Engineering Design: A Decision Based Approach - Motor Selection</h3>
 								</header>
 							</article>
 						</div>
@@ -286,12 +344,16 @@
 									<h3>Heat and Mass Transfer Lab: Optimal Pool Color</h3>
 								</header>
 							</article>
+						</div>
+						<div class="col-4 col-12-mobile">
 							<article class="item">
-								<a href="foot-pedal-rake.html" class="image fit"><img src="images/Foot_Petal_1.jpg" alt="Foot pedal rake device — Sophomore Design" /></a>
+								<a href="foot-pedal-rake.html" class="image fit"><img src="images/Foot_Petal_1.jpg" alt="Foot pedal rake device, Sophomore Design" /></a>
 								<header>
 									<h3>Sophomore Design - Foot Pedal Rake</h3>
 								</header>
 							</article>
+						</div>
+						<div class="col-4 col-12-mobile">
 							<article class="item">
 								<a href="audio-equalizer.html" class="image fit"><img src="images/2k7_circuit_image.PNG" alt="Audio equalizer circuit board" /></a>
 								<header>
@@ -299,6 +361,31 @@
 								</header>
 							</article>
 						</div>
+					</div>
+
+					<h3 class="project-group">Ventures and finance</h3>
+					<p class="project-group-blurb">Due diligence and market research from Purdue's Student Managed Venture Fund.</p>
+					<div class="row">
+						<div class="col-4 col-12-mobile">
+							<article class="item">
+								<a href="krishi-due-diligence.html" class="image fit"><img src="images/Krishi_1.PNG" alt="Krishi agricultural startup, due diligence analysis" /></a>
+								<header>
+									<h3>Student Managed Venture Fund - Krishi Due Diligence</h3>
+								</header>
+							</article>
+						</div>
+						<div class="col-4 col-12-mobile">
+							<article class="item">
+								<a href="ritecarb-market-research.html" class="image fit"><img src="images/Rite_1.PNG" alt="RiteCarb startup market research" /></a>
+								<header>
+									<h3>Student Managed Venture Fund - RiteCarb Market Research</h3>
+								</header>
+							</article>
+						</div>
+					</div>
+
+					<h3 class="project-group">Outside work</h3>
+					<div class="row">
 						<div class="col-4 col-12-mobile">
 							<article class="item">
 								<a href="boggins-challenge.html" class="image fit"><img src="images/Bog_1.png" alt="The Boggins Challenge" /></a>
@@ -306,6 +393,8 @@
 									<h3>The Boggins Challenge</h3>
 								</header>
 							</article>
+						</div>
+						<div class="col-4 col-12-mobile">
 							<article class="item">
 								<a href="speedruns.html" class="image fit"><img src="images/cube.jpg" alt="Rubik's cube speedrun personal records" /></a>
 								<header>
@@ -331,11 +420,11 @@
 						<ul class="tools-list">
 							<li>
 								<a href="tools/beam-deflection.html"><i class="fas fa-ruler-combined"></i> Beam Deflection</a>
-								<span class="tool-desc"> — Cantilever &amp; simply-supported beams; point &amp; distributed loads; 8 material presets; 6 cross-section types; SFD, BMD, deflection &amp; slope diagrams</span>
+								<span class="tool-desc">: Cantilever &amp; simply-supported beams; point &amp; distributed loads; 8 material presets; 6 cross-section types; SFD, BMD, deflection &amp; slope diagrams</span>
 							</li>
 							<li>
 								<a href="tools/stress-strain.html"><i class="fas fa-compress"></i> Stress &amp; Strain</a>
-								<span class="tool-desc"> — 6 solve modes (force, area, elongation, modulus, stress); 11 material presets; factor of safety; stress-strain curve &amp; member schematic</span>
+								<span class="tool-desc">: 6 solve modes (force, area, elongation, modulus, stress); 11 material presets; factor of safety; stress-strain curve &amp; member schematic</span>
 							</li>
 						</ul>
 					</div>
@@ -345,11 +434,11 @@
 						<ul class="tools-list">
 							<li>
 								<a href="tools/reynolds-number.html"><i class="fas fa-droplet"></i> Reynolds Number &amp; Fluid Mechanics</a>
-								<span class="tool-desc"> — 20+ modules: Re, Darcy-Weisbach, Moody chart, minor losses, Bernoulli, pump affinity laws, water hammer, compressible flow, boundary layer, open channel</span>
+								<span class="tool-desc">: 20+ modules: Re, Darcy-Weisbach, Moody chart, minor losses, Bernoulli, pump affinity laws, water hammer, compressible flow, boundary layer, open channel</span>
 							</li>
 							<li>
 								<a href="tools/heat-transfer.html"><i class="fas fa-temperature-half"></i> Heat Transfer</a>
-								<span class="tool-desc"> — 8 modules: flat wall &amp; cylindrical conduction, convection, radiation, composite multilayer wall, fin efficiency, LMTD/NTU heat exchangers, transient lumped-capacitance</span>
+								<span class="tool-desc">: 8 modules: flat wall &amp; cylindrical conduction, convection, radiation, composite multilayer wall, fin efficiency, LMTD/NTU heat exchangers, transient lumped-capacitance</span>
 							</li>
 						</ul>
 					</div>
@@ -359,11 +448,11 @@
 						<ul class="tools-list">
 							<li>
 								<a href="tools/voltage-divider.html"><i class="fas fa-plug"></i> Electrical Circuits</a>
-								<span class="tool-desc"> — Voltage divider, Ohm's law, series/parallel resistors, power dissipation, E12/E24 standard values, AWG wire gauge, RC filters, impedance</span>
+								<span class="tool-desc">: Voltage divider, Ohm's law, series/parallel resistors, power dissipation, E12/E24 standard values, AWG wire gauge, RC filters, impedance</span>
 							</li>
 							<li>
 								<a href="tools/controls-systems.html"><i class="fas fa-sliders"></i> Control Systems</a>
-								<span class="tool-desc"> — Transfer functions, Bode plots, root locus, Routh-Hurwitz stability, step response metrics, state-space, PID tuning, Nyquist &amp; Nichols chart</span>
+								<span class="tool-desc">: Transfer functions, Bode plots, root locus, Routh-Hurwitz stability, step response metrics, state-space, PID tuning, Nyquist &amp; Nichols chart</span>
 							</li>
 						</ul>
 					</div>
@@ -373,7 +462,7 @@
 						<ul class="tools-list">
 							<li>
 								<a href="tools/unit-converter.html"><i class="fas fa-scale-balanced"></i> Unit Converter</a>
-								<span class="tool-desc"> — 140+ units across 14 categories: length, area, volume, mass, temperature, pressure, energy, power, force, torque, speed, density, flow rate, frequency</span>
+								<span class="tool-desc">: 140+ units across 14 categories: length, area, volume, mass, temperature, pressure, energy, power, force, torque, speed, density, flow rate, frequency</span>
 							</li>
 						</ul>
 					</div>
@@ -386,7 +475,7 @@
 					<header>
 						<h2>Blog</h2>
 					</header>
-					<p>Notes on things I've learned and would like to share.</p>
+					<p>Short posts, each answering one question with public data. A new one every other Tuesday.</p>
 
 					<div class="blog-posts">
 						<div class="blog-post-card">
@@ -469,7 +558,7 @@
 						</div>
 					</div>
 
-					<p style="margin-top: 1.5em;"><a href="blog/index.html" class="button">View All Posts</a></p>
+					<p style="margin-top: 1.5em;"><a href="blog/index.html" class="button">View All Posts</a> <a href="research/" class="button">Research Repos</a></p>
 				</div>
 			</section>
 
@@ -482,7 +571,9 @@
 
 					<a href="#" class="image featured"><img src="images/Colorado_Pic.jpg" alt="" /></a>
 
-					<p>I am a Mechanical Engineering student at Purdue University, currently pursuing a MS degree. My academic and professional interests lie in sustainability, AI, and venture capital. I have gained practical experience through internships at Air Products and AFB International.</p>
+					<p>I'm a mechanical engineer (EI) working in energy infrastructure in Pennsylvania. I earned my BS in Mechanical Engineering, with a minor in economics, and my MS in Mechanical Engineering at Purdue University. My graduate research at the Indiana Manufacturing Competitiveness Center (IN-MaC) measured energy and carbon at the level of each machining operation.</p>
+					<p>Before that I interned at Air Products, on mechanical integrity and fitness-for-service records, and at AFB International, on lean manufacturing. I also led Purdue's Student Managed Venture Fund. I'm a NobleReach Scholar and I'm working toward my PE license.</p>
+					<p class="independence-note">Everything on this site is independent personal work, done on my own time. It is not connected to my employer and uses no employer data, information or resources.</p>
 
 					<!-- Interests Section -->
 					<header>
@@ -490,24 +581,28 @@
 					</header>
 					<div class="interests">
 						<div class="interest-item">
-							<i class="fas fa-leaf"></i>
-							<p>Sustainability and International Economics</p>
+							<i class="fas fa-bolt"></i>
+							<p>Energy Systems and the Grid</p>
+						</div>
+						<div class="interest-item">
+							<i class="fas fa-industry"></i>
+							<p>Manufacturing Energy and Carbon</p>
 						</div>
 						<div class="interest-item">
 							<i class="fas fa-brain"></i>
-							<p>Machine Learning and AI Applications</p>
-						</div>
-						<div class="interest-item">
-							<i class="fas fa-gamepad"></i>
-							<p>Fortnite and Video Editing</p>
-						</div>
-						<div class="interest-item">
-							<i class="fas fa-hiking"></i>
-							<p>Hiking and Soccer</p>
+							<p>AI Tools for Engineering</p>
 						</div>
 						<div class="interest-item">
 							<i class="fas fa-chart-line"></i>
 							<p>Startups and Venture Capital</p>
+						</div>
+						<div class="interest-item">
+							<i class="fas fa-person-running"></i>
+							<p>Running, Hiking and Soccer</p>
+						</div>
+						<div class="interest-item">
+							<i class="fas fa-cube"></i>
+							<p>Speedcubing and Puzzles</p>
 						</div>
 					</div>
 
