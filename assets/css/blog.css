@@ -1,0 +1,457 @@
+/*
+	Blog layout for blog/index.html and every blog/post-*.html.
+
+	The site theme centers all text in light gray at weight 300, which suits
+	the portfolio sections but makes long posts hard to read. These rules give
+	the blog a single left-aligned reading column instead. Rules are scoped to
+	#post and #blog-listing so they win over the theme and over any older
+	per-post <style> block.
+*/
+
+/* Reading column ----------------------------------------------------- */
+
+	#main > section#post,
+	#main > section#blog-listing {
+		text-align: left;
+		padding: 3.5em 0 4em 0;
+	}
+
+	#post > .container,
+	#blog-listing > .container {
+		width: 100%;
+		max-width: 44rem;
+		margin: 0 auto;
+		padding: 0 1.75rem;
+	}
+
+/* Post header: title, then date, reading time and tags ---------------- */
+
+	#post > .container > header {
+		margin: 0 0 0.6rem 0;
+	}
+
+	#post > .container > header h2 {
+		font-size: 2.35rem;
+		font-weight: 600;
+		line-height: 1.2;
+		letter-spacing: -0.02em;
+		color: #1f2a28;
+		margin: 0;
+	}
+
+	#post .post-container {
+		background: none;
+		box-shadow: none;
+		border-radius: 0;
+		padding: 0;
+		margin: 0;
+		max-width: none;
+		font-size: 1.1875rem;
+	}
+
+	#post .post-meta {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.4rem 0.5rem;
+		margin: 0 0 2rem 0;
+		padding: 0 0 1.25rem 0;
+		border-bottom: 1px solid #dfe7e5;
+		color: #5f6b69;
+		font-size: 0.95rem;
+		font-weight: 400;
+		line-height: 1.5;
+	}
+
+	#post .post-meta .fa-calendar-alt {
+		margin-right: 0.15rem;
+	}
+
+	#post .post-meta .read-time::before,
+	#blog-listing .post-meta .read-time::before {
+		content: "\00B7";
+		margin-right: 0.5rem;
+		color: #9aa5a3;
+	}
+
+	#blog-listing .post-meta .read-time::before {
+		margin-left: 0.2rem;
+	}
+
+	#post .post-meta .tag {
+		display: inline-block;
+		margin: 0;
+		padding: 0.1rem 0.6rem;
+		border-radius: 999px;
+		background: #e8f5e9;
+		color: #2e7d32;
+		font-size: 0.8rem;
+		font-weight: 600;
+		line-height: 1.6;
+	}
+
+	#post .post-meta .tag:first-of-type {
+		margin-left: 0.35rem;
+	}
+
+/* Post body ----------------------------------------------------------- */
+
+	#post .post-body {
+		color: #2b3533;
+		font-weight: 400;
+		line-height: 1.75;
+	}
+
+	#post .post-body p {
+		margin: 0 0 1.35em 0;
+		color: #2b3533;
+		line-height: 1.75;
+	}
+
+	#post .post-body h3 {
+		margin: 2.3em 0 0.65em 0;
+		color: #1f2a28;
+		font-size: 1.45rem;
+		font-weight: 600;
+		line-height: 1.3;
+		letter-spacing: -0.01em;
+	}
+
+	#post .post-body h3::before {
+		content: "";
+		display: block;
+		width: 2.25rem;
+		height: 3px;
+		margin: 0 0 0.7rem 0;
+		border-radius: 2px;
+		background: #4CAF50;
+	}
+
+	#post .post-body h4 {
+		margin: 1.8em 0 0.5em 0;
+		color: #1f2a28;
+		font-size: 1.15rem;
+		font-weight: 600;
+		line-height: 1.35;
+	}
+
+	#post .post-body strong,
+	#post .post-body b {
+		color: #16201e;
+		font-weight: 600;
+	}
+
+	#post .post-body em {
+		font-style: italic;
+	}
+
+	#post .post-body a {
+		color: #2e7d32;
+		border-bottom: 1px solid rgba(46, 125, 50, 0.35);
+		overflow-wrap: anywhere;
+	}
+
+	#post .post-body a:hover {
+		border-bottom-color: #2e7d32;
+	}
+
+	#post .post-body ul,
+	#post .post-body ol {
+		margin: 0 0 1.5em 0;
+		padding-left: 1.4em;
+		color: #2b3533;
+		line-height: 1.7;
+	}
+
+	#post .post-body ul {
+		list-style: disc;
+	}
+
+	#post .post-body ol {
+		list-style: decimal;
+	}
+
+	#post .post-body li {
+		margin: 0 0 0.75em 0;
+		padding-left: 0.35em;
+	}
+
+	#post .post-body li::marker {
+		color: #4CAF50;
+	}
+
+	#post .post-body blockquote {
+		margin: 2em 0;
+		padding: 1em 1.25em;
+		border-left: 4px solid #4CAF50;
+		border-radius: 0 8px 8px 0;
+		background: #eaf5ea;
+		color: #1e3a21;
+		font-size: 1.1em;
+		font-style: normal;
+		font-weight: 400;
+		line-height: 1.55;
+	}
+
+	#post .post-body blockquote p:last-child {
+		margin-bottom: 0;
+	}
+
+	#post .post-body code {
+		padding: 0.1em 0.35em;
+		border-radius: 4px;
+		background: #eef1f0;
+		color: #1f2a28;
+		font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+		font-size: 0.88em;
+		overflow-wrap: anywhere;
+	}
+
+	#post .post-body pre {
+		margin: 0 0 1.5em 0;
+		padding: 1em 1.2em;
+		border-radius: 8px;
+		background: #1f2a28;
+		color: #e8efed;
+		font-size: 0.9rem;
+		line-height: 1.55;
+		overflow-x: auto;
+	}
+
+	#post .post-body pre code {
+		padding: 0;
+		background: none;
+		color: inherit;
+		font-size: inherit;
+	}
+
+	#post .post-body img {
+		display: block;
+		max-width: 100%;
+		height: auto;
+		margin: 1.75em auto;
+		border-radius: 8px;
+	}
+
+	#post .post-body figure {
+		margin: 1.75em 0;
+	}
+
+	#post .post-body figcaption {
+		margin-top: 0.5em;
+		color: #5f6b69;
+		font-size: 0.9rem;
+		line-height: 1.5;
+		text-align: center;
+	}
+
+	#post .post-body table {
+		display: block;
+		width: 100%;
+		margin: 0 0 1.5em 0;
+		border-collapse: collapse;
+		overflow-x: auto;
+		font-size: 0.95rem;
+		line-height: 1.5;
+	}
+
+	#post .post-body th,
+	#post .post-body td {
+		padding: 0.5em 0.75em;
+		border-bottom: 1px solid #dfe7e5;
+		text-align: left;
+		vertical-align: top;
+	}
+
+	#post .post-body th {
+		color: #1f2a28;
+		font-weight: 600;
+	}
+
+	#post .post-divider {
+		margin: 2.75em 0 1.5em 0;
+		border: none;
+		border-top: 1px solid #dfe7e5;
+	}
+
+	#post .post-divider ~ p {
+		color: #5f6b69;
+		font-size: 0.95rem;
+		line-height: 1.65;
+	}
+
+	#post .back-button {
+		display: inline-block;
+		margin-top: 2em;
+		padding: 0.55em 1.1em;
+		border: 1px solid #cfe3d0;
+		border-radius: 6px;
+		background: #fff;
+		color: #2e7d32;
+		font-size: 0.95rem;
+		font-weight: 600;
+		line-height: 1.4;
+		text-decoration: none;
+		transition: background 0.2s ease, border-color 0.2s ease;
+	}
+
+	#post .back-button:hover {
+		border-color: #4CAF50;
+		background: #eef7ee;
+	}
+
+/* Blog index ---------------------------------------------------------- */
+
+	#blog-listing > .container > header {
+		margin: 0 0 0.4rem 0;
+	}
+
+	#blog-listing > .container > header h2 {
+		font-size: 2.35rem;
+		font-weight: 600;
+		line-height: 1.2;
+		letter-spacing: -0.02em;
+		color: #1f2a28;
+		margin: 0;
+	}
+
+	#blog-listing > .container > p {
+		margin: 0 0 2rem 0;
+		color: #5f6b69;
+		font-size: 1.1rem;
+		font-weight: 400;
+		line-height: 1.6;
+	}
+
+	#blog-listing .blog-list {
+		max-width: none;
+		margin: 0;
+	}
+
+	#blog-listing .blog-post-card {
+		margin: 0 0 1.1rem 0;
+		padding: 1.35rem 1.5rem 1.25rem 1.5rem;
+		border: 1px solid #e1e9e7;
+		border-radius: 10px;
+		background: #fff;
+		box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+		transition: box-shadow 0.2s ease, border-color 0.2s ease;
+	}
+
+	#blog-listing .blog-post-card:hover {
+		border-color: #cfe3d0;
+		box-shadow: 0 4px 14px rgba(0, 0, 0, 0.07);
+	}
+
+	#blog-listing .blog-post-card h3 {
+		margin: 0 0 0.35rem 0;
+		font-size: 1.3rem;
+		font-weight: 600;
+		line-height: 1.3;
+		letter-spacing: -0.01em;
+	}
+
+	#blog-listing .blog-post-card h3 a {
+		border-bottom: none;
+		color: #1f2a28;
+	}
+
+	#blog-listing .blog-post-card h3 a:hover {
+		color: #2e7d32;
+	}
+
+	#blog-listing .post-meta {
+		margin: 0 0 0.7rem 0;
+		color: #5f6b69;
+		font-size: 0.9rem;
+		font-weight: 400;
+		line-height: 1.5;
+	}
+
+	#blog-listing .blog-post-card p.excerpt {
+		margin: 0 0 0.85rem 0;
+		color: #35403e;
+		font-size: 1.02rem;
+		font-weight: 400;
+		line-height: 1.6;
+	}
+
+	#blog-listing .read-more {
+		display: inline-block;
+		line-height: 1.4;
+		border-bottom: none;
+		color: #2e7d32;
+		font-size: 0.95rem;
+		font-weight: 600;
+	}
+
+	#blog-listing .read-more:hover {
+		color: #1b5e20;
+	}
+
+/* Phones and small tablets -------------------------------------------- */
+
+	@media screen and (max-width: 960px) {
+
+		#main > section#post,
+		#main > section#blog-listing {
+			padding: 2.75em 0 3em 0;
+		}
+
+	}
+
+	@media screen and (max-width: 736px) {
+
+		#main > section#post,
+		#main > section#blog-listing {
+			padding: 2em 0 2.5em 0;
+		}
+
+		#post > .container,
+		#blog-listing > .container {
+			padding: 0 1.15rem;
+		}
+
+		#post > .container > header h2,
+		#blog-listing > .container > header h2 {
+			font-size: 1.75rem;
+		}
+
+		#post .post-container {
+			font-size: 1.0625rem;
+		}
+
+		#post .post-meta {
+			margin-bottom: 1.5rem;
+			padding-bottom: 1rem;
+			font-size: 0.9rem;
+		}
+
+		#post .post-body h3 {
+			font-size: 1.3rem;
+			margin-top: 2em;
+		}
+
+		#post .post-body blockquote {
+			padding: 0.85em 1em;
+			font-size: 1.05em;
+		}
+
+		#blog-listing > .container > p {
+			font-size: 1.02rem;
+			margin-bottom: 1.5rem;
+		}
+
+		#blog-listing .blog-post-card {
+			padding: 1.1rem 1.1rem 1rem 1.1rem;
+		}
+
+		#blog-listing .blog-post-card h3 {
+			font-size: 1.15rem;
+		}
+
+		#blog-listing .blog-post-card p.excerpt {
+			font-size: 0.98rem;
+		}
+
+	}
