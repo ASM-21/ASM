@@ -15,6 +15,9 @@ Checks:
      links behind on any publish date: for today and for each post's date, it
      runs the filter on a temporary copy and repeats check 1. This catches a
      published page that links to a post that is not out yet.
+  6. Every blog page uses the shared blog layout (links assets/css/blog.css
+     and has no old per-page blog <style> block). Fix with
+     python3 scripts/blog_layout.py.
 
 Exits 1 and lists the problems if any check fails.
 """
@@ -180,20 +183,37 @@ def scheduled_builds(root):
     return problems, len(days)
 
 
+def blog_layout(root):
+    problems = []
+    blog = root / "blog"
+    for f in sorted([blog / "index.html", blog / "_template.html", *blog.glob("post-*.html")]):
+        if not f.exists():
+            continue
+        t = f.read_text(encoding="utf-8")
+        name = f.relative_to(root).as_posix()
+        if 'href="../assets/css/blog.css"' not in t:
+            problems.append(f"{name}: does not link assets/css/blog.css (run scripts/blog_layout.py)")
+        if re.search(r"<style>(?:(?!</style>).)*?\.(?:post-container|blog-post-card|blog-list)\b", t, re.S):
+            problems.append(f"{name}: still has an old blog <style> block (run scripts/blog_layout.py)")
+    return problems
+
+
 def main():
     links, pages = broken_links(ROOT)
     alts = missing_alt(ROOT, pages)
     css = css_assets(ROOT)
     sitemap = sitemap_gaps(ROOT)
     builds, n_builds = scheduled_builds(ROOT)
-    problems = links + alts + css + sitemap + builds
+    layout = blog_layout(ROOT)
+    problems = links + alts + css + sitemap + builds + layout
     for p in problems:
         print(p)
     print(
         f"{len(pages)} pages, {n_builds} scheduled builds checked: "
         f"{len(links)} broken links, {len(alts)} images without alt, "
         f"{len(css)} missing CSS assets, {len(sitemap)} sitemap gaps, "
-        f"{len(builds)} broken links in scheduled builds"
+        f"{len(builds)} broken links in scheduled builds, "
+        f"{len(layout)} blog pages off the shared layout"
     )
     return 1 if problems else 0
 
